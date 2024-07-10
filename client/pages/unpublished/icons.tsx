@@ -19,9 +19,7 @@ const FilesPage: React.FC<FilesPageProps> = ({ files }) => {
       <h1>List of Icons:</h1>
       <ul>
         {files.map((file, index) => {
-            const iconName = file.filename.split(".")[0];
-            console.log(iconName);
-            
+            const iconName = file.filename.split(".")[0];            
             return (
                 <li key={index}>
                   <SvgIcon name={iconName} />
@@ -34,12 +32,17 @@ const FilesPage: React.FC<FilesPageProps> = ({ files }) => {
 };
 
 export const getStaticProps: GetStaticProps<FilesPageProps> = async () => {
-  const folderPath = path.join(process.cwd(), 'icons');
-  const filenames = fs.readdirSync(folderPath);
+  const folderPath = path.join(process.cwd(), 'icons');         // constructs the absolute path to the folder name mentioned in project directory
+  const filenames = fs.readdirSync(folderPath);     //reads the directory synchronously to get filenames
+
+  //Each file's content is read using fs.readFileSync(filePath, 'utf-8') and stored in the files array.
 
   const files: FileData[] = filenames.map((filename) => {
     const filePath = path.join(folderPath, filename);
     const fileContent = fs.readFileSync(filePath, 'utf-8');
+
+    console.log(filePath);
+    
     return {
       filename,
       content: fileContent,
