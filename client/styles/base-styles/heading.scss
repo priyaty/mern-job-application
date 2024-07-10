@@ -1,0 +1,29 @@
+@mixin h1-heading{
+    @include font(600, $open-sans);
+    font-size: 32px;
+    line-height: 1.2;
+
+    @include tablets{
+        font-size: 40px;
+    }
+
+    @include desktops{
+        font-size: 44px;
+    }
+}
+
+@mixin h2-heading{}
+
+@mixin h3-heading{
+    @include font(500, $open-sans);
+    font-size: 20px;
+    line-height: 1.2;
+}
+
+.h1{
+    @include h1-heading;
+}
+
+.h3{
+    @include h3-heading;
+}

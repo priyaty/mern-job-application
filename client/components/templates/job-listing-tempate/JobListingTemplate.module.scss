@@ -1,0 +1,43 @@
+.wrapper{
+    background: $light-gray-2;
+    padding: 40px 0;
+}
+
+.filters-group, .list{
+    grid-column: 1/-1;
+}
+
+.list{
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    
+    @include tablets-only{
+        max-width: 620px;
+    }
+
+    @include tablets{
+        justify-content: flex-start;
+    }
+
+    .list-item{
+        width: 100%;
+        
+        @include tablets-only{
+            max-width: 400px;
+        }
+
+        @include tablets{
+            width: calc(50% - 14px);
+        }
+
+        @include desktops{
+            width: calc(33.33% - 14px);
+        }
+    }
+
+    .card, .card-loader{
+        height: 100%;
+    }
+}

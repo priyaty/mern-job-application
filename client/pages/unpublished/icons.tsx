@@ -1,0 +1,59 @@
+import fs from 'fs';
+import path from 'path';
+import { GetStaticProps } from 'next';
+import React from 'react';
+import SvgIcon from '@/components/atoms/svg-icon';
+
+interface FileData {
+  filename: string;
+  content: string;
+}
+
+interface IconsPageProps {
+  files: FileData[];
+}
+
+const IconsPage: React.FC<IconsPageProps> = ({ files }) => {
+  return (
+    <div>
+      <h1>List of Icons:</h1>
+      <ul>
+        {files.map((file, index) => {
+            const iconName = file.filename.split(".")[0];            
+            return (
+                <li key={index}>
+                  <SvgIcon name={iconName} />
+                </li>
+              )
+        })}
+      </ul>
+    </div>
+  );
+};
+
+export const getStaticProps: GetStaticProps<IconsPageProps> = async () => {
+  const folderPath = path.join(process.cwd(), 'assets/icons');         // constructs the absolute path to the folder name mentioned in project directory
+  const filenames = fs.readdirSync(folderPath);     //reads the directory synchronously to get filenames
+
+  //Each file's content is read using fs.readFileSync(filePath, 'utf-8') and stored in the files array.
+
+  const files: FileData[] = filenames.map((filename) => {
+    const filePath = path.join(folderPath, filename);
+    const fileContent = fs.readFileSync(filePath, 'utf-8');
+
+    console.log(filePath);
+    
+    return {
+      filename,
+      content: fileContent,
+    };
+  });
+
+  return {
+    props: {
+      files,
+    },
+  };
+};
+
+export default IconsPage;

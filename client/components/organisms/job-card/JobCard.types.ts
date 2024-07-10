@@ -1,0 +1,19 @@
+export interface JobCardDataProps {
+    id: string;
+    companyLogo: string;
+    companyName: string;
+    role: string;
+    datePosted: string;
+    location: string;
+    locationType: 'hybrid' | 'on-site' | 'remote';
+    jobType: 'part-time' | 'full-time';
+    topSkills: [string, string?, string?, string?, string?];
+    seniorityLevel?: 'senior' | 'junior' | 'lead' | 'middle';
+    salary: string;
+}
+
+export interface JobCardProps {
+    className?: string;
+    data: JobCardDataProps;
+    index?: number;
+}

@@ -1,0 +1,42 @@
+.wrapper{
+    color: $black-1;
+    height: 24px;
+    width: 24px;
+
+    .icon-loader{
+        display: inline-block;
+        height: 100%;
+        width: 100%;
+        border-radius: 4px;
+        background: $light-gray;
+        position: relative;
+        overflow: hidden;
+        opacity: 0.6;
+
+        &::after{
+            position: absolute;
+            content: "";
+            width: 50%;
+            height: 100%;
+            position: absolute;
+            box-shadow: 0 0 6px 6px rgba($white, 0.3);
+            background: rgba($white, 0.3);
+            opacity: 0.6;
+            animation: move-shadow 2s linear infinite;
+        }
+    }
+
+    svg{
+        height: 100%;
+        width: 100%;
+    }
+}
+
+@keyframes move-shadow {
+    0% {
+      left: -150%;
+    }
+    100% {
+      left: 150%;
+    }
+  }
