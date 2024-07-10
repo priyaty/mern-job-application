@@ -7,14 +7,14 @@ import CardLoader from '@/components/organisms/card-loader';
 const JobListingTemplate = () => {
   const [ data, setData ] = useState<JobCardDataProps[]>([]);
   const [ isLoading, setIsLoading ] = useState<boolean>(true);
-  const cardLoaders: number = 6;
+  const cardLoaders: number = 3;
   const loaderArray =  new Array(cardLoaders).fill(0);
 
   useEffect(() => {
     fetchData('/api/jobs-mock').then(data => {
-      console.log('fetched data', data);
       setData(data);
     }).catch(error => {
+      // TODO: if an error is thrown, do something. or show an error message
     }).finally(() => {
       setIsLoading(false)
     })

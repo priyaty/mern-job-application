@@ -20,7 +20,7 @@ const Visual: React.FC<VisualProps> = ({ className, src, alt, sizes, ...props })
   };
 
   return (
-    <div className={classNames(`${styles.wrapper} ${className}`)}>
+    <div className={classNames(`${styles.wrapper} ${className}`)} data-component="visual">
       {isLoading && (
         <div className={styles['loader']}>
           <span>.</span>

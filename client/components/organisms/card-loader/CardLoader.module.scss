@@ -28,39 +28,34 @@
         background: $color
     }
 
-    .date-posted{
+    .date-posted, .company-name, .role, .location, .tags, .skills, .salary{
         @include base-styles;
+    }
 
+    .date-posted{
         height: 12px;
         width: 60px;
     }
 
     .company-name{
-        @include base-styles;
-
         margin-top: 20px;
         height: 14px;
         width: 70px;
     }
 
     .role{
-        @include base-styles;
-
         margin-top: 8px;
         height: 24px;
         width: 260px;
     }
 
     .location{
-        @include base-styles;
         margin-top: 10px;
         height: 16px;
         width: 100px;
     }
 
     .tags, .skills{
-        @include base-styles;
-
         margin-top: 14px;
         height: 16px;
         width: 240px;
@@ -81,7 +76,6 @@
     }
 
     .salary{
-        @include base-styles;
         height: 16px;
         width: 50px;
     }

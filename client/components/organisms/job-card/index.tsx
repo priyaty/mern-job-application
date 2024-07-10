@@ -48,11 +48,14 @@ const JobCard: React.FC<JobCardProps> = ({ className, data, index }) => {
     useEffect(() => {
         let timer: number | NodeJS.Timeout;
 
-        setLoaded(true);
-
         if(index){
             timer = setTimeout(() => {
-                setShowCard(true)
+                setLoaded(true);
+
+                const nestedTimer: number | NodeJS.Timeout = setTimeout(() => {
+                    setShowCard(true)
+                  }, 100);
+                  return () => clearTimeout(nestedTimer);
             }, 100 * index);
         }
 
@@ -64,7 +67,7 @@ const JobCard: React.FC<JobCardProps> = ({ className, data, index }) => {
         {!loaded && <CardLoader />}
         {loaded && <div className={classNames(`${styles.wrapper} ${!showCard ? styles['is-hidden'] : ""} ${className}`)}>
             <div className={classNames(`${styles.header}`)}>
-                <CompanyLogo src={`/company-logos/${companyLogo}.svg`} alt={companyName} height={40} width={40} />
+                <CompanyLogo src={`/company-logos/${companyLogo}.svg`} alt={companyName} height={40} width={40} className={styles.logo} />
                 <div className={styles['date-posted']}>{datePosted}</div>
             </div>
             <div className={classNames(`${styles['company-name']}`)}>{companyName}</div>
