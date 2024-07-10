@@ -7,11 +7,11 @@ import CardLoader from '@/components/organisms/card-loader';
 const JobListingTemplate = () => {
   const [ data, setData ] = useState<JobCardDataProps[]>([]);
   const [ isLoading, setIsLoading ] = useState<boolean>(true);
-  const cardLoaders: number = 3;
+  const cardLoaders: number = 6;
   const loaderArray =  new Array(cardLoaders).fill(0);
 
   useEffect(() => {
-    fetchData('/api/jobs-mock?limit=2').then(data => {
+    fetchData('/api/jobs-mock').then(data => {
       console.log('fetched data', data);
       setData(data);
     }).catch(error => {
@@ -24,9 +24,11 @@ const JobListingTemplate = () => {
     <div className={styles.wrapper}>
       <ul className={styles.list}>
       {
-        !isLoading && data.map((item) => {
+        !isLoading && data.map((item, index) => {
+          console.log(index);
+          
           return <li key={item.id} className={styles['list-item']}>
-            <JobCard className={styles['card']} data={item} />
+            <JobCard className={styles['card']} data={item} index={index + 1} />
           </li>
         })
       }
