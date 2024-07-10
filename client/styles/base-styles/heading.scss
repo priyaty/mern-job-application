@@ -14,8 +14,16 @@
 
 @mixin h2-heading{}
 
-@mixin h3-heading{}
+@mixin h3-heading{
+    @include font(500, $open-sans);
+    font-size: 20px;
+    line-height: 1.2;
+}
 
 .h1{
     @include h1-heading;
+}
+
+.h3{
+    @include h3-heading;
 }

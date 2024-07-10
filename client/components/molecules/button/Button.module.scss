@@ -8,6 +8,8 @@
     border: 0;
     min-width: 200px;
     position: relative;
+    text-decoration: none;
+    text-align: center;
     transition: 0.2s ease;
 
     @include tablets{
@@ -34,5 +36,13 @@
     &[disabled]{
         pointer-events: none;
         opacity: 0.1;
+    }
+
+    &.is-rounded{
+        border-radius: 30px;
+        
+        &::before{
+            border-radius: 30px;
+        }
     }
 }
