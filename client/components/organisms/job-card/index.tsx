@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import styles from './JobCard.module.scss';
 import { classNames } from '@/utils/class-names';
 import CompanyLogo from '@/components/molecules/company-logo';
@@ -6,26 +6,8 @@ import Button from '@/components/molecules/button';
 import Tag from '@/components/atoms/tag';
 import SvgIcon from '@/components/atoms/svg-icon';
 import CardLoader from '../card-loader';
-
-export interface JobCardDataProps {
-    id: string;
-    companyLogo: string;
-    companyName: string;
-    role: string;
-    datePosted: string;
-    location: string;
-    locationType: 'hybrid' | 'on-site' | 'remote';
-    jobType: 'part-time' | 'full-time';
-    topSkills: [string, string?, string?, string?, string?];
-    seniorityLevel?: 'senior' | 'junior' | 'lead' | 'middle';
-    salary: string;
-}
-
-interface JobCardProps {
-    className?: string;
-    data: JobCardDataProps;
-    index?: number;
-}
+import { JobCardProps } from './JobCard.types';
+import { useJobCard } from './JobCard';
 
 const jobTagsCopy = {
     'hybrid': 'Hybrid',
@@ -40,27 +22,10 @@ const jobTagsCopy = {
 }
 
 const JobCard: React.FC<JobCardProps> = ({ className, data, index }) => {
-    const [ loaded, setLoaded ] = useState<boolean>(false);
-    const [ showCard, setShowCard ] = useState<boolean>(false);
 
     const { id, companyName, companyLogo, role, datePosted, location, locationType, jobType, topSkills, seniorityLevel, salary } = data;
 
-    useEffect(() => {
-        let timer: number | NodeJS.Timeout;
-
-        if(index){
-            timer = setTimeout(() => {
-                setLoaded(true);
-
-                const nestedTimer: number | NodeJS.Timeout = setTimeout(() => {
-                    setShowCard(true)
-                  }, 100);
-                  return () => clearTimeout(nestedTimer);
-            }, 100 * index);
-        }
-
-        return () => clearTimeout(timer);
-    }, [])
+    const { loaded, showCard } = useJobCard(data, index ? index : null);
 
   return (
     <>
