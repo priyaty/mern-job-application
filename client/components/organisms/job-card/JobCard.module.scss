@@ -51,7 +51,16 @@
     }
 
     .location{
+        @include flex-left-center;
+
         color: $dark-gray;
+        font-size: 14px;
+
+        .pin-icon{
+            height: 16px;
+            width: 16px;
+            margin-right: 4px;
+        }
     }
 
     .salary{

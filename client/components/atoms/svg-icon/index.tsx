@@ -3,6 +3,7 @@ import React from 'react';
 import styles from './SvgIcon.module.scss';
 // import { PasswordHiddenIcon } from '@/icons/password-hidden';
 import dynamic from 'next/dynamic';
+import { classNames } from '@/utils/class-names';
 
 
 interface SvgIconProps {
@@ -20,7 +21,7 @@ const SvgIcon: React.FC<SvgIconProps> = ({ name, className }) => {
       });
 
   return (
-    <div className={styles.wrapper}>
+    <div className={classNames(`${styles.wrapper} ${className}`)}>
         <Icon />
     </div>
   )

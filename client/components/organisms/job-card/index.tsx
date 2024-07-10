@@ -5,6 +5,7 @@ import CompanyLogo from '@/components/molecules/company-logo';
 import Link from 'next/link';
 import Button from '@/components/molecules/button';
 import Tag from '@/components/atoms/tag';
+import SvgIcon from '@/components/atoms/svg-icon';
 
 export interface JobCardDataProps {
     id: string;
@@ -58,9 +59,12 @@ const JobCard: React.FC<JobCardProps> = ({ id, companyName, companyLogo, role, d
             })}
         </div>
         <div className={classNames(`${styles.footer}`)}>
-            <div className={styles.location}>{location}</div>
+            <div className={styles.location}>
+                <SvgIcon className={styles['pin-icon']} name='map-pin' />
+                {location}
+            </div>
             <div className={styles.salary}>{salary}</div>
-            <Button shape='rounded' className={styles['details-link']} href={'/'+id} buttonCopy='Details' />
+            <Button shape='rounded' className={styles['details-link']} href={'/job-details/'+id} buttonCopy='Details' />
         </div>
     </div>
   )
