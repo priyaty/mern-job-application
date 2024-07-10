@@ -2,6 +2,7 @@ import React from 'react'
 import { JobCardMockData } from '@/components/organisms/job-card/JobCard.mock';
 import JobCard from '@/components/organisms/job-card';
 import styles from './JobListingTemplate.module.scss';
+import CardLoader from '@/components/organisms/card-loader';
 
 const JobListingTemplate = () => {
   return (
@@ -14,6 +15,9 @@ const JobListingTemplate = () => {
           </li>
         })
       }
+      <li className={styles['list-item']}>
+        <CardLoader className={styles['card-loader']} />
+      </li>
       </ul>
     </div>
   )

@@ -20,7 +20,7 @@
         width: 100%;
         
         @include tablets-only{
-            max-width: 300px;
+            max-width: 400px;
         }
 
         @include tablets{
@@ -32,7 +32,7 @@
         }
     }
 
-    .card{
+    .card, .card-loader{
         height: 100%;
     }
 }

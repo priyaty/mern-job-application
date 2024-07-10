@@ -1,0 +1,92 @@
+.wrapper{
+    $color: $light-gray-2;
+
+    border: $light-gray-2;
+    border-radius: $default-border-radius;
+    padding: 20px;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    background: $white;
+
+    @mixin base-styles{
+        border-radius: $default-border-radius;
+        background: $color;
+    }    
+
+    .header, .footer{
+        @include flex-space-between;
+    }
+
+    .logo{
+        height: 40px;
+        width: 40px;
+        border-radius: 50%;
+        background: $color
+    }
+
+    .date-posted{
+        @include base-styles;
+
+        height: 12px;
+        width: 60px;
+    }
+
+    .company-name{
+        @include base-styles;
+
+        margin-top: 20px;
+        height: 14px;
+        width: 70px;
+    }
+
+    .role{
+        @include base-styles;
+
+        margin-top: 8px;
+        height: 24px;
+        width: 260px;
+    }
+
+    .location{
+        @include base-styles;
+        margin-top: 10px;
+        height: 16px;
+        width: 100px;
+    }
+
+    .tags, .skills{
+        @include base-styles;
+
+        margin-top: 14px;
+        height: 24px;
+        width: 240px;
+    }
+
+    .skills{
+        margin-top: 20px;
+    }
+
+    .footer{
+        margin-top: auto;
+        border-top: 1px solid $light-gray-2;
+        padding: 20px;
+        padding-bottom: 0;
+        margin-left: -20px;
+        margin-right: -20px;
+    }
+
+    .salary{
+        @include base-styles;
+        height: 16px;
+        width: 50px;
+    }
+
+    .cta{
+        background: $color;
+        border-radius: 30px;
+        height: 36px;
+        width: 88px;
+    }
+}

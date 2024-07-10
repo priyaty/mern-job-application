@@ -30,6 +30,11 @@
 
     .footer{
         margin-top: auto;
+        border-top: 1px solid $light-gray-2;
+        padding: 20px;
+        padding-bottom: 0;
+        margin-left: -20px;
+        margin-right: -20px;
     }
 
     .tags{
@@ -68,7 +73,6 @@
     }
 
     .salary{
-        margin-left: 10px;
         font-weight: 800;
     }
 }
