@@ -14,7 +14,7 @@ export interface SvgIconOnlyProps extends Omit<SvgIconProps, 'name'>{}
 
 const SvgIcon: React.FC<SvgIconProps> = ({ name, className }) => {
 
-    const Icon = dynamic(() => import(`@/icons/${name}`), {
+    const Icon = dynamic(() => import(`@/assets/icons/${name}`), {
         loading: () => <span className={styles['icon-loader']}></span>,
         ssr: false, // Disable server-side rendering for dynamic import
       });

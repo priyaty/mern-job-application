@@ -9,11 +9,11 @@ interface FileData {
   content: string;
 }
 
-interface FilesPageProps {
+interface IconsPageProps {
   files: FileData[];
 }
 
-const FilesPage: React.FC<FilesPageProps> = ({ files }) => {
+const IconsPage: React.FC<IconsPageProps> = ({ files }) => {
   return (
     <div>
       <h1>List of Icons:</h1>
@@ -31,8 +31,8 @@ const FilesPage: React.FC<FilesPageProps> = ({ files }) => {
   );
 };
 
-export const getStaticProps: GetStaticProps<FilesPageProps> = async () => {
-  const folderPath = path.join(process.cwd(), 'icons');         // constructs the absolute path to the folder name mentioned in project directory
+export const getStaticProps: GetStaticProps<IconsPageProps> = async () => {
+  const folderPath = path.join(process.cwd(), 'assets/icons');         // constructs the absolute path to the folder name mentioned in project directory
   const filenames = fs.readdirSync(folderPath);     //reads the directory synchronously to get filenames
 
   //Each file's content is read using fs.readFileSync(filePath, 'utf-8') and stored in the files array.
@@ -56,4 +56,4 @@ export const getStaticProps: GetStaticProps<FilesPageProps> = async () => {
   };
 };
 
-export default FilesPage;
+export default IconsPage;

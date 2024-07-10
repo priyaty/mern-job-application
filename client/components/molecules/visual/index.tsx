@@ -30,7 +30,7 @@ const Visual: React.FC<VisualProps> = ({ className, src, alt, sizes, ...props })
         src={src}
         alt={alt}
         sizes={sizes}
-        onLoadingComplete={handleLoadComplete}
+        onLoad={handleLoadComplete}
         onError={handleError}
         {...props}
       />
