@@ -53,7 +53,7 @@ const RegisterTemplate = () => {
           type="password"
           placeholder="Password"
           id="password"
-          labelCopy="Password"
+          labelCopy="New Password"
           cols="12"
           onChange={onChangeHandler}
         />

@@ -16,16 +16,12 @@
     .form-wrapper{
         border-radius: $default-border-radius;
         border: $default-border;
-        margin-top: 20px;
+        margin-top: 10px;
         padding: 20px;
         
         @include tablets{
-            margin-top: 40px;
+            margin-top: 20px;
             padding: 30px;
-        }
-
-        @include desktops{
-            padding: 40px;
         }
     }
 
