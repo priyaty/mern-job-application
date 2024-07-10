@@ -18,12 +18,13 @@ const FieldRow: React.FC<FieldRowProps> = ({
   className,
   cols,
   onChange,
+  hideLabel
 }) => {
   const { isFocused, isPasswordHidden, setIsFocused, togglePasswordVisibility } = useFieldRow();
 
   return (
-    <div className={classNames(`${styles.wrapper} ${styles['col-'+cols]} ${className}`)}>
-      <label htmlFor={id}>{labelCopy}</label>
+    <div className={classNames(`${styles.wrapper} ${styles['col-'+cols]} ${className}`)} aria-label={labelCopy}>
+      {!hideLabel && <label htmlFor={id}>{labelCopy}</label>}
       <div className={classNames(`${styles['input-wrapper']} ${type === "password" ? styles['is-passowrd-field'] : ""} ${isFocused ? styles['is-focused'] : ''}`)}>
         <input
           type={type !== 'password' ? type : (isPasswordHidden ? 'password' : 'text')}

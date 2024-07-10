@@ -1,0 +1,20 @@
+.wrapper{
+   @include flex-left-center;
+
+   border: $default-border;
+   background: $white;
+   border-radius: 30px;
+   padding: 0 10px;
+   overflow: hidden;
+
+   .input-field{
+        margin-left: 0px;
+        border: 0;
+        padding: 14px;
+        width: 100%
+   }
+
+   .icon{
+    @include size(20px);
+   }
+}

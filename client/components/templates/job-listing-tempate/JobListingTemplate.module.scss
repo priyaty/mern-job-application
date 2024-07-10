@@ -1,5 +1,10 @@
 .wrapper{
-    background: $light-gray-2
+    background: $light-gray-2;
+    padding: 40px 0;
+}
+
+.filters-group, .list{
+    grid-column: 1/-1;
 }
 
 .list{
@@ -24,11 +29,11 @@
         }
 
         @include tablets{
-            width: calc(50% - 20px);
+            width: calc(50% - 14px);
         }
 
         @include desktops{
-            width: calc(33.33% - 20px);
+            width: calc(33.33% - 14px);
         }
     }
 

@@ -19,6 +19,7 @@
 
     label{
         @include input-label-copy;
+        margin-bottom: 8px;
     }
     
     .input-wrapper{
@@ -27,7 +28,6 @@
         border-radius: $default-border-radius;
         background: $white;
         box-sizing: border-box;
-        margin-top: 8px;
         overflow: hidden;
         
         input{
