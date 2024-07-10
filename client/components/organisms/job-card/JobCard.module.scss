@@ -1,0 +1,85 @@
+.wrapper{
+    border: $light-gray-2;
+    border-radius: $default-border-radius;
+    padding: 20px;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    background: $white;
+    opacity: 1;
+    transition: 0.4s ease;
+
+    &.is-hidden{
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    .header, .footer{
+        @include flex-space-between;
+    }
+
+    .date-posted{
+        @include copy-3;
+        color: $gray;
+    }
+
+    .company-name{
+        @include copy-2;
+
+        margin-top: 20px;
+        color: $dark-gray;
+    }
+
+    .role{
+        margin-top: 4px;
+    }
+
+    .footer{
+        margin-top: auto;
+        border-top: 1px solid $light-gray-2;
+        padding: 20px;
+        padding-bottom: 0;
+        margin-left: -20px;
+        margin-right: -20px;
+    }
+
+    .tags{
+        margin-top: 14px;
+        display: flex;
+        column-gap: 4px;
+        flex-wrap: wrap;
+    }
+
+    .skills{
+        margin-top: 20px;
+        display: flex;
+        gap: 8px 4px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+    }
+
+    .details-link{
+        min-width: auto;
+        margin-left: auto;
+    }
+
+    .location{
+        @include flex-left-center;
+        @include copy-3;
+
+        color: $dark-gray;
+        margin-top: 10px;
+
+        .pin-icon{
+            height: 16px;
+            width: 16px;
+            margin-right: 4px;
+            color: inherit;
+        }
+    }
+
+    .salary{
+        font-weight: 800;
+    }
+}

@@ -1,0 +1,49 @@
+@mixin copy-1{
+    @include font(400, $open-sans);
+    font-size: 12px;
+
+    @include tablets{
+        font-size: 14px;
+    }
+
+    @include desktops{
+        font-size: 16px;
+    }
+}
+
+@mixin input-label-copy{
+    @include font(400, $open-sans);
+    font-size: 12px;
+
+    @include tablets{
+        font-size: 14px;
+    }
+
+    @include desktops{
+        font-size: 16px;
+    }
+}
+
+@mixin copy-2{
+    font-size: 14px;
+}
+
+@mixin copy-3{
+    font-size: 12px;
+}
+
+.copy-1 {
+    @include copy-1;
+}
+
+.copy-2 {
+    @include copy-2;
+}
+
+.copy-3 {
+    @include copy-3;
+}
+
+.label{
+    @include input-label-copy;
+}

@@ -1,0 +1,14 @@
+.wrapper{
+    @include copy-2;
+
+    border: 1px solid $gray;
+    border-radius: 30px;
+    padding: 4px 10px;
+    display: inline-block;
+
+    &.is-gray{
+        color: $black-2;
+        background: $light-gray;
+        border-color: $light-gray;
+    }
+}

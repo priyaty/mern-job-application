@@ -1,0 +1,19 @@
+// color variables
+$black-1: #000;
+$black-2: #212121;
+$gray: #c2c2c2;
+$light-gray: #e0e0e0;
+$light-gray-2: #f3f3f3;
+$dark-gray: #434343;
+$white: #fff;
+
+// screen variables
+$phones: 360px;
+$tablets: 768px;
+$desktops: 1024px;
+$md-desktops: 1400px;
+$lg-desktops: 1600px;
+
+$border-color: #{$light-gray};
+$default-border: 1px solid #{$border-color};
+$default-border-radius: 8px;

@@ -1,0 +1,59 @@
+@mixin min-media-query($breakpoint) {
+    @media only screen and (min-width: $breakpoint) {
+      @content;
+    }
+}
+
+@mixin max-media-query($breakpoint) {
+    @media only screen and (max-width: calc(#{$breakpoint} - 1px)) {
+      @content;
+    }
+}
+
+@mixin sm-phones-only{
+    @include max-media-query($phones){
+        @content;
+    }
+}
+
+@mixin tablets-only{
+    @include max-media-query($tablets){
+        @content;
+    }
+}
+
+@mixin desktops-only{
+    @include max-media-query($desktops){
+        @content;
+    }
+}
+
+@mixin phones{
+    @include min-media-query($phones){
+        @content;
+    }
+}
+
+@mixin tablets{
+    @include min-media-query($tablets){
+        @content;
+    }
+}
+
+@mixin desktops{
+    @include min-media-query($desktops){
+        @content;
+    }
+}
+
+@mixin md-desktops{
+    @include min-media-query($md-desktops){
+        @content;
+    }
+}
+
+@mixin lg-desktops{
+    @include min-media-query($lg-desktops){
+        @content;
+    }
+}

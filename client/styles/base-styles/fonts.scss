@@ -1,0 +1,10 @@
+@mixin font($weight, $family){
+    font-family: $family;
+    font-optical-sizing: auto;
+    font-weight: $weight;
+    font-style: normal;
+    font-variation-settings: "wdth" 100;
+}
+
+$default-fonts: 'Roboto', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+$open-sans: "Open Sans", $default-fonts;

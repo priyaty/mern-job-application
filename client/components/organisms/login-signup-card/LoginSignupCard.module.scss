@@ -1,0 +1,41 @@
+.wrapper{
+    grid-column: 1/-1;
+    padding: 20px 0;
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto;
+
+    @include desktops{
+        max-width: 460px;
+    }
+
+    .form-title{
+        text-align: center;
+    }
+
+    .form-wrapper{
+        border-radius: $default-border-radius;
+        border: $default-border;
+        margin-top: 10px;
+        padding: 20px;
+        
+        @include tablets{
+            margin-top: 20px;
+            padding: 30px;
+        }
+    }
+
+    .submit-button{
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    .register-action-wrapper{
+        margin-top: 20px;
+    }
+
+    .register-link{
+        font-weight: 600;
+        color: $black-1;
+    }
+}
