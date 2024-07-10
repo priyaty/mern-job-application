@@ -66,17 +66,17 @@ export const JobCardMockData: ReadonlyArray<JobCardDataProps> = [
         role: 'Senior Backend Developer',
         seniorityLevel: 'senior'
     },
-    // {
-    //     id: 'ui-designer-4',
-    //     companyLogo: 'company-3',
-    //     companyName: 'Amazon',
-    //     location: 'India',
-    //     locationType: 'on-site',
-    //     jobType: 'full-time',
-    //     datePosted: '05 Jun 2024',
-    //     topSkills: ['Figma'],
-    //     salary: '$40/hr',
-    //     role: 'UI/UX Designer',
-    //     seniorityLevel: 'junior'
-    // },
+    {
+        id: 'ui-designer-4',
+        companyLogo: 'company-3',
+        companyName: 'Amazon',
+        location: 'India',
+        locationType: 'on-site',
+        jobType: 'full-time',
+        datePosted: '05 Jun 2024',
+        topSkills: ['Figma'],
+        salary: '$40/hr',
+        role: 'UI/UX Designer',
+        seniorityLevel: 'junior'
+    },
 ]

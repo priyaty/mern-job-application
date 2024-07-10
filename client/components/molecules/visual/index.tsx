@@ -21,19 +21,24 @@ const Visual: React.FC<VisualProps> = ({ className, src, alt, sizes, ...props })
 
   return (
     <div className={classNames(`${styles.wrapper} ${className}`)}>
-      {isLoading && (
-        <div>
-          Loading...
+      <div className={styles['loader']}>
+          <span>.</span>
+          <span>.</span>
+          <span>.</span>
         </div>
-      )}
-      <Image
+      {/* {isLoading && (
+        <div>
+          ...
+        </div>
+      )} */}
+      {/* <Image
         src={src}
         alt={alt}
         sizes={sizes}
         onLoad={handleLoadComplete}
         onError={handleError}
         {...props}
-      />
+      /> */}
     </div>
   );
 };

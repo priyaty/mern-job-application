@@ -7,7 +7,7 @@ const inter = Inter({ subsets: ["latin"] });
 export default function Home() {
 
   const handleApiCall = async () => {
-    fetchData('/api/hello0').then(data => {
+    fetchData('/api/jobs-mock').then(data => {
       console.log('fetched data', data);
     }).catch(error => {
       console.log('error', error);

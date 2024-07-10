@@ -1,0 +1,35 @@
+@keyframes fade-in-out {
+
+    0%,
+    100% {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 0.6;
+    }
+}
+
+@keyframes dots-animate {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    30% {
+        transform: translateY(-4px);
+    }
+}
+
+.load-effect {
+    position: relative;
+
+    &::after {
+        position: absolute;
+        content: "";
+        height: 100%;
+        width: 100%;
+        background: $white;
+        top: 0;
+        left: 0;
+        animation: 2s fade-in-out infinite;
+    }
+}

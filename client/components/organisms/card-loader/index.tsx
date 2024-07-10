@@ -9,7 +9,6 @@ interface CardLoaderProps {
 const CardLoader: React.FC<CardLoaderProps> = ({ className }) => {
   return (
     <div className={classNames(`${styles.wrapper} ${className}`)}>
-        <div className={styles.effect}></div>
         <div className={classNames(`${styles.header}`)}>
             <div className={styles.logo}></div>
             <div className={styles['date-posted']}></div>

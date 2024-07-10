@@ -1,5 +1,6 @@
 .wrapper{
     $color: $light-gray-2;
+    @extend .load-effect;
 
     border: $light-gray-2;
     border-radius: $default-border-radius;
@@ -9,22 +10,11 @@
     display: flex;
     flex-direction: column;
     background: $white;
-    position: relative;
     overflow: hidden;
 
     @mixin base-styles{
         border-radius: $default-border-radius;
         background: $color;
-    }
-
-    .effect{
-        position: absolute;
-        height: 100%;
-        width: 100%;
-        background: $white;
-        top: 0;
-        left: 0;
-        animation: 2s fade-in-out infinite;
     }
 
     .header, .footer{
@@ -100,14 +90,5 @@
         border-radius: 30px;
         height: 36px;
         width: 88px;
-    }
-
-    @keyframes fade-in-out{
-        0%, 100%{
-            opacity: 0;
-        }
-        50%{
-            opacity: 0.6;
-        }
     }
 }
