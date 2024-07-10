@@ -1,8 +1,11 @@
+import JobListingTemplate from '@/components/templates/job-listing-tempate'
 import React from 'react'
 
 const JobListing = () => {
   return (
-    <div>JobListing page</div>
+    <div>
+      <JobListingTemplate />
+    </div>
   )
 }
 

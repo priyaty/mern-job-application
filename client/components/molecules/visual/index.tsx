@@ -3,7 +3,7 @@ import Image, { ImageProps } from 'next/image';
 import { classNames } from '@/utils/class-names';
 import styles from './Visual.module.scss';
 
-interface VisualProps extends Omit<ImageProps, 'onLoadingComplete' | 'onError'> {
+export interface VisualProps extends Omit<ImageProps, 'onLoadingComplete' | 'onError'> {
   sizes?: string;
   className?: string;
 }
@@ -20,7 +20,7 @@ const Visual: React.FC<VisualProps> = ({ className, src, alt, sizes, ...props })
   };
 
   return (
-    <div className={classNames(`${styles.wrapper}`)}>
+    <div className={classNames(`${styles.wrapper} ${className}`)}>
       {isLoading && (
         <div>
           Loading...

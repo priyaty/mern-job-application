@@ -2,7 +2,7 @@ import React, { ReactNode } from "react";
 import styles from "./LoginSignupCard.module.scss";
 import { classNames } from "@/utils/class-names";
 import Link from "next/link";
-import Form from "../Form";
+import Form from "../form";
 import Button from "@/components/molecules/button";
 
 interface LoginSignupProps {
