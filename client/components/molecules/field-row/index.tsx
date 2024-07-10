@@ -1,6 +1,7 @@
 import { classNames } from "@/utils/class-names";
 import React, { useState } from "react";
 import styles from './FieldRow.module.scss';
+import SvgIcon from "@/components/atoms/svg-icon";
 
 interface FieldRowDataProps {
   type: "text" | "email" | "phone" | "password";
@@ -56,7 +57,7 @@ const FieldRow: React.FC<FieldRowProps> = ({
           onBlur={() => setIsFocused(false)}
         />
         {type === 'password' && <button className={classNames(`${styles['show-hide-button']}`)} type="button" onClick={togglePasswordVisibility}>
-          eye
+          <SvgIcon name={isPasswordHidden ? "password-hidden" : "password"} />
         </button>}
       </div>
     </div>

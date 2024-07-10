@@ -1,14 +1,12 @@
 .wrapper{
     grid-column: 1/-1;
     padding: 20px 0;
-    
-    @include tablets{
-        grid-column: 3/span 8;
-        padding: 40px 0;
-    }
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto;
 
     @include desktops{
-        grid-column: 5 / span 4;
+        max-width: 460px;
     }
 
     .form-title{
