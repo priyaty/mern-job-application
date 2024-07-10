@@ -1,0 +1,47 @@
+.wrapper{
+    grid-column: 1/-1;
+    padding: 20px 0;
+    
+    @include tablets{
+        grid-column: 3/span 8;
+        padding: 40px 0;
+    }
+
+    @include desktops{
+        grid-column: 5 / span 4;
+    }
+
+    .form-title{
+        text-align: center;
+    }
+
+    .form-wrapper{
+        border-radius: $default-border-radius;
+        border: $default-border;
+        margin-top: 20px;
+        padding: 20px;
+        
+        @include tablets{
+            margin-top: 40px;
+            padding: 30px;
+        }
+
+        @include desktops{
+            padding: 40px;
+        }
+    }
+
+    .submit-button{
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    .register-action-wrapper{
+        margin-top: 20px;
+    }
+
+    .register-link{
+        font-weight: 600;
+        color: $black-1;
+    }
+}

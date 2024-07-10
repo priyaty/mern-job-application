@@ -1,0 +1,30 @@
+:root{
+    --grid-gap: 15px;
+
+    @include tablets{
+        --grid-gap: 30px;
+    }
+}
+
+html{
+    @include font(400, $open-sans);
+    @include copy-1;
+}
+
+.content-wrapper{
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--grid-gap);
+    max-width: $lg-desktops;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 15px;
+
+    @include tablets{
+        padding: 0 30px;
+    }
+
+    @include md-desktops{
+        padding: 0 60px;
+    }
+}
