@@ -1,7 +1,7 @@
-import { useState } from 'react';
 import Image, { ImageProps } from 'next/image';
 import { classNames } from '@/utils/class-names';
 import styles from './Visual.module.scss';
+import { useVisual } from './Visual';
 
 export interface VisualProps extends Omit<ImageProps, 'onLoadingComplete' | 'onError'> {
   sizes?: string;
@@ -9,15 +9,7 @@ export interface VisualProps extends Omit<ImageProps, 'onLoadingComplete' | 'onE
 }
 
 const Visual: React.FC<VisualProps> = ({ className, src, alt, sizes, ...props }) => {
-  const [isLoading, setIsLoading] = useState(true);
-
-  const handleLoadComplete = () => {
-    setIsLoading(false);
-  };
-
-  const handleError = () => {
-    setIsLoading(false); // Handle error scenario if needed
-  };
+  const { isLoading, handleLoadComplete, handleError } = useVisual();
 
   return (
     <div className={classNames(`${styles.wrapper} ${className}`)} data-component="visual">
