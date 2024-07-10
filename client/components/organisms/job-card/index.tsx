@@ -2,7 +2,6 @@ import React from 'react'
 import styles from './JobCard.module.scss';
 import { classNames } from '@/utils/class-names';
 import CompanyLogo from '@/components/molecules/company-logo';
-import Link from 'next/link';
 import Button from '@/components/molecules/button';
 import Tag from '@/components/atoms/tag';
 import SvgIcon from '@/components/atoms/svg-icon';
@@ -21,8 +20,9 @@ export interface JobCardDataProps {
     salary: string;
 }
 
-interface JobCardProps extends JobCardDataProps {
+interface JobCardProps {
     className?: string;
+    data: JobCardDataProps;
 }
 
 const jobTagsCopy = {
@@ -37,7 +37,10 @@ const jobTagsCopy = {
     'lead': 'Lead'
 }
 
-const JobCard: React.FC<JobCardProps> = ({ id, companyName, companyLogo, role, datePosted, location, locationType, jobType, topSkills, seniorityLevel, salary, className }) => {
+const JobCard: React.FC<JobCardProps> = ({ className, data }) => {
+
+    const { id, companyName, companyLogo, role, datePosted, location, locationType, jobType, topSkills, seniorityLevel, salary } = data;
+
   return (
     <div className={classNames(`${styles.wrapper} ${className}`)}>
         <div className={classNames(`${styles.header}`)}>

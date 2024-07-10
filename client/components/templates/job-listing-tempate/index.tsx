@@ -11,7 +11,7 @@ const JobListingTemplate = () => {
       {
         JobCardMockData.map((item) => {
           return <li key={item.id} className={styles['list-item']}>
-            <JobCard className={styles['card']} {...item} />
+            <JobCard className={styles['card']} data={item} />
           </li>
         })
       }
