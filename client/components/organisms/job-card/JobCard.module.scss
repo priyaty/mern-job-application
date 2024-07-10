@@ -1,25 +1,27 @@
 .wrapper{
-    border: $default-border;
+    border: $light-gray-2;
     border-radius: $default-border-radius;
     padding: 20px;
     width: 100%;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
+    background: $white;
 
     .header, .footer{
         @include flex-space-between;
     }
 
     .date-posted{
-        font-size: 12px;
+        @include copy-3;
         color: $gray;
     }
 
     .company-name{
+        @include copy-2;
+
         margin-top: 20px;
         color: $dark-gray;
-        font-size: 14px;
     }
 
     .role{
@@ -52,14 +54,16 @@
 
     .location{
         @include flex-left-center;
+        @include copy-3;
 
         color: $dark-gray;
-        font-size: 14px;
+        margin-top: 10px;
 
         .pin-icon{
             height: 16px;
             width: 16px;
             margin-right: 4px;
+            color: inherit;
         }
     }
 

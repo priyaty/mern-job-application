@@ -5,7 +5,7 @@ import styles from './JobListingTemplate.module.scss';
 
 const JobListingTemplate = () => {
   return (
-    <div>
+    <div className={styles.wrapper}>
       <ul className={styles.list}>
       {
         JobCardMockData.map((item) => {

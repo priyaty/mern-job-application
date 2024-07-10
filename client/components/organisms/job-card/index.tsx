@@ -46,9 +46,13 @@ const JobCard: React.FC<JobCardProps> = ({ id, companyName, companyLogo, role, d
         </div>
         <div className={classNames(`${styles['company-name']}`)}>{companyName}</div>
         <h3 className={classNames(`h3 ${styles.role}`)}>{role}</h3>
+        <div className={styles.location}>
+            <SvgIcon className={styles['pin-icon']} name='map-pin' />
+            {location}
+        </div>
         <div className={styles.tags}>
-            <Tag theme='gray' copy={jobTagsCopy[jobType]} />
             <Tag theme='gray' copy={jobTagsCopy[locationType]} />
+            <Tag theme='gray' copy={jobTagsCopy[jobType]} />
             {seniorityLevel && <Tag theme='gray' copy={jobTagsCopy[seniorityLevel]} />}
         </div>
         <div className={styles.skills}>
@@ -59,10 +63,6 @@ const JobCard: React.FC<JobCardProps> = ({ id, companyName, companyLogo, role, d
             })}
         </div>
         <div className={classNames(`${styles.footer}`)}>
-            <div className={styles.location}>
-                <SvgIcon className={styles['pin-icon']} name='map-pin' />
-                {location}
-            </div>
             <div className={styles.salary}>{salary}</div>
             <Button shape='rounded' className={styles['details-link']} href={'/job-details/'+id} buttonCopy='Details' />
         </div>
