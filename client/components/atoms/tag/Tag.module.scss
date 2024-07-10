@@ -1,9 +1,10 @@
 .wrapper{
+    @include copy-2;
+
     border: 1px solid $gray;
     border-radius: 30px;
     padding: 4px 10px;
     display: inline-block;
-    font-size: 14px;
 
     &.is-gray{
         color: $black-2;

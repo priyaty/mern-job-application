@@ -1,25 +1,10 @@
 import { classNames } from "@/utils/class-names";
-import React, { useState } from "react";
+import React from "react";
 import styles from './FieldRow.module.scss';
 import SvgIcon from "@/components/atoms/svg-icon";
+import { FieldRowProps } from "./FieldRow.types";
+import { useFieldRow } from "./FieldRow";
 
-interface FieldRowDataProps {
-  type: "text" | "email" | "phone" | "password";
-  name?: string;
-  id: string;
-  placeholder: string;
-  labelCopy: string;
-  value?: string;
-  notMandatory?: boolean;
-  errorCopy?: string;
-  showError?: boolean;
-}
-
-interface FieldRowProps extends FieldRowDataProps {
-  className?: string;
-  cols: "3" | "6" | "12";
-  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-}
 const FieldRow: React.FC<FieldRowProps> = ({
   type,
   name,
@@ -34,13 +19,7 @@ const FieldRow: React.FC<FieldRowProps> = ({
   cols,
   onChange,
 }) => {
-
-  const [ isPasswordHidden, setIsPasswordHidden ] = useState<boolean>(true);
-  const [isFocused, setIsFocused] = useState<boolean>(false);
-
-  const togglePasswordVisibility = () => {
-    setIsPasswordHidden(!isPasswordHidden);
-  }
+  const { isFocused, isPasswordHidden, setIsFocused, togglePasswordVisibility } = useFieldRow();
 
   return (
     <div className={classNames(`${styles.wrapper} ${styles['col-'+cols]} ${className}`)}>
