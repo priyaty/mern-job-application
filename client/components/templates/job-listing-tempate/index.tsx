@@ -21,7 +21,7 @@ const JobListingTemplate = () => {
           <SearchField ariaLabel='Search for keyword' handleOnChange={handleOnKeyStroke} />
 
           <div className={styles['filters']}>
-            <FilterDropdown data={employementType} />
+            <FilterDropdown data={employementType} filterName={"Employement Type"} />
           </div>
         </div>
 

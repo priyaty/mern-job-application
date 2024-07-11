@@ -1,20 +1,37 @@
-import { classNames } from '@/utils/class-names';
-import React from 'react'
-import styles from './FilterDropdown.module.scss';
+import { classNames } from "@/utils/class-names";
+import React from "react";
+import styles from "./FilterDropdown.module.scss";
+import Checkbox from "@/components/molecules/checkbox";
 
 interface FilterDropdownProps {
-    className?: string;
-    data: {
-        [key: string]: string;
-    }
+  filterName: string;
+  className?: string;
+  data: {
+    [key: string]: string;
+  };
 }
 
-const FilterDropdown: React.FC<FilterDropdownProps> = ({ className }) => {
+const FilterDropdown: React.FC<FilterDropdownProps> = ({ className, data, filterName }) => {
+
+  const handleSelection = () => {};
+
   return (
     <div className={classNames(`${styles.wrapper} ${className}`)}>
-        
+        <div className={styles['filter-name']}>{filterName}</div>
+        {/* <button>Clear All</button> */}
+      <ul className={styles['select-list']}>
+      {Object.keys(data).map((key: string) => (
+        <li key={key} className={styles['item']}>
+            <Checkbox
+                id={key}
+                label={data[key]}
+                onChange={handleSelection}
+            />
+        </li>
+      ))}
+      </ul>
     </div>
-  )
-}
+  );
+};
 
-export default FilterDropdown
+export default FilterDropdown;
