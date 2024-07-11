@@ -40,9 +40,31 @@ export const useJobListingTemplate = () => {
     debouncedSearch(e)
   }
 
+  const handleFilteredItems = (items: string[]) => {
+    let newDataSet: {}[] = [];
+    
+    if(items.length === 0){
+      setFilteredData(data);
+    }else{
+      const newFilteredData = data.filter((item) => {
+        for(let i = 0; i < items.length; i++){
+          if(item.jobType === items[i]){
+            newDataSet.push(item);
+            return true;
+          }
+        }
+        return false; 
+      });
+  
+      setFilteredData(newFilteredData)
+    }
+
+  }
+
   return {
     isLoading,
     filteredData,
-    handleOnKeyStroke
+    handleOnKeyStroke,
+    handleFilteredItems
   };
 };
