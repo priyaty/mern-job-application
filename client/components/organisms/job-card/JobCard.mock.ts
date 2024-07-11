@@ -1,4 +1,4 @@
-import { JobCardDataProps } from ".";
+import { JobCardDataProps } from "./JobCard.types";
 
 export const JobCardMockData: ReadonlyArray<JobCardDataProps> = [
     {
@@ -20,7 +20,7 @@ export const JobCardMockData: ReadonlyArray<JobCardDataProps> = [
         companyName: 'Microsoft',
         location: 'USA',
         locationType: 'on-site',
-        jobType: 'full-time',
+        jobType: 'contract',
         datePosted: '14 Jun 2024',
         topSkills: ['NodeJs', 'Express', 'Python'],
         salary: '$46/hr',
@@ -59,7 +59,7 @@ export const JobCardMockData: ReadonlyArray<JobCardDataProps> = [
         companyName: 'Microsoft',
         location: 'USA',
         locationType: 'on-site',
-        jobType: 'full-time',
+        jobType: 'freelance',
         datePosted: '14 Jun 2024',
         topSkills: ['NodeJs', 'Express', 'Python'],
         salary: '$46/hr',
@@ -72,7 +72,7 @@ export const JobCardMockData: ReadonlyArray<JobCardDataProps> = [
         companyName: 'Amazon',
         location: 'India',
         locationType: 'on-site',
-        jobType: 'full-time',
+        jobType: 'part-time',
         datePosted: '05 Jun 2024',
         topSkills: ['Figma'],
         salary: '$40/hr',

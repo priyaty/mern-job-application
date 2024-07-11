@@ -6,7 +6,7 @@ export interface JobCardDataProps {
     datePosted: string;
     location: string;
     locationType: 'hybrid' | 'on-site' | 'remote';
-    jobType: 'part-time' | 'full-time';
+    jobType: 'part-time' | 'full-time' | 'freelance' | 'contract';
     topSkills: [string, string?, string?, string?, string?];
     seniorityLevel?: 'senior' | 'junior' | 'lead' | 'middle';
     salary: string;
