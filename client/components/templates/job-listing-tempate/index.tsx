@@ -4,6 +4,8 @@ import styles from './JobListingTemplate.module.scss';
 import CardLoader from '@/components/organisms/card-loader';
 import { useJobListingTemplate } from './JobListingTemplate';
 import SearchField from '@/components/molecules/search-field';
+import FilterDropdown from '@/components/organisms/filter-dropdown';
+import { employementType } from './JobListingTemplate.data';
 
 const JobListingTemplate = () => {
   const cardLoaders: number = 3;
@@ -17,6 +19,10 @@ const JobListingTemplate = () => {
 
         <div className={styles['filters-group']}>
           <SearchField ariaLabel='Search for keyword' handleOnChange={handleOnKeyStroke} />
+
+          <div className={styles['filters']}>
+            <FilterDropdown data={employementType} />
+          </div>
         </div>
 
         <ul className={styles.list}>

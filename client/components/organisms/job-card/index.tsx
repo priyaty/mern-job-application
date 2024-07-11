@@ -8,18 +8,7 @@ import SvgIcon from '@/components/atoms/svg-icon';
 import CardLoader from '../card-loader';
 import { JobCardProps } from './JobCard.types';
 import { useJobCard } from './JobCard';
-
-const jobTagsCopy = {
-    'hybrid': 'Hybrid',
-    'on-site': 'On Site',
-    'remote': 'Remote',
-    'part-time': 'Part Time',
-    'full-time': 'Full Time',
-    'senior': 'Senior',
-    'junior': 'Junior',
-    'middle': 'Middle',
-    'lead': 'Lead'
-}
+import { employementType, jobLocationType, jobSeniorityLevel } from '@/components/templates/job-listing-tempate/JobListingTemplate.data';
 
 const JobCard: React.FC<JobCardProps> = ({ className, data, index }) => {
 
@@ -42,9 +31,9 @@ const JobCard: React.FC<JobCardProps> = ({ className, data, index }) => {
                 {location}
             </div>
             <div className={styles.tags}>
-                <Tag theme='gray' copy={jobTagsCopy[locationType]} />
-                <Tag theme='gray' copy={jobTagsCopy[jobType]} />
-                {seniorityLevel && <Tag theme='gray' copy={jobTagsCopy[seniorityLevel]} />}
+                <Tag theme='gray' copy={jobLocationType[locationType]} />
+                <Tag theme='gray' copy={employementType[jobType]} />
+                {seniorityLevel && <Tag theme='gray' copy={jobSeniorityLevel[seniorityLevel]} />}
             </div>
             <div className={styles.skills}>
                 {topSkills.map((item) => {
