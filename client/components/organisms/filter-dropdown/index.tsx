@@ -17,7 +17,10 @@ const FilterDropdown: React.FC<FilterDropdownProps> = ({ className, data, filter
 
   return (
     <div className={classNames(`${styles.wrapper} ${className}`)}>
-        <div className={styles['filter-name']}>{filterName}</div>
+        <div className={styles['filter-name']}>
+            {filterName}
+            <span className={styles['dropdown-arrow']}></span>
+        </div>
         {/* <button>Clear All</button> */}
       <ul className={styles['select-list']}>
       {Object.keys(data).map((key: string) => (

@@ -1,9 +1,31 @@
 .wrapper{
     background: $white;
-    padding: 10px;
+    padding: 20px;
 
     .filter-name{
         @include h4-heading;
+        @include flex-space-between;
+
+        .dropdown-arrow{
+            position: relative;
+            display: inline-block;
+            height: 10px;
+            width: 10px;
+            transform: scaleY(-1);
+            transition: 0.2s ease;
+    
+            &::after{
+                position: absolute;
+                content: "";
+                border: 2px solid $black-1;
+                border-width: 2px 2px 0 0;
+                height: 10px;
+                width: 10px;
+                top: -5px;
+                right: -2px;
+                transform: rotate(135deg);
+            }
+        }
     }
 
     .select-list{
