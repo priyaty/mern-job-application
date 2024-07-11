@@ -13,6 +13,10 @@ const JobListingTemplate = () => {
 
   const { isLoading, filteredData, handleOnKeyStroke } = useJobListingTemplate();
 
+  const handleFilteredItems = (items: string[]) => {
+    console.log("items", items);
+  }
+
   return (
     <div className={styles.wrapper}>
       <div className='content-wrapper'>
@@ -21,7 +25,7 @@ const JobListingTemplate = () => {
           <SearchField ariaLabel='Search for keyword' handleOnChange={handleOnKeyStroke} />
 
           <div className={styles['filters']}>
-            <FilterDropdown data={employementType} filterName={"Employement Type"} />
+            <FilterDropdown data={employementType} filterName={"Employement Type"} handleSelectedSet={handleFilteredItems} />
           </div>
         </div>
 
