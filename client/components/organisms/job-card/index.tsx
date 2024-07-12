@@ -12,7 +12,7 @@ import { employementType, jobLocationType, jobSeniorityLevel } from '@/component
 
 const JobCard: React.FC<JobCardProps> = ({ className, data, index }) => {
 
-    const { id, companyName, companyLogo, role, datePosted, location, locationType, jobType, topSkills, seniorityLevel, salary } = data;
+    const { id, companyName, companyLogo, role, datePosted, location, locationType, employmentType, topSkills, seniorityLevel, salary } = data;
 
     const { loaded, showCard } = useJobCard(data, index ? index : null);
 
@@ -32,7 +32,7 @@ const JobCard: React.FC<JobCardProps> = ({ className, data, index }) => {
             </div>
             <div className={styles.tags}>
                 <Tag theme='gray' copy={jobLocationType[locationType]} />
-                <Tag theme='gray' copy={employementType[jobType]} />
+                <Tag theme='gray' copy={employementType[employmentType]} />
                 {seniorityLevel && <Tag theme='gray' copy={jobSeniorityLevel[seniorityLevel]} />}
             </div>
             <div className={styles.skills}>
