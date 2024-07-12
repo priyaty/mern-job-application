@@ -1,16 +1,18 @@
 import { classNames } from "@/utils/class-names";
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import styles from "./FilterDropdown.module.scss";
 import Checkbox from "@/components/molecules/checkbox";
 import { useFilterDropdown } from "./FilterDropdown";
 
 interface FilterDropdownProps {
+  id: string;
   filterName: string;
   className?: string;
-  handleSelectedSet: (selectedItems: string[]) => void;
+  handleSelectedSet: (selectedItems: string[], id: string) => void;
   data: {
     [key: string]: string;
   };
+  handleSetFilters: (id: string) => void;
 }
 
 const FilterDropdown: React.FC<FilterDropdownProps> = ({
@@ -18,8 +20,19 @@ const FilterDropdown: React.FC<FilterDropdownProps> = ({
   data,
   filterName,
   handleSelectedSet,
+  handleSetFilters,
+  id
 }) => {
-  const { handleSelection } = useFilterDropdown(handleSelectedSet);
+  const hasMounted = useRef(false);
+
+  const { handleSelection } = useFilterDropdown(handleSelectedSet, id);
+
+  useEffect(() => {
+    if (!hasMounted.current) {
+      handleSetFilters(id)
+      hasMounted.current = true;
+    }
+  }, [hasMounted, id])
 
   return (
     <div className={classNames(`${styles.wrapper} ${className}`)}>
