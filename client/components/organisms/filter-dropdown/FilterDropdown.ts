@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
-export const useFilterDropdown = (handleSelectedSet: Function) => {
+export const useFilterDropdown = (handleSelectedSet: Function, id: string) => {
     const [selectedItems, setSelectedItems] = useState<string[]>([]);
 
     const handleSelection = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -20,12 +20,10 @@ export const useFilterDropdown = (handleSelectedSet: Function) => {
           selectedItemsArr.splice(index, 1); // Remove the item at the specified index
         }
       }
-      setSelectedItems(selectedItemsArr);
+
+      setSelectedItems(selectedItemsArr);      
+      handleSelectedSet(selectedItemsArr, id);
     };
-  
-    useEffect(() => {
-      handleSelectedSet(selectedItems);
-    }, [selectedItems])
 
     return {
         handleSelection

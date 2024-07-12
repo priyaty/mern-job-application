@@ -25,7 +25,7 @@ const FilterDropdown: React.FC<FilterDropdownProps> = ({
 }) => {
   const hasMounted = useRef(false);
 
-  const { handleSelection } = useFilterDropdown(handleSelectedSet);
+  const { handleSelection } = useFilterDropdown(handleSelectedSet, id);
 
   useEffect(() => {
     if (!hasMounted.current) {
