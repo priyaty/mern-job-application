@@ -8,7 +8,7 @@ interface FilterDropdownProps {
   id: string;
   filterName: string;
   className?: string;
-  handleSelectedSet: (selectedItems: string[]) => void;
+  handleSelectedSet: (selectedItems: string[], id: string) => void;
   data: {
     [key: string]: string;
   };

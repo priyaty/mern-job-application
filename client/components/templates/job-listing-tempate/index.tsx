@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import JobCard from "@/components/organisms/job-card";
 import styles from "./JobListingTemplate.module.scss";
 import CardLoader from "@/components/organisms/card-loader";
@@ -14,27 +14,6 @@ const JobListingTemplate = () => {
   const { isLoading, filteredData, handleOnKeyStroke, handleFilteredItems, setFilters } =
     useJobListingTemplate();
 
-    // const [ jobFilters, setJobFilters ] = useState<FilterType>({});
-
-    // const setFilters = (filterId: string) => {
-    //   // let filtersForData: FilterType = {...jobFilters};
-    //   // filtersForData[filterId] = [];    
-    //   // setJobFilters(filtersForData);
-
-    //   // let filtersForData: string[] = [...jobFilters];
-    //   // console.log(filtersForData);
-      
-    //   // filtersForData.push(filterId);    
-    //   // setJobFilters(prevState => [...prevState, filterId]);
-    //   setJobFilters(prevState => ({...prevState}));
-
-    //   // setJobFilters(prevFilters => {
-    //   //   let filtersForData = [ ...prevFilters ];
-    //   //   filtersForData.push(filterId);  
-    //   //   return filtersForData;
-    //   // });
-    // }
-
   return (
     <div className={styles.wrapper}>
       <div className="content-wrapper">
@@ -49,21 +28,21 @@ const JobListingTemplate = () => {
               id="employment-type"
               data={employementType}
               filterName={"Employement Type"}
-              handleSelectedSet={(filters) => handleFilteredItems(filters, 'employment-type')}
+              handleSelectedSet={handleFilteredItems}
               handleSetFilters={setFilters}
             />
             <FilterDropdown
               id="location-type"
               data={jobLocationType}
               filterName={"Location Type"}
-              handleSelectedSet={(filters) => handleFilteredItems(filters, 'location-type')}
+              handleSelectedSet={handleFilteredItems}
               handleSetFilters={setFilters}
             />
             <FilterDropdown
               id="seniority-level"
               data={jobSeniorityLevel}
               filterName={"Seniority"}
-              handleSelectedSet={(filters) => handleFilteredItems(filters, 'seniority-level')}
+              handleSelectedSet={handleFilteredItems}
               handleSetFilters={setFilters}
             />
           </div>
