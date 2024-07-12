@@ -6,7 +6,7 @@ export const JobCardMockData: ReadonlyArray<JobCardDataProps> = [
         companyLogo: 'company-1',
         companyName: 'Google',
         location: 'USA',
-        locationType: 'on-site',
+        locationType: 'remote',
         jobType: 'full-time',
         datePosted: '05 Jun 2024',
         topSkills: ['React', 'Next', 'TypeScript', 'JavaScript', 'SCSS'],

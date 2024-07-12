@@ -3,10 +3,15 @@ import { debouncer } from "@/utils/debouncer";
 import { fetchData } from "@/utils/fetch-data";
 import { useCallback, useEffect, useState } from "react";
 
+interface FilterType {
+  [key: string]: string[]
+}
+
 export const useJobListingTemplate = () => {
   const [data, setData] = useState<JobCardDataProps[]>([]);
   const [filteredData, setFilteredData] = useState<JobCardDataProps[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [ jobFilters, setJobFilters ] = useState<FilterType>({});
 
   useEffect(() => {
     fetchData("/api/jobs-mock")
@@ -40,31 +45,48 @@ export const useJobListingTemplate = () => {
     debouncedSearch(e)
   }
 
-  const handleFilteredItems = (items: string[]) => {
-    let newDataSet: {}[] = [];
-    
-    if(items.length === 0){
-      setFilteredData(data);
-    }else{
-      const newFilteredData = data.filter((item) => {
-        for(let i = 0; i < items.length; i++){
-          if(item.jobType === items[i]){
-            newDataSet.push(item);
-            return true;
-          }
-        }
-        return false; 
-      });
-  
-      setFilteredData(newFilteredData)
-    }
-
+  const setFilters = (filterId: string) => {
+    setJobFilters(prevState => ({...prevState, [filterId]: []}));
   }
+
+  const handleFilteredItems = (filters: string[], filterId: string) => {
+    // let newDataSet: {}[] = [];
+    // console.log(selectedFilters[filterId]);
+    
+    // let selectedFiltersObj = {...selectedFilters};
+    // selectedFiltersObj[filterId] = filters;
+
+    // if(filters.length === 0){
+    //   setFilteredData(data);
+    // }else{
+    //   const newFilteredData = data.filter((item) => {
+    //     for(let i = 0; i < filters.length; i++){
+    //       if(item.jobType === filters[i]){
+    //         newDataSet.push(item);
+    //         return true;
+    //       }
+    //     }
+    //     return false; 
+    //   });
+  
+    //   setFilteredData(newFilteredData)
+    // }
+    // const filterSet = {...jobFilters}
+    
+    // const newFilteredData = data.filter((item) => {
+      
+    // })
+  }
+
+  useEffect(() => {
+    console.log(jobFilters);
+  }, [jobFilters])
 
   return {
     isLoading,
     filteredData,
     handleOnKeyStroke,
-    handleFilteredItems
+    handleFilteredItems,
+    setFilters
   };
 };

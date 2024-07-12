@@ -1,18 +1,39 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import JobCard from "@/components/organisms/job-card";
 import styles from "./JobListingTemplate.module.scss";
 import CardLoader from "@/components/organisms/card-loader";
 import { useJobListingTemplate } from "./JobListingTemplate";
 import SearchField from "@/components/molecules/search-field";
 import FilterDropdown from "@/components/organisms/filter-dropdown";
-import { employementType } from "./JobListingTemplate.data";
+import { employementType, jobLocationType, jobSeniorityLevel } from "./JobListingTemplate.data";
 
 const JobListingTemplate = () => {
   const cardLoaders: number = 3;
   const loaderArray = new Array(cardLoaders).fill(0);
 
-  const { isLoading, filteredData, handleOnKeyStroke, handleFilteredItems } =
+  const { isLoading, filteredData, handleOnKeyStroke, handleFilteredItems, setFilters } =
     useJobListingTemplate();
+
+    // const [ jobFilters, setJobFilters ] = useState<FilterType>({});
+
+    // const setFilters = (filterId: string) => {
+    //   // let filtersForData: FilterType = {...jobFilters};
+    //   // filtersForData[filterId] = [];    
+    //   // setJobFilters(filtersForData);
+
+    //   // let filtersForData: string[] = [...jobFilters];
+    //   // console.log(filtersForData);
+      
+    //   // filtersForData.push(filterId);    
+    //   // setJobFilters(prevState => [...prevState, filterId]);
+    //   setJobFilters(prevState => ({...prevState}));
+
+    //   // setJobFilters(prevFilters => {
+    //   //   let filtersForData = [ ...prevFilters ];
+    //   //   filtersForData.push(filterId);  
+    //   //   return filtersForData;
+    //   // });
+    // }
 
   return (
     <div className={styles.wrapper}>
@@ -25,9 +46,25 @@ const JobListingTemplate = () => {
 
           <div className={styles["filters"]}>
             <FilterDropdown
+              id="employment-type"
               data={employementType}
               filterName={"Employement Type"}
-              handleSelectedSet={handleFilteredItems}
+              handleSelectedSet={(filters) => handleFilteredItems(filters, 'employment-type')}
+              handleSetFilters={setFilters}
+            />
+            <FilterDropdown
+              id="location-type"
+              data={jobLocationType}
+              filterName={"Location Type"}
+              handleSelectedSet={(filters) => handleFilteredItems(filters, 'location-type')}
+              handleSetFilters={setFilters}
+            />
+            <FilterDropdown
+              id="seniority-level"
+              data={jobSeniorityLevel}
+              filterName={"Seniority"}
+              handleSelectedSet={(filters) => handleFilteredItems(filters, 'seniority-level')}
+              handleSetFilters={setFilters}
             />
           </div>
         </div>
