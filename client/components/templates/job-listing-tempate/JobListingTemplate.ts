@@ -57,7 +57,7 @@ export const useJobListingTemplate = () => {
     let filteredDataItems = data;
     let isFirst = true;
     let isMatch = true;
-    let filtersUnChecked = true;
+    let filtersSelected = false;
     let dataToFilter: JobCardDataProps[] = [];
 
     // 1 - filter the original data based on the filterItems
@@ -88,17 +88,20 @@ export const useJobListingTemplate = () => {
         });
 
         dataToFilter = filteredDataItems;
-        filtersUnChecked = filtersUnChecked || false;
-      }else{
+        filtersSelected = filtersSelected || true;
+      }else{        
         isMatch = isMatch || false;
-        filtersUnChecked = filtersUnChecked || true;
+        filtersSelected = filtersSelected || false;
       }
     }
     
-    console.log("filtersUnChecked", filtersUnChecked);
-    
-    setIsResultsFound(dataToFilter.length > 0)
-    setFilteredData(dataToFilter);
+    if(filtersSelected){
+      setIsResultsFound(dataToFilter.length > 0)
+      setFilteredData(dataToFilter);
+    }else{
+      setIsResultsFound(true);
+      setFilteredData(data)
+    }
   }
 
   return {

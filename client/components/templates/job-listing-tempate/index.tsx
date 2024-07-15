@@ -48,6 +48,8 @@ const JobListingTemplate = () => {
           </div>
         </div>
 
+        <p>Results Displayed: {filteredData.length}</p>
+
         {isResultsFound && <ul className={styles.list}>
           {!isLoading &&
             filteredData.map((item, index) => (
