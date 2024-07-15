@@ -11,7 +11,7 @@ const JobListingTemplate = () => {
   const cardLoaders: number = 3;
   const loaderArray = new Array(cardLoaders).fill(0);
 
-  const { isLoading, filteredData, handleOnKeyStroke, handleFilteredItems, setFilters } =
+  const { isLoading, filteredData, handleOnKeyStroke, handleFilteredItems, setFilters, isResultsFound } =
     useJobListingTemplate();
 
   return (
@@ -48,7 +48,9 @@ const JobListingTemplate = () => {
           </div>
         </div>
 
-        <ul className={styles.list}>
+        <p>Results Displayed: {filteredData.length}</p>
+
+        {isResultsFound && <ul className={styles.list}>
           {!isLoading &&
             filteredData.map((item, index) => (
               <li key={item.id} className={styles["list-item"]}>
@@ -65,7 +67,8 @@ const JobListingTemplate = () => {
                 <CardLoader className={styles["card-loader"]} />
               </li>
             ))}
-        </ul>
+        </ul>}
+        {!isResultsFound && <p>No results found</p>}
       </div>
     </div>
   );

@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-export const useFilterDropdown = (handleSelectedSet: Function, id: string) => {
+export const useFilterDropdown = (handleSelectedSet: Function, handleSetFilters: Function, id: string) => {
+    const hasMounted = useRef(false);
     const [selectedItems, setSelectedItems] = useState<string[]>([]);
 
     const handleSelection = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -21,9 +22,21 @@ export const useFilterDropdown = (handleSelectedSet: Function, id: string) => {
         }
       }
 
+
       setSelectedItems(selectedItemsArr);      
       handleSelectedSet(selectedItemsArr, id);
     };
+
+    useEffect(() => {
+      if (!hasMounted.current) {
+        handleSetFilters(id)
+        hasMounted.current = true;
+      }
+
+      return () => {
+        setSelectedItems([])
+      }
+    }, [hasMounted, id])
 
     return {
         handleSelection
