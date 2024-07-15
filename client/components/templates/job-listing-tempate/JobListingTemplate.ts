@@ -13,6 +13,7 @@ export const useJobListingTemplate = () => {
   const [filteredData, setFilteredData] = useState<JobCardDataProps[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [ jobFilters, setJobFilters ] = useState<FilterType>({});
+  const [ isResultsFound, setIsResultsFound ] = useState<boolean>(true);
 
   useEffect(() => {
     fetchData("/api/jobs-mock")
@@ -53,67 +54,59 @@ export const useJobListingTemplate = () => {
   const handleFilteredItems = (filterItems: string[], filterId: string) => {
     const selectedFilterValues = {...jobFilters, [filterId]: filterItems};
     setJobFilters((prevState) => ({...prevState, [filterId]: filterItems}));
-    // const dataToBeFiltered = filteredData.length === 0 ? [...data] : [...filteredData]
-    let dataToBeFiltered;
     let filteredDataItems = data;
     let isFirst = true;
+    let isMatch = true;
+    let filtersUnChecked = true;
     let dataToFilter: JobCardDataProps[] = [];
 
     // 1 - filter the original data based on the filterItems
-    // console.log(selectedFilterValues);
     
     for(let key in selectedFilterValues){
 
       let selectedFiltersArr = selectedFilterValues[key];
-      // console.log(key, selectedFiltersArr);
       
       if(selectedFiltersArr.length > 0){
-        console.log("isFirst", isFirst, filteredData);
-        
         if(isFirst){
-          // dataToBeFiltered = data;
           dataToFilter = data;
           isFirst = false;
         }
 
         const filterName: string = kebabToCamelCase(key);
-        console.log("starting iteration with", key, selectedFilterValues[key], dataToBeFiltered);
         filteredDataItems = dataToFilter.filter((item: any) => {
     
           for(let i = 0; i < selectedFiltersArr.length; i++){
-            console.log(filterName, item[filterName], selectedFiltersArr[i]);
             if(item[filterName] === selectedFiltersArr[i]){
+              isMatch = isMatch || true;
               return true
+            }else{
+              isMatch = isMatch || false;
             }
           }          
     
           return false
         });
-        console.log(key, filteredDataItems, selectedFiltersArr, dataToBeFiltered);
-        console.log("%cshould set state here to", "color: green;font-weight:bold;", filteredDataItems);
 
         dataToFilter = filteredDataItems;
+        filtersUnChecked = filtersUnChecked || false;
+      }else{
+        isMatch = isMatch || false;
+        filtersUnChecked = filtersUnChecked || true;
       }
     }
     
-    console.log("%cset after every iteration", "color:red", filteredDataItems);
+    console.log("filtersUnChecked", filtersUnChecked);
+    
+    setIsResultsFound(dataToFilter.length > 0)
     setFilteredData(dataToFilter);
-    // console.log(filteredDataItems);
-    // console.log("%cset state", "color: red");
-    
-    // setFilteredData(filteredDataItems)
   }
-
-  useEffect(() => {
-    console.log(filteredData);
-    
-  }, [filteredData])
 
   return {
     isLoading,
     filteredData,
     handleOnKeyStroke,
     handleFilteredItems,
-    setFilters
+    setFilters,
+    isResultsFound
   };
 };
