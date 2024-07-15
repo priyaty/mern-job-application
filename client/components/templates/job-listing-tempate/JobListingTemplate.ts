@@ -13,6 +13,7 @@ export const useJobListingTemplate = () => {
   const [filteredData, setFilteredData] = useState<JobCardDataProps[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [ jobFilters, setJobFilters ] = useState<FilterType>({});
+  const [ isResultsFound, setIsResultsFound ] = useState<boolean>(true);
 
   useEffect(() => {
     fetchData("/api/jobs-mock")
@@ -51,25 +52,56 @@ export const useJobListingTemplate = () => {
   }
 
   const handleFilteredItems = (filterItems: string[], filterId: string) => {
-    const filterName: string = kebabToCamelCase(filterId);
+    const selectedFilterValues = {...jobFilters, [filterId]: filterItems};
     setJobFilters((prevState) => ({...prevState, [filterId]: filterItems}));
-    const dataToBeFiltered = filteredData.length === 0 ? [...data] : [...filteredData]
+    let filteredDataItems = data;
+    let isFirst = true;
+    let isMatch = true;
+    let filtersSelected = false;
+    let dataToFilter: JobCardDataProps[] = [];
 
-    const newFilteredData = dataToBeFiltered.filter((item: any) => {
-
-      for(let i = 0; i < filterItems.length; i++){
-        console.log(item[filterName], filterItems[i]);
-        if(item[filterName] === filterItems[i]){
-          return true;
-        }
-      }
-
-      return false;
-    });
-
-    console.log(newFilteredData);
+    // 1 - filter the original data based on the filterItems
     
-    setFilteredData(newFilteredData)
+    for(let key in selectedFilterValues){
+
+      let selectedFiltersArr = selectedFilterValues[key];
+      
+      if(selectedFiltersArr.length > 0){
+        if(isFirst){
+          dataToFilter = data;
+          isFirst = false;
+        }
+
+        const filterName: string = kebabToCamelCase(key);
+        filteredDataItems = dataToFilter.filter((item: any) => {
+    
+          for(let i = 0; i < selectedFiltersArr.length; i++){
+            if(item[filterName] === selectedFiltersArr[i]){
+              isMatch = isMatch || true;
+              return true
+            }else{
+              isMatch = isMatch || false;
+            }
+          }          
+    
+          return false
+        });
+
+        dataToFilter = filteredDataItems;
+        filtersSelected = filtersSelected || true;
+      }else{        
+        isMatch = isMatch || false;
+        filtersSelected = filtersSelected || false;
+      }
+    }
+    
+    if(filtersSelected){
+      setIsResultsFound(dataToFilter.length > 0)
+      setFilteredData(dataToFilter);
+    }else{
+      setIsResultsFound(true);
+      setFilteredData(data)
+    }
   }
 
   return {
@@ -77,6 +109,7 @@ export const useJobListingTemplate = () => {
     filteredData,
     handleOnKeyStroke,
     handleFilteredItems,
-    setFilters
+    setFilters,
+    isResultsFound
   };
 };
