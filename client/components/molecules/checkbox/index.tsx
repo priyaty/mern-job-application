@@ -11,7 +11,7 @@ interface CheckboxProps {
 
 const Checkbox: React.FC<CheckboxProps> = ({ id, label, checked, onChange, className }) => {
   return (
-    <div className={styles.wrapper}>
+    <div className={`${styles.wrapper} ${className}`}>
       <input
         type="checkbox"
         id={id}

@@ -51,26 +51,63 @@ export const useJobListingTemplate = () => {
   }
 
   const handleFilteredItems = (filterItems: string[], filterId: string) => {
-    const filterName: string = kebabToCamelCase(filterId);
+    const selectedFilterValues = {...jobFilters, [filterId]: filterItems};
     setJobFilters((prevState) => ({...prevState, [filterId]: filterItems}));
-    const dataToBeFiltered = filteredData.length === 0 ? [...data] : [...filteredData]
+    // const dataToBeFiltered = filteredData.length === 0 ? [...data] : [...filteredData]
+    let dataToBeFiltered;
+    let filteredDataItems = data;
+    let isFirst = true;
+    let dataToFilter: JobCardDataProps[] = [];
 
-    const newFilteredData = dataToBeFiltered.filter((item: any) => {
-
-      for(let i = 0; i < filterItems.length; i++){
-        console.log(item[filterName], filterItems[i]);
-        if(item[filterName] === filterItems[i]){
-          return true;
-        }
-      }
-
-      return false;
-    });
-
-    console.log(newFilteredData);
+    // 1 - filter the original data based on the filterItems
+    // console.log(selectedFilterValues);
     
-    setFilteredData(newFilteredData)
+    for(let key in selectedFilterValues){
+
+      let selectedFiltersArr = selectedFilterValues[key];
+      // console.log(key, selectedFiltersArr);
+      
+      if(selectedFiltersArr.length > 0){
+        console.log("isFirst", isFirst, filteredData);
+        
+        if(isFirst){
+          // dataToBeFiltered = data;
+          dataToFilter = data;
+          isFirst = false;
+        }
+
+        const filterName: string = kebabToCamelCase(key);
+        console.log("starting iteration with", key, selectedFilterValues[key], dataToBeFiltered);
+        filteredDataItems = dataToFilter.filter((item: any) => {
+    
+          for(let i = 0; i < selectedFiltersArr.length; i++){
+            console.log(filterName, item[filterName], selectedFiltersArr[i]);
+            if(item[filterName] === selectedFiltersArr[i]){
+              return true
+            }
+          }          
+    
+          return false
+        });
+        console.log(key, filteredDataItems, selectedFiltersArr, dataToBeFiltered);
+        console.log("%cshould set state here to", "color: green;font-weight:bold;", filteredDataItems);
+
+        dataToFilter = filteredDataItems;
+      }
+    }
+    
+    console.log("%cset after every iteration", "color:red", filteredDataItems);
+    setFilteredData(dataToFilter);
+    // console.log(filteredDataItems);
+    // console.log("%cset state", "color: red");
+    
+    // setFilteredData(filteredDataItems)
   }
+
+  useEffect(() => {
+    console.log(filteredData);
+    
+  }, [filteredData])
 
   return {
     isLoading,
