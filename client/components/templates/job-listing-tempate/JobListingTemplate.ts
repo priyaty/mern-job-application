@@ -54,28 +54,28 @@ export const useJobListingTemplate = () => {
   const handleFieldValueFilter = (fieldValue: string) => {
     let dataToFilter: JobCardDataProps[] = filteredData.length > 0 ? filteredData : data;
     
-    if(dataToFilter.length > 0){
-      const newFilteredData = data.filter((item) => {        
-        if(item.companyName.toLowerCase().includes(fieldValue) || item.role.toLowerCase().includes(fieldValue)){
-          return item
-        }
-      })
+    if(fieldValue.length > 0){
+      if(dataToFilter.length > 0){
+        const newFilteredData = dataToFilter.filter((item) => {     
+          if(item.companyName.toLowerCase().includes(fieldValue) || item.role.toLowerCase().includes(fieldValue)){
+            return item
+          }
+        })
+    
+        setFilteredData(newFilteredData)
   
-      setFilteredData(newFilteredData)
-
-      return newFilteredData;
+        return newFilteredData;
+      }
     }
 
-    return [];
+    return null;
   }
 
   const handleSelectedFilterSearch = (newFilteredData: JobCardDataProps[]) => {
     let filteredDataItems = data;
-    let isFirst = true;
     let isMatch = true;
     let filtersSelected = false;
     let dataToFilter: JobCardDataProps[] = newFilteredData.length > 0 ? newFilteredData : data;
-    console.log("filteredData", newFilteredData);
     
     // 1 - filter the original data based on the filterItems    
     for(let key in jobFilters){
@@ -83,11 +83,6 @@ export const useJobListingTemplate = () => {
       let selectedFiltersArr = jobFilters[key];
       
       if(selectedFiltersArr.length > 0){
-        if(isFirst){
-          // dataToFilter = data;
-          isFirst = false;
-        }
-
         const filterName: string = kebabToCamelCase(key);
         filteredDataItems = dataToFilter.filter((item: any) => {
     
@@ -122,18 +117,32 @@ export const useJobListingTemplate = () => {
 
   const handleSearch = useCallback(() => {
     // setResetFilters(false)
-    let dataFiltered: JobCardDataProps[] = [];
+    let dataFiltered: JobCardDataProps[] | null = null;
+
+    // null - no search query entered
+    // [] - invalid entry
+    // [...] - some data filtered
 
     if(searchQueryValue.length > 0){
       dataFiltered = handleFieldValueFilter(searchQueryValue)
+    }else{
+      dataFiltered = null;
     }
 
-    const totalFilterSelected = Object.keys(jobFilters).filter(item => jobFilters[item].length > 0)
+    if(dataFiltered !== null && dataFiltered.length === 0){
+      setIsResultsFound(false)
+    }else{
+      const totalFilterSelected = Object.keys(jobFilters).filter(item => jobFilters[item].length > 0)
     
-    // search based on the filters selected
-
-    if(totalFilterSelected.length > 0){
-      handleSelectedFilterSearch(dataFiltered)
+      // search based on the filters selected
+      
+      if(totalFilterSelected.length > 0){
+        if(dataFiltered !== null && dataFiltered.length > 0){
+          handleSelectedFilterSearch(dataFiltered);
+        }else{
+          handleSelectedFilterSearch(data)
+        }
+      }
     }
   }, [searchQueryValue, jobFilters])
 
