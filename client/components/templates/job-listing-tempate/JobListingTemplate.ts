@@ -15,6 +15,7 @@ export const useJobListingTemplate = () => {
   const [ isResultsFound, setIsResultsFound ] = useState<boolean>(true);
   const [ searchQueryValue, setSearchQueryValue ] = useState<string>("");
   const [ resetFilters, setResetFilters ] = useState<boolean>(false);
+  const [ disableSearch, setDisableSearch ] = useState<boolean>(true);
 
   useEffect(() => {
     fetchData("/api/jobs-mock")
@@ -31,6 +32,20 @@ export const useJobListingTemplate = () => {
         setIsLoading(false);
       });
   }, []);
+
+  useEffect(() => {
+    if(searchQueryValue.length > 0){
+      setDisableSearch(false)
+    }else{
+      const totalFilterSelected = Object.keys(jobFilters).filter(item => jobFilters[item].length > 0);
+
+      if(totalFilterSelected.length > 0){
+        setDisableSearch(false)
+      }else{
+        setDisableSearch(true)
+      }
+    }
+  }, [jobFilters, searchQueryValue])
 
   const clearSearch = useCallback(() => {
     let timeout;
@@ -153,7 +168,8 @@ export const useJobListingTemplate = () => {
   }, [searchQueryValue, jobFilters])
 
   const handleOnKeyStroke = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchQueryValue(e.target.value)
+    const inputValue = e.target.value.trim();
+    setSearchQueryValue(inputValue);
   }
 
   const setFiltersObject = (filterId: string) => {
@@ -175,6 +191,7 @@ export const useJobListingTemplate = () => {
     clearSearch,
     handleSearch,
     searchQueryValue,
-    resetFilters
+    resetFilters,
+    disableSearch
   };
 };

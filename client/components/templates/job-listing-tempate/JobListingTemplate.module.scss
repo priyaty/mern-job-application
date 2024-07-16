@@ -18,6 +18,15 @@
     }
 }
 
+.results-copy{
+    grid-column: 3 / span 3;
+    align-self: center;
+
+    b{
+        font-weight: 600;
+    }
+}
+
 .list{
     display: flex;
     justify-content: space-between;

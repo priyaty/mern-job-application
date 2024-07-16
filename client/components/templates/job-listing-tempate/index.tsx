@@ -26,7 +26,8 @@ const JobListingTemplate = () => {
     clearSearch,
     handleSearch,
     searchQueryValue,
-    resetFilters
+    resetFilters,
+    disableSearch
   } = useJobListingTemplate();
 
   return (
@@ -66,10 +67,10 @@ const JobListingTemplate = () => {
             />
           </div>
         </div>
-        <Button buttonCopy="Search" onClick={handleSearch} />
+        <Button buttonCopy="Search" onClick={handleSearch} disabled={disableSearch} />
         <Button buttonCopy="Clear Search" onClick={clearSearch} />
 
-        <p>Results Displayed: {filteredData.length}</p>
+        <p className={styles['results-copy']}>Results Displayed: <b>{filteredData.length}</b></p>
 
         {isResultsFound && (
           <ul className={styles.list}>
