@@ -9,9 +9,21 @@
 
 .filters{
     display: flex;
+    align-items: baseline;
+    margin-top: 20px;
+    column-gap: 20px;
     
     & > * {
         flex: 1;
+    }
+}
+
+.results-copy{
+    grid-column: 3 / span 3;
+    align-self: center;
+
+    b{
+        font-weight: 600;
     }
 }
 

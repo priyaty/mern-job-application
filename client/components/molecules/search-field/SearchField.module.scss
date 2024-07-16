@@ -17,4 +17,21 @@
    .icon{
     @include size(20px);
    }
+
+   .close-button{
+     border: 0;
+     padding: 0;
+     background: transparent;
+
+     .close-icon{
+          color: $gray;
+          transition: 0.2s ease;
+     }
+
+     &:hover{
+          .close-icon{
+               color: $black-1;
+          }
+     }
+   }
 }

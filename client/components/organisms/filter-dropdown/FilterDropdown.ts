@@ -1,16 +1,20 @@
-import { useEffect, useRef, useState } from "react";
+import useOutsideClick from "@/hook/useOutsideClick";
+import { RefObject, useEffect, useRef, useState } from "react";
 
-export const useFilterDropdown = (handleSelectedSet: Function, handleSetFilters: Function, id: string) => {
+export const useFilterDropdown = (listWrapperRef: RefObject<HTMLDivElement>, handleSelectedSet: Function, handleSetFilters: Function, id: string, isClearAll?: boolean) => {
     const hasMounted = useRef(false);
     const [selectedItems, setSelectedItems] = useState<string[]>([]);
+    const [ toggleDropdown, setToggleDropdown ] = useState<boolean>(false);
+    const [ defaultHeight, setDefaultHeight ] = useState<number>(0);
 
     const handleSelection = (e: React.ChangeEvent<HTMLInputElement>) => {
+      
       const targetItem = e.target;
       const selectedId = targetItem.id;
       const checkedStatus = targetItem.checked;
   
       const selectedItemsArr = [...selectedItems];
-  
+      setToggleDropdown(false)
       if (checkedStatus) {
         selectedItemsArr.push(selectedId);
       } else {
@@ -22,10 +26,32 @@ export const useFilterDropdown = (handleSelectedSet: Function, handleSetFilters:
         }
       }
 
-
-      setSelectedItems(selectedItemsArr);      
+      setSelectedItems(selectedItemsArr);
+      // console.log(selectedItemsArr);
+      
       handleSelectedSet(selectedItemsArr, id);
     };
+
+    const handleDropdownClick = () => {      
+      setToggleDropdown(prevState => !prevState)
+    }
+
+    const closeDropdown = () => {
+      setToggleDropdown(false);
+    }
+
+    // TODO: this hook does not work correctly
+    // useOutsideClick(listWrapperRef, closeDropdown)
+
+    useEffect(() => {
+      if(listWrapperRef.current){
+        if(toggleDropdown){
+          listWrapperRef.current.style.height = defaultHeight+'px';
+        }else{
+          listWrapperRef.current.style.height = 0+'px';
+        }
+      }      
+    }, [toggleDropdown])
 
     useEffect(() => {
       if (!hasMounted.current) {
@@ -38,7 +64,24 @@ export const useFilterDropdown = (handleSelectedSet: Function, handleSetFilters:
       }
     }, [hasMounted, id])
 
+    useEffect(() => {
+      if(listWrapperRef.current){
+        setDefaultHeight(listWrapperRef.current.scrollHeight)
+      }
+    }, [])
+
+    useEffect(() => {
+      if(isClearAll){        
+        setSelectedItems([]);
+      }
+
+      setToggleDropdown(false)
+    }, [isClearAll])
+
     return {
-        handleSelection
+        handleSelection,
+        toggleDropdown,
+        handleDropdownClick,
+        selectedItems
     }
 }
