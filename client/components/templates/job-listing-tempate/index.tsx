@@ -68,7 +68,7 @@ const JobListingTemplate = () => {
           </div>
         </div>
         <Button buttonCopy="Search" onClick={handleSearch} disabled={disableSearch} />
-        <Button buttonCopy="Clear Search" onClick={clearSearch} />
+        <Button buttonCopy="Clear Search" onClick={clearSearch} disabled={disableSearch} />
 
         <p className={styles['results-copy']}>Results Displayed: <b>{filteredData.length}</b></p>
 
