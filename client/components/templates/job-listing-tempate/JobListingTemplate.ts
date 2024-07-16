@@ -17,31 +17,38 @@ export const useJobListingTemplate = () => {
 
   useEffect(() => {
     fetchData("/api/jobs-mock")
-      .then((data) => {
-        setData(data);
-        setFilteredData(data)
+      .then((jobData) => {
+        setData(jobData);
+        setFilteredData(jobData);
+        console.log("data is set");
+        
       })
       .catch((error) => {
         // TODO: if an error is thrown, do something. or show an error message
+        // console.log("error in setting");
+        
       })
       .finally(() => {
         setIsLoading(false);
       });
   }, []);
 
-  const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleSearch = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const searchQuery = e.target.value.toLowerCase();
+
+    if(data.length > 0){
     
-    const newFilteredData = data.filter((item) => {
-      if(item.companyName.toLowerCase().includes(searchQuery) || item.role.toLowerCase().includes(searchQuery)){
-        return item
-      }
-    })
+      const newFilteredData = data.filter((item) => {        
+        if(item.companyName.toLowerCase().includes(searchQuery) || item.role.toLowerCase().includes(searchQuery)){
+          return item
+        }
+      })
+  
+      setFilteredData(newFilteredData)
+    }
+  }, [data])
 
-    setFilteredData(newFilteredData)
-  }
-
-  const debouncedSearch = useCallback(debouncer(handleSearch, 400), []);
+  const debouncedSearch = debouncer(handleSearch, 400);
 
   const handleOnKeyStroke = (e: React.ChangeEvent<HTMLInputElement>) => {
     debouncedSearch(e)
@@ -60,6 +67,7 @@ export const useJobListingTemplate = () => {
     let filtersSelected = false;
     let dataToFilter: JobCardDataProps[] = [];
 
+    console.log(data);
     // 1 - filter the original data based on the filterItems
     
     for(let key in selectedFilterValues){
