@@ -13,7 +13,7 @@ interface FilterDropdownProps {
     [key: string]: string;
   };
   handleSetFilters: (id: string) => void;
-  isUncheckAll?: boolean;
+  isClearAll?: boolean;
 }
 
 const FilterDropdownComponent: React.FC<FilterDropdownProps> = ({
@@ -22,7 +22,7 @@ const FilterDropdownComponent: React.FC<FilterDropdownProps> = ({
   filterName,
   handleSelectedSet,
   handleSetFilters,
-  isUncheckAll,
+  isClearAll,
   id,
 }) => {
   const listWrapperRef = useRef(null);
@@ -31,12 +31,13 @@ const FilterDropdownComponent: React.FC<FilterDropdownProps> = ({
     handleSelection,
     handleDropdownClick,
     toggleDropdown,
-    selectedItems,
+    selectedItems
   } = useFilterDropdown(
     listWrapperRef,
     handleSelectedSet,
     handleSetFilters,
-    id
+    id,
+    isClearAll
   );
 
   return (
@@ -51,7 +52,6 @@ const FilterDropdownComponent: React.FC<FilterDropdownProps> = ({
         {filterName}
         <span className={styles["dropdown-arrow"]}></span>
       </div>
-      {/* <button>Clear All</button> */}
       <div className={styles["list-wrapper"]} ref={listWrapperRef}>
         <ul className={styles["select-list"]}>
           {Object.keys(data).map((key: string, index) => {

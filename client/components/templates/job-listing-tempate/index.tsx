@@ -26,8 +26,7 @@ const JobListingTemplate = () => {
     clearSearch,
     handleSearch,
     searchQueryValue,
-    // resetFilters,
-    // jobFilters
+    resetFilters
   } = useJobListingTemplate();
 
   return (
@@ -47,7 +46,7 @@ const JobListingTemplate = () => {
               filterName={"Employement Type"}
               handleSelectedSet={handleFilteredItems}
               handleSetFilters={setFiltersObject}
-              // isUncheckAll={resetFilters}
+              isClearAll={resetFilters}
             />
             <FilterDropdown
               id="location-type"
@@ -55,7 +54,7 @@ const JobListingTemplate = () => {
               filterName={"Location Type"}
               handleSelectedSet={handleFilteredItems}
               handleSetFilters={setFiltersObject}
-              // isUncheckAll={resetFilters}
+              isClearAll={resetFilters}
             />
             <FilterDropdown
               id="seniority-level"
@@ -63,7 +62,7 @@ const JobListingTemplate = () => {
               filterName={"Seniority"}
               handleSelectedSet={handleFilteredItems}
               handleSetFilters={setFiltersObject}
-              // isUncheckAll={resetFilters}
+              isClearAll={resetFilters}
             />
           </div>
         </div>

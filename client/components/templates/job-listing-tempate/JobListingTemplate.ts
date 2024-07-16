@@ -14,7 +14,7 @@ export const useJobListingTemplate = () => {
   const [ jobFilters, setJobFilters ] = useState<FilterType>({});
   const [ isResultsFound, setIsResultsFound ] = useState<boolean>(true);
   const [ searchQueryValue, setSearchQueryValue ] = useState<string>("");
-  // const [ resetFilters, setResetFilters ] = useState<boolean>(true);
+  const [ resetFilters, setResetFilters ] = useState<boolean>(false);
 
   useEffect(() => {
     fetchData("/api/jobs-mock")
@@ -33,7 +33,7 @@ export const useJobListingTemplate = () => {
   }, []);
 
   const clearSearch = useCallback(() => {
-    // setFilteredData(data)
+    let timeout;
 
     // reset the filters
     const jobFilterArr = {...jobFilters};
@@ -45,7 +45,14 @@ export const useJobListingTemplate = () => {
 
     setJobFilters(jobFilterArr);
     setSearchQueryValue("");
-    // setResetFilters(true)
+    setFilteredData(data)
+
+    setResetFilters(true);
+
+    clearTimeout(timeout)
+    timeout = setTimeout(() => {
+      setResetFilters(false)
+    }, 10)
 
     // reset the isResultFound = true
     // reset filteredData = data
@@ -116,7 +123,6 @@ export const useJobListingTemplate = () => {
   }
 
   const handleSearch = useCallback(() => {
-    // setResetFilters(false)
     let dataFiltered: JobCardDataProps[] | null = null;
 
     // null - no search query entered
@@ -169,7 +175,6 @@ export const useJobListingTemplate = () => {
     clearSearch,
     handleSearch,
     searchQueryValue,
-    // resetFilters,
-    // jobFilters
+    resetFilters
   };
 };
