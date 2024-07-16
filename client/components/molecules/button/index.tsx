@@ -17,7 +17,7 @@ const Button: React.FC<ButtonDataProps> = ({ buttonCopy, disabled, type, classNa
   return (
     <>
       {href && <Link href={href} className={classNames(`${styles.wrapper} ${styles['is-'+shape]} ${className}`)} >{buttonCopy}</Link>}
-      {(!href && onClick) && <button className={classNames(`${styles.wrapper} ${styles['is-'+shape]} ${className}`)} disabled={disabled} type={type} onClick={onClick}>
+      {(!href && onClick) && <button className={classNames(`${styles.wrapper} ${styles['is-'+shape]} ${className}`)} disabled={disabled} type={type ? type : "button"} onClick={onClick}>
         {buttonCopy}
     </button>}
     </>
