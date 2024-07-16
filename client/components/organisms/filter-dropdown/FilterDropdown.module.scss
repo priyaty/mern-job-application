@@ -1,16 +1,37 @@
 .wrapper{
     background: $white;
-    padding: 20px;
+    position: relative;
+    z-index: 1;
+    
+    &.is-open{
+        box-shadow: 0 0 10px 4px rgba($light-gray, 0.4);
+
+        .list-wrapper{
+            box-shadow: 0 0 10px 4px rgba($light-gray, 0.4);
+        }
+
+        .filter-name{
+            .dropdown-arrow{
+                transform: scaleY(1);
+            }
+        }
+    }
 
     .filter-name{
-        @include h4-heading;
+        @include h5-heading;
         @include flex-space-between;
+
+        padding: 20px;
+        cursor: pointer;
+        position: relative;
+        background: $white;
+        z-index: 1;
 
         .dropdown-arrow{
             position: relative;
             display: inline-block;
-            height: 10px;
-            width: 10px;
+            height: 7px;
+            width: 7px;
             transform: scaleY(-1);
             transition: 0.2s ease;
     
@@ -19,8 +40,8 @@
                 content: "";
                 border: 2px solid $black-1;
                 border-width: 2px 2px 0 0;
-                height: 10px;
-                width: 10px;
+                height: 7px;
+                width: 7px;
                 top: -5px;
                 right: -2px;
                 transform: rotate(135deg);
@@ -28,8 +49,19 @@
         }
     }
 
+    .list-wrapper{
+        position: absolute;
+        width: 100%;
+        background: $white;
+        overflow: hidden;
+        height: 0;
+        transition: 0.2s ease height;
+    }
+
     .select-list{
-        margin-top: 20px;
+        padding: 20px;
+        padding-top: 0;
+        
         .item{
             padding: 10px 0;
 

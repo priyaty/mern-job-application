@@ -28,6 +28,12 @@
     line-height: 1.2;
 }
 
+@mixin h5-heading{
+    @include font(400, $open-sans);
+    font-size: 14px;
+    line-height: 1.2;
+}
+
 .h1{
     @include h1-heading;
 }
@@ -38,4 +44,8 @@
 
 .h4{
     @include h4-heading;
+}
+
+.h5{
+    @include h5-heading;
 }

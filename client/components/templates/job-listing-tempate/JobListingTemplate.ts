@@ -1,5 +1,4 @@
 import { JobCardDataProps } from "@/components/organisms/job-card/JobCard.types";
-import { debouncer } from "@/utils/debouncer";
 import { fetchData } from "@/utils/fetch-data";
 import { kebabToCamelCase } from "@/utils/functions";
 import { useCallback, useEffect, useState } from "react";
@@ -14,6 +13,8 @@ export const useJobListingTemplate = () => {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [ jobFilters, setJobFilters ] = useState<FilterType>({});
   const [ isResultsFound, setIsResultsFound ] = useState<boolean>(true);
+  const [ searchQueryValue, setSearchQueryValue ] = useState<string>("");
+  // const [ resetFilters, setResetFilters ] = useState<boolean>(true);
 
   useEffect(() => {
     fetchData("/api/jobs-mock")
@@ -31,53 +32,59 @@ export const useJobListingTemplate = () => {
       });
   }, []);
 
-  const resetFilters = () => {
-    setFilteredData(data)
-  }
+  const clearSearch = useCallback(() => {
+    // setFilteredData(data)
 
-  const handleSearch = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    const searchQuery = e.target.value.toLowerCase();
+    // reset the filters
+    const jobFilterArr = {...jobFilters};
+    for(let key in jobFilterArr){
+      if(jobFilterArr[key].length > 0){
+        jobFilterArr[key] = []
+      }
+    }
 
-    if(data.length > 0){
+    setJobFilters(jobFilterArr);
+    setSearchQueryValue("");
+    // setResetFilters(true)
+
+    // reset the isResultFound = true
+    // reset filteredData = data
+  }, [jobFilters, searchQueryValue])
+
+  const handleFieldValueFilter = (fieldValue: string) => {
+    let dataToFilter: JobCardDataProps[] = filteredData.length > 0 ? filteredData : data;
     
+    if(dataToFilter.length > 0){
       const newFilteredData = data.filter((item) => {        
-        if(item.companyName.toLowerCase().includes(searchQuery) || item.role.toLowerCase().includes(searchQuery)){
+        if(item.companyName.toLowerCase().includes(fieldValue) || item.role.toLowerCase().includes(fieldValue)){
           return item
         }
       })
   
       setFilteredData(newFilteredData)
+
+      return newFilteredData;
     }
-  }, [data])
 
-  const debouncedSearch = debouncer(handleSearch, 400);
-
-  const handleOnKeyStroke = (e: React.ChangeEvent<HTMLInputElement>) => {
-    debouncedSearch(e)
+    return [];
   }
 
-  const setFilters = (filterId: string) => {
-    setJobFilters(prevState => ({...prevState, [filterId]: []}));
-  }
-
-  const handleFilteredItems = (filterItems: string[], filterId: string) => {
-    const selectedFilterValues = {...jobFilters, [filterId]: filterItems};
-    setJobFilters((prevState) => ({...prevState, [filterId]: filterItems}));
+  const handleSelectedFilterSearch = (newFilteredData: JobCardDataProps[]) => {
     let filteredDataItems = data;
     let isFirst = true;
     let isMatch = true;
     let filtersSelected = false;
-    let dataToFilter: JobCardDataProps[] = [];
-
-    // 1 - filter the original data based on the filterItems
+    let dataToFilter: JobCardDataProps[] = newFilteredData.length > 0 ? newFilteredData : data;
+    console.log("filteredData", newFilteredData);
     
-    for(let key in selectedFilterValues){
+    // 1 - filter the original data based on the filterItems    
+    for(let key in jobFilters){
 
-      let selectedFiltersArr = selectedFilterValues[key];
+      let selectedFiltersArr = jobFilters[key];
       
       if(selectedFiltersArr.length > 0){
         if(isFirst){
-          dataToFilter = data;
+          // dataToFilter = data;
           isFirst = false;
         }
 
@@ -113,13 +120,47 @@ export const useJobListingTemplate = () => {
     }
   }
 
+  const handleSearch = useCallback(() => {
+    // setResetFilters(false)
+    let dataFiltered: JobCardDataProps[] = [];
+
+    if(searchQueryValue.length > 0){
+      dataFiltered = handleFieldValueFilter(searchQueryValue)
+    }
+
+    const totalFilterSelected = Object.keys(jobFilters).filter(item => jobFilters[item].length > 0)
+    
+    // search based on the filters selected
+
+    if(totalFilterSelected.length > 0){
+      handleSelectedFilterSearch(dataFiltered)
+    }
+  }, [searchQueryValue, jobFilters])
+
+  const handleOnKeyStroke = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchQueryValue(e.target.value)
+  }
+
+  const setFiltersObject = (filterId: string) => {
+    // when the component is first mounted, check which filter categories are there and create an object based on that
+    setJobFilters(prevState => ({...prevState, [filterId]: []}));
+  }
+
+  const handleFilteredItems = (filterItems: string[], filterId: string) => {
+    setJobFilters((prevState) => ({...prevState, [filterId]: filterItems}));
+  }
+
   return {
     isLoading,
     filteredData,
     handleOnKeyStroke,
     handleFilteredItems,
-    setFilters,
+    setFiltersObject,
     isResultsFound,
-    resetFilters
+    clearSearch,
+    handleSearch,
+    searchQueryValue,
+    // resetFilters,
+    // jobFilters
   };
 };
