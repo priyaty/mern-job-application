@@ -19,9 +19,7 @@ export const useJobListingTemplate = () => {
     fetchData("/api/jobs-mock")
       .then((jobData) => {
         setData(jobData);
-        setFilteredData(jobData);
-        console.log("data is set");
-        
+        setFilteredData(jobData);        
       })
       .catch((error) => {
         // TODO: if an error is thrown, do something. or show an error message
@@ -32,6 +30,10 @@ export const useJobListingTemplate = () => {
         setIsLoading(false);
       });
   }, []);
+
+  const resetFilters = () => {
+    setFilteredData(data)
+  }
 
   const handleSearch = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const searchQuery = e.target.value.toLowerCase();
@@ -67,7 +69,6 @@ export const useJobListingTemplate = () => {
     let filtersSelected = false;
     let dataToFilter: JobCardDataProps[] = [];
 
-    console.log(data);
     // 1 - filter the original data based on the filterItems
     
     for(let key in selectedFilterValues){
@@ -118,6 +119,7 @@ export const useJobListingTemplate = () => {
     handleOnKeyStroke,
     handleFilteredItems,
     setFilters,
-    isResultsFound
+    isResultsFound,
+    resetFilters
   };
 };

@@ -11,7 +11,7 @@ const JobListingTemplate = () => {
   const cardLoaders: number = 3;
   const loaderArray = new Array(cardLoaders).fill(0);
 
-  const { isLoading, filteredData, handleOnKeyStroke, handleFilteredItems, setFilters, isResultsFound } =
+  const { isLoading, filteredData, handleOnKeyStroke, handleFilteredItems, setFilters, isResultsFound, resetFilters } =
     useJobListingTemplate();
 
   return (
@@ -21,6 +21,7 @@ const JobListingTemplate = () => {
           <SearchField
             ariaLabel="Search for keyword"
             handleOnChange={handleOnKeyStroke}
+            clearAll={resetFilters}
           />
 
           <div className={styles["filters"]}>
