@@ -12,7 +12,8 @@ interface SearchFieldProps {
   handleOnKeyDown?: (e: React.KeyboardEvent<HTMLInputElement>) => void;
   showSearchButton?: boolean;
   handleSearchClick?: () => void;
-  handleResetFilteredData: () => void;
+  handleResetFilteredData?: () => void;
+  showResetButton?: boolean;
 }
 
 const SearchField: React.FC<SearchFieldProps> = ({
@@ -23,12 +24,16 @@ const SearchField: React.FC<SearchFieldProps> = ({
   handleOnKeyDown,
   showSearchButton,
   handleSearchClick,
-  handleResetFilteredData
+  handleResetFilteredData,
+  showResetButton
 }) => {
 
   const [ searchButtonHidden, setSearchButtonHidden ] = useState<boolean>(false);
   const [ searchButtonHiddenCss, setSearchButtonHiddenCss ] = useState<boolean>(false);
   const [ isSearchDisabled, setIsSearchDisabled ] = useState<boolean>(true);
+
+  const [ resetButtonHidden, setResetButtonHidden ] = useState<boolean>(false);
+  const [ resetButtonHiddenCss, setResetButtonHiddenCss ] = useState<boolean>(false);
 
   const handleOnInput = (e: React.ChangeEvent<HTMLInputElement>) => {
     handleOnChange && handleOnChange(e);
@@ -37,22 +42,40 @@ const SearchField: React.FC<SearchFieldProps> = ({
   }
 
   useEffect(() => {
-    let timeout;    
+    let timeout;
+    clearTimeout(timeout);
 
     if(showSearchButton){      
       setSearchButtonHidden(false);
-      clearTimeout(timeout);
       timeout = setTimeout(() => {
         setSearchButtonHiddenCss(false)
       }, 1)
     }else{
       setSearchButtonHiddenCss(true);
-      clearTimeout(timeout);
       timeout = setTimeout(() => {
         setSearchButtonHidden(true)
       }, 200)
     }
   }, [showSearchButton])
+
+  useEffect(() => {
+    let timeout;
+
+    clearTimeout(timeout);
+
+    if(showResetButton){
+      setResetButtonHidden(false);
+      timeout = setTimeout(() => {
+        setResetButtonHiddenCss(false)
+      }, 1)
+    }else{
+      setResetButtonHiddenCss(true);
+      timeout = setTimeout(() => {
+        setResetButtonHidden(true)
+      }, 200);
+    }
+
+  }, [showResetButton])
 
   return (
     <div
@@ -68,9 +91,11 @@ const SearchField: React.FC<SearchFieldProps> = ({
         value={value}
         onKeyDown={handleOnKeyDown}
       />
-      <button type="button" className={styles['reset-button']} onClick={handleResetFilteredData}>
+
+      {(!resetButtonHidden && handleResetFilteredData) && <button type="button" className={classNames(`${styles['reset-button']} ${resetButtonHiddenCss ? styles['is-hidden'] : ''}`)} onClick={handleResetFilteredData} >
         <SvgIcon name="reset" className={styles['reset-icon']} />
-      </button>
+      </button>}
+
       {!searchButtonHidden && handleSearchClick && (
         <Button
           buttonCopy="Search"
