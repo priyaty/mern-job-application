@@ -78,7 +78,7 @@ export const useJobListingTemplate = () => {
     
     if(fieldValue.length > 0){
       if(dataToFilter.length > 0){
-        const newFilteredData = dataToFilter.filter((item) => {     
+        const newFilteredData = data.filter((item) => {     
           if(item.companyName.toLowerCase().includes(fieldValue) || item.role.toLowerCase().includes(fieldValue)){
             return item
           }
@@ -144,7 +144,7 @@ export const useJobListingTemplate = () => {
     // [] - invalid entry
     // [...] - some data filtered
 
-    if(searchQueryValue.length > 0){
+    if(searchQueryValue.length > 0){      
       dataFiltered = handleFieldValueFilter(searchQueryValue)
     }else{
       dataFiltered = null;
@@ -181,6 +181,14 @@ export const useJobListingTemplate = () => {
     setJobFilters((prevState) => ({...prevState, [filterId]: filterItems}));
   }
 
+  const handleSearchOnEnterPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if(e.key === 'Enter'){
+      if(searchQueryValue.length > 0){
+        handleSearch()
+      }
+    }
+  }
+
   return {
     isLoading,
     filteredData,
@@ -192,6 +200,7 @@ export const useJobListingTemplate = () => {
     handleSearch,
     searchQueryValue,
     resetFilters,
-    disableSearch
+    disableSearch,
+    handleSearchOnEnterPress
   };
 };

@@ -27,7 +27,8 @@ const JobListingTemplate = () => {
     handleSearch,
     searchQueryValue,
     resetFilters,
-    disableSearch
+    disableSearch,
+    handleSearchOnEnterPress
   } = useJobListingTemplate();
 
   return (
@@ -38,6 +39,7 @@ const JobListingTemplate = () => {
             ariaLabel="Search for keyword"
             handleOnChange={handleOnKeyStroke}
             value={searchQueryValue}
+            handleOnKeyDown={handleSearchOnEnterPress}
           />
 
           <div className={styles["filters"]}>

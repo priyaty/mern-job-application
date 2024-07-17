@@ -8,14 +8,15 @@ interface SearchFieldProps {
     ariaLabel: string;
     handleOnChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
     value?: string;
+    handleOnKeyDown?: (e: React.KeyboardEvent<HTMLInputElement>) => void;
 }
 
-const SearchField: React.FC<SearchFieldProps> = ({ className, ariaLabel, handleOnChange, value }) => {
+const SearchField: React.FC<SearchFieldProps> = ({ className, ariaLabel, handleOnChange, value, handleOnKeyDown }) => {
 
   return (
     <div className={classNames(`${styles.wrapper} ${className}`)} aria-label={ariaLabel}>
         <SvgIcon name="search" className={styles.icon} />
-        <input className={styles['input-field']} type="text" placeholder={ariaLabel} onChange={handleOnChange} value={value} />
+        <input className={styles['input-field']} type="text" placeholder={ariaLabel} onChange={handleOnChange} value={value} onKeyDown={handleOnKeyDown} />
     </div>
   )
 }

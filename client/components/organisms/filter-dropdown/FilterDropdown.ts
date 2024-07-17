@@ -7,8 +7,7 @@ export const useFilterDropdown = (listWrapperRef: RefObject<HTMLDivElement>, han
     const [ toggleDropdown, setToggleDropdown ] = useState<boolean>(false);
     const [ defaultHeight, setDefaultHeight ] = useState<number>(0);
 
-    const handleSelection = (e: React.ChangeEvent<HTMLInputElement>) => {
-      
+    const handleSelection = (e: React.ChangeEvent<HTMLInputElement>) => {            
       const targetItem = e.target;
       const selectedId = targetItem.id;
       const checkedStatus = targetItem.checked;
@@ -32,16 +31,16 @@ export const useFilterDropdown = (listWrapperRef: RefObject<HTMLDivElement>, han
       handleSelectedSet(selectedItemsArr, id);
     };
 
-    const handleDropdownClick = () => {      
-      setToggleDropdown(prevState => !prevState)
-    }
-
-    const closeDropdown = () => {
-      setToggleDropdown(false);
-    }
+    // const closeDropdown = () => {
+    //   setToggleDropdown(false);
+    // }
 
     // TODO: this hook does not work correctly
-    // useOutsideClick(listWrapperRef, closeDropdown)
+    // useOutsideClick(listWrapperRef, closeDropdown);
+
+    const handleDropdownClick = () => {            
+      setToggleDropdown(!toggleDropdown)
+    }
 
     useEffect(() => {
       if(listWrapperRef.current){
