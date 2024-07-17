@@ -5,6 +5,7 @@
    background: $white;
    border-radius: 30px;
    padding: 0 10px;
+   padding-right: 10px;
    overflow: hidden;
 
    .input-field{
@@ -33,5 +34,10 @@
                color: $black-1;
           }
      }
+   }
+
+   .search-button{
+     min-width: auto;
+     margin-right: -5px;
    }
 }

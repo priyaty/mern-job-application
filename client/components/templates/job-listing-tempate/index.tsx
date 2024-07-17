@@ -40,6 +40,8 @@ const JobListingTemplate = () => {
             handleOnChange={handleOnKeyStroke}
             value={searchQueryValue}
             handleOnKeyDown={handleSearchOnEnterPress}
+            showSearchButton={true}
+            handleSearchClick={handleSearch}
           />
 
           <div className={styles["filters"]}>
