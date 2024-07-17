@@ -17,6 +17,12 @@
         }
     }
 
+    &.has-selections{
+        .filter-name{
+            font-weight: 600
+        }
+    }
+
     .filter-name{
         @include h5-heading;
         @include flex-space-between;

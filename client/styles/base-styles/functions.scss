@@ -9,3 +9,13 @@
     height: $size;
     width: $size;
 }
+
+@mixin is-hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+@mixin is-visible {
+    opacity: 1;
+    visibility: visible;
+}

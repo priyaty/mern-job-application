@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
-import { JobCardDataProps } from "./JobCard.types";
 
-export const useJobCard = (data: JobCardDataProps, index: number | null) => {
+export const useJobCard = (index: number | null) => {
     const [ loaded, setLoaded ] = useState<boolean>(false);
     const [ showCard, setShowCard ] = useState<boolean>(false);
 

@@ -3,18 +3,7 @@ import React, { useRef } from "react";
 import styles from "./FilterDropdown.module.scss";
 import Checkbox from "@/components/molecules/checkbox";
 import { useFilterDropdown } from "./FilterDropdown";
-
-interface FilterDropdownProps {
-  id: string;
-  filterName: string;
-  className?: string;
-  handleSelectedSet: (selectedFilterItems: string[], id: string) => void;
-  data: {
-    [key: string]: string;
-  };
-  handleSetFilters: (id: string) => void;
-  isClearAll?: boolean;
-}
+import { FilterDropdownProps } from "./FilterDropdown.types";
 
 const FilterDropdownComponent: React.FC<FilterDropdownProps> = ({
   className,
@@ -23,6 +12,7 @@ const FilterDropdownComponent: React.FC<FilterDropdownProps> = ({
   handleSelectedSet,
   handleSetFilters,
   isClearAll,
+  isDropdownClosed,
   id,
 }) => {
   const listWrapperRef = useRef(null);
@@ -37,13 +27,14 @@ const FilterDropdownComponent: React.FC<FilterDropdownProps> = ({
     handleSelectedSet,
     handleSetFilters,
     id,
-    isClearAll
+    isClearAll,
+    isDropdownClosed
   );
 
   return (
     <div
       className={classNames(
-        `${styles.wrapper} ${className} ${
+        `${styles.wrapper} ${className} ${selectedItems.length > 0 ? styles['has-selections'] : ''} ${
           toggleDropdown ? styles["is-open"] : ""
         }`
       )}
