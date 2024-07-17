@@ -1,23 +1,12 @@
 import { JobCardDataProps } from "@/components/organisms/job-card/JobCard.types";
 import { fetchData } from "@/utils/fetch-data";
 import { kebabToCamelCase, normalizeSpaces } from "@/utils/functions";
-import { RefObject, useCallback, useEffect, useState } from "react";
-
-interface FilterType {
-  [key: string]: string[]
-}
+import { RefObject, useCallback, useEffect, useReducer } from "react";
+import { jobListingInitialState, jobListingReducer } from "./JobListingTemplate.state";
 
 export const useJobListingTemplate = (mainFilterRef: RefObject<HTMLDivElement>) => {
-  const [data, setData] = useState<JobCardDataProps[]>([]);
-  const [filteredData, setFilteredData] = useState<JobCardDataProps[]>([]);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [ jobFilters, setJobFilters ] = useState<FilterType>({});
-  const [ isResultsFound, setIsResultsFound ] = useState<boolean>(true);
-  const [ searchQueryValue, setSearchQueryValue ] = useState<string>("");
-  const [ resetFilters, setResetFilters ] = useState<boolean>(false);
-  const [ disableSearch, setDisableSearch ] = useState<boolean>(true);
-  const [ toggleMoreFilters, setToggleMoreFilters ] = useState<boolean>(false);
-  const [ defaultHeight, setDefaultHeight ] = useState<number>(0);
+  const [state, dispatch] = useReducer(jobListingReducer, jobListingInitialState);
+  const { data, filteredData, isLoading, jobFilters, isResultsFound, searchQueryValue, resetFilters, disableSearch, toggleMoreFilters, defaultHeight } = state;
 
   const clearSearch = useCallback(() => {
     let timeout;
@@ -30,15 +19,15 @@ export const useJobListingTemplate = (mainFilterRef: RefObject<HTMLDivElement>) 
       }
     }
 
-    setJobFilters(jobFilterArr);
-    setSearchQueryValue("");
-    setFilteredData(data)
-    setIsResultsFound(true)
-    setResetFilters(true);
+    dispatch({ type: 'set-job-filters', payload: jobFilterArr })
+    dispatch({ type: 'set-search-query', payload: "" })
+    dispatch({ type: 'set-filtered-data', payload: data })
+    dispatch({ type: 'set-results-found', payload: true })
+    dispatch({ type: 'reset-filters', payload: true })
 
     clearTimeout(timeout)
     timeout = setTimeout(() => {
-      setResetFilters(false)
+      dispatch({ type: 'reset-filters', payload: false })
     }, 10)
 
     // reset the isResultFound = true
@@ -69,7 +58,7 @@ export const useJobListingTemplate = (mainFilterRef: RefObject<HTMLDivElement>) 
           newFilteredArr.push(...newFilteredData);
         }        
     
-        setFilteredData(newFilteredArr)
+        dispatch({ type: 'set-filtered-data', payload: newFilteredArr })
   
         return newFilteredArr;
       }
@@ -114,11 +103,11 @@ export const useJobListingTemplate = (mainFilterRef: RefObject<HTMLDivElement>) 
     }
     
     if(filtersSelected){
-      setIsResultsFound(dataToFilter.length > 0)
-      setFilteredData(dataToFilter);
+      dispatch({ type: 'set-results-found', payload: dataToFilter.length > 0 })
+      dispatch({ type: 'set-filtered-data', payload: dataToFilter })
     }else{
-      setIsResultsFound(true);
-      setFilteredData(data)
+      dispatch({ type: 'set-results-found', payload: true })
+      dispatch({ type: 'set-filtered-data', payload: data })
     }
   }
 
@@ -142,7 +131,7 @@ export const useJobListingTemplate = (mainFilterRef: RefObject<HTMLDivElement>) 
     }
 
     if(dataFiltered !== null && dataFiltered.length === 0){
-      setIsResultsFound(false)
+      dispatch({ type: 'set-results-found', payload: false })
     }else{
     
       // search based on the filters selected
@@ -164,16 +153,16 @@ export const useJobListingTemplate = (mainFilterRef: RefObject<HTMLDivElement>) 
       inputValue = inputValue.trim();
     }
 
-    setSearchQueryValue(inputValue);
+    dispatch({ type: 'set-search-query', payload: inputValue })
   }
 
   const setFiltersObject = (filterId: string) => {
     // when the component is first mounted, check which filter categories are there and create an object based on that
-    setJobFilters(prevState => ({...prevState, [filterId]: []}));
+    dispatch({ type: 'set-job-filters', payload: {...jobFilters, [filterId]: []} })
   }
 
   const handleFilteredItems = (filterItems: string[], filterId: string) => {
-    setJobFilters((prevState) => ({...prevState, [filterId]: filterItems}));
+    dispatch({ type: 'set-job-filters', payload: {...jobFilters, [filterId]: filterItems} })
   }
 
   const handleSearchOnEnterPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -185,18 +174,14 @@ export const useJobListingTemplate = (mainFilterRef: RefObject<HTMLDivElement>) 
   }
 
   const handleMoreFilterToggle = () => {
-    setToggleMoreFilters(!toggleMoreFilters);
-  }
-
-  const resetFilteredData = () => {
-    clearSearch()
+    dispatch({ type: 'toggle-more-filters', payload: !toggleMoreFilters })
   }
 
   useEffect(() => {
     fetchData("/api/jobs-mock")
       .then((jobData) => {
-        setData(jobData);
-        setFilteredData(jobData);      
+        dispatch({ type: 'set-data', payload: jobData })
+        dispatch({ type: 'set-filtered-data', payload: jobData })
       })
       .catch((error) => {
         // TODO: if an error is thrown, do something. or show an error message
@@ -204,24 +189,24 @@ export const useJobListingTemplate = (mainFilterRef: RefObject<HTMLDivElement>) 
         
       })
       .finally(() => {
-        setIsLoading(false);
+        dispatch({ type: 'set-is-loading', payload: false })
       });
 
       if(mainFilterRef.current){
-        setDefaultHeight(mainFilterRef.current.scrollHeight)
+        dispatch({ type: 'set-default-filter-height', payload: mainFilterRef.current.scrollHeight })
       }
   }, []);
 
   useEffect(() => {
     if(searchQueryValue.length > 0){
-      setDisableSearch(false)
+      dispatch({ type: 'disable-search', payload: false })
     }else{
       const totalFilterSelected = Object.keys(jobFilters).filter(item => jobFilters[item].length > 0);
 
       if(totalFilterSelected.length > 0){
-        setDisableSearch(false)
+        dispatch({ type: 'disable-search', payload: false })
       }else{
-        setDisableSearch(true)
+        dispatch({ type: 'disable-search', payload: true })
       }
     }
   }, [jobFilters, searchQueryValue])
