@@ -79,4 +79,17 @@ export const JobCardMockData: ReadonlyArray<JobCardDataProps> = [
         role: 'UI/UX Designer',
         seniorityLevel: 'junior'
     },
+    {
+        id: 'back-end-developer-2',
+        companyLogo: 'company-2',
+        companyName: 'Google',
+        location: 'USA',
+        locationType: 'remote',
+        employmentType: 'part-time',
+        datePosted: '14 Jun 2024',
+        topSkills: ['NodeJs', 'Express', 'React', 'Python'],
+        salary: '$46/hr',
+        role: 'Senior Backend Developer',
+        seniorityLevel: 'senior'
+    },
 ]

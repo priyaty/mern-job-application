@@ -5,17 +5,20 @@
    background: $white;
    border-radius: 30px;
    padding: 0 10px;
+   padding-right: 10px;
    overflow: hidden;
 
    .input-field{
         margin-left: 0px;
         border: 0;
         padding: 14px;
-        width: 100%
+        width: 100%;
+        flex: 1;
    }
 
    .icon{
-    @include size(20px);
+        @include size(20px);
+        color: $gray-2;
    }
 
    .close-button{
@@ -32,6 +35,38 @@
           .close-icon{
                color: $black-1;
           }
+     }
+   }
+
+   .search-button{
+     min-width: auto;
+     margin-right: -5px;
+     transform: translateY(0%);
+     transition: 0.2s ease;
+
+     &.is-hidden{
+          @include is-hidden;
+          transform: translateY(50%);
+     }
+   }
+
+   .reset-button{
+     border: 0;
+     padding: 10px;
+     background: none;
+     margin-right: 5px;
+     transform: translateY(0%);
+     transition: 0.2s ease;
+
+     &.is-hidden{
+          @include is-hidden;
+          transform: translateY(50%);
+     }
+
+     .reset-icon{
+          --size: 18px;
+          height: var(--size);
+          width: var(--size);
      }
    }
 }

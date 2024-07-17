@@ -1,0 +1,25 @@
+.wrapper{
+    --size: 40px;
+    @include flex-center;
+
+    background: $black-2;
+    height: var(--size);
+    width: var(--size);
+    color: $white;
+    border: 0;
+    border-radius: 50%;
+    border: 1px solid $black-2;
+    transition: $button-transition;
+    
+    &:hover{
+        background: $white;
+        color: $black-2;
+    }
+
+    .icon{
+        --size: 18px;
+        color: inherit;
+        height: var(--size);
+        width: var(--size);
+    }
+}
