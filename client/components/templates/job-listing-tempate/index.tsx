@@ -54,7 +54,7 @@ const JobListingTemplate = () => {
               handleResetFilteredData={clearSearch}
               showResetButton={filteredData.length === 0 && !toggleMoreFilters}
             />
-            <IconButton className={styles['more-filters-button']} icon="filters" handleClick={handleMoreFilterToggle} ariaLabel="Click to open more Filters" />
+            <IconButton className={styles['more-filters-button']} icon="filters" handleClick={handleMoreFilterToggle} ariaLabel={`Click to ${toggleMoreFilters ? 'close' : 'open'} more Filters`} />
           </div>
 
           <div className={styles['main-filters-area']} ref={mainFiltersRef}>
