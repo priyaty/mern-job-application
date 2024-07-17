@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useReducer } from "react";
 import styles from "./SearchField.module.scss";
 import { classNames } from "@/utils/class-names";
 import SvgIcon from "@/components/atoms/svg-icon";
 import Button from "../button";
+import { searchFieldInitialState, searchFieldReducer } from "./SearchField.state";
 
 interface SearchFieldProps {
   className?: string;
@@ -28,17 +29,13 @@ const SearchField: React.FC<SearchFieldProps> = ({
   showResetButton
 }) => {
 
-  const [ searchButtonHidden, setSearchButtonHidden ] = useState<boolean>(false);
-  const [ searchButtonHiddenCss, setSearchButtonHiddenCss ] = useState<boolean>(false);
-  const [ isSearchDisabled, setIsSearchDisabled ] = useState<boolean>(true);
-
-  const [ resetButtonHidden, setResetButtonHidden ] = useState<boolean>(false);
-  const [ resetButtonHiddenCss, setResetButtonHiddenCss ] = useState<boolean>(false);
+  const [ state, dispatch ] = useReducer(searchFieldReducer, searchFieldInitialState);
+  const { searchButtonHidden, searchButtonHiddenCss, isSearchDisabled, resetButtonHidden, resetButtonHiddenCss } = state;
 
   const handleOnInput = (e: React.ChangeEvent<HTMLInputElement>) => {
     handleOnChange && handleOnChange(e);
 
-    setIsSearchDisabled(e.target.value.trim().length < 1)
+    dispatch({ type: 'set-search-button-disabled', payload: e.target.value.trim().length < 1 })
   }
 
   useEffect(() => {
@@ -46,14 +43,14 @@ const SearchField: React.FC<SearchFieldProps> = ({
     clearTimeout(timeout);
 
     if(showSearchButton){      
-      setSearchButtonHidden(false);
+      dispatch({ type: 'set-search-button-hidden', payload: false })
       timeout = setTimeout(() => {
-        setSearchButtonHiddenCss(false)
+        dispatch({ type: 'set-search-button-hidden-css', payload: false })
       }, 1)
     }else{
-      setSearchButtonHiddenCss(true);
+      dispatch({ type: 'set-search-button-hidden-css', payload: true })
       timeout = setTimeout(() => {
-        setSearchButtonHidden(true)
+        dispatch({ type: 'set-search-button-hidden', payload: true })
       }, 200)
     }
   }, [showSearchButton])
@@ -64,14 +61,14 @@ const SearchField: React.FC<SearchFieldProps> = ({
     clearTimeout(timeout);
 
     if(showResetButton){
-      setResetButtonHidden(false);
+      dispatch({ type: 'set-reset-button-hidden', payload: false })
       timeout = setTimeout(() => {
-        setResetButtonHiddenCss(false)
+        dispatch({ type: 'set-reset-button-hidden-css', payload: false })
       }, 1)
     }else{
-      setResetButtonHiddenCss(true);
+      dispatch({ type: 'set-reset-button-hidden-css', payload: true })
       timeout = setTimeout(() => {
-        setResetButtonHidden(true)
+        dispatch({ type: 'set-reset-button-hidden', payload: true })
       }, 200);
     }
 

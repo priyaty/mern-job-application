@@ -30,9 +30,7 @@ export type JobListingReducerState = {
     | { type: 'set-default-filter-height', payload: number }
     | { type: 'setText'; payload: string };
 
-export const jobListingReducer = (state: JobListingReducerState, action: Action): JobListingReducerState => {
-    console.log(state);
-    
+export const jobListingReducer = (state: JobListingReducerState, action: Action): JobListingReducerState => {    
     switch(action.type){
         case 'set-data':
             return { ...state, data: action.payload };
