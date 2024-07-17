@@ -14,7 +14,7 @@ const JobCard: React.FC<JobCardProps> = ({ className, data, index }) => {
 
     const { id, companyName, companyLogo, role, datePosted, location, locationType, employmentType, topSkills, seniorityLevel, salary } = data;
 
-    const { loaded, showCard } = useJobCard(data, index ? index : null);
+    const { loaded, showCard } = useJobCard(index ? index : null);
 
   return (
     <>
