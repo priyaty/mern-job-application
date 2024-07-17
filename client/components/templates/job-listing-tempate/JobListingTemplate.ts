@@ -1,13 +1,13 @@
 import { JobCardDataProps } from "@/components/organisms/job-card/JobCard.types";
 import { fetchData } from "@/utils/fetch-data";
 import { kebabToCamelCase } from "@/utils/functions";
-import { useCallback, useEffect, useState } from "react";
+import { RefObject, useCallback, useEffect, useState } from "react";
 
 interface FilterType {
   [key: string]: string[]
 }
 
-export const useJobListingTemplate = () => {
+export const useJobListingTemplate = (mainFilterRef: RefObject<HTMLDivElement>) => {
   const [data, setData] = useState<JobCardDataProps[]>([]);
   const [filteredData, setFilteredData] = useState<JobCardDataProps[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -16,36 +16,8 @@ export const useJobListingTemplate = () => {
   const [ searchQueryValue, setSearchQueryValue ] = useState<string>("");
   const [ resetFilters, setResetFilters ] = useState<boolean>(false);
   const [ disableSearch, setDisableSearch ] = useState<boolean>(true);
-
-  useEffect(() => {
-    fetchData("/api/jobs-mock")
-      .then((jobData) => {
-        setData(jobData);
-        setFilteredData(jobData);        
-      })
-      .catch((error) => {
-        // TODO: if an error is thrown, do something. or show an error message
-        // console.log("error in setting");
-        
-      })
-      .finally(() => {
-        setIsLoading(false);
-      });
-  }, []);
-
-  useEffect(() => {
-    if(searchQueryValue.length > 0){
-      setDisableSearch(false)
-    }else{
-      const totalFilterSelected = Object.keys(jobFilters).filter(item => jobFilters[item].length > 0);
-
-      if(totalFilterSelected.length > 0){
-        setDisableSearch(false)
-      }else{
-        setDisableSearch(true)
-      }
-    }
-  }, [jobFilters, searchQueryValue])
+  const [ toggleMoreFilters, setToggleMoreFilters ] = useState<boolean>(false);
+  const [ defaultHeight, setDefaultHeight ] = useState<number>(0);
 
   const clearSearch = useCallback(() => {
     let timeout;
@@ -189,6 +161,54 @@ export const useJobListingTemplate = () => {
     }
   }
 
+  const handleMoreFilterToggle = () => {
+    setToggleMoreFilters(!toggleMoreFilters)
+  }
+
+  useEffect(() => {
+    fetchData("/api/jobs-mock")
+      .then((jobData) => {
+        setData(jobData);
+        setFilteredData(jobData);      
+      })
+      .catch((error) => {
+        // TODO: if an error is thrown, do something. or show an error message
+        // console.log("error in setting");
+        
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
+
+      if(mainFilterRef.current){
+        setDefaultHeight(mainFilterRef.current.scrollHeight)
+      }
+  }, []);
+
+  useEffect(() => {
+    if(searchQueryValue.length > 0){
+      setDisableSearch(false)
+    }else{
+      const totalFilterSelected = Object.keys(jobFilters).filter(item => jobFilters[item].length > 0);
+
+      if(totalFilterSelected.length > 0){
+        setDisableSearch(false)
+      }else{
+        setDisableSearch(true)
+      }
+    }
+  }, [jobFilters, searchQueryValue])
+
+  useEffect(() => {
+    if(mainFilterRef.current){
+      if(toggleMoreFilters){
+        mainFilterRef.current.style.height = defaultHeight+'px';
+      }else{
+        mainFilterRef.current.style.height = 0+'px';
+      }
+    } 
+  }, [toggleMoreFilters])
+
   return {
     isLoading,
     filteredData,
@@ -201,6 +221,8 @@ export const useJobListingTemplate = () => {
     searchQueryValue,
     resetFilters,
     disableSearch,
-    handleSearchOnEnterPress
+    handleSearchOnEnterPress,
+    handleMoreFilterToggle,
+    toggleMoreFilters
   };
 };

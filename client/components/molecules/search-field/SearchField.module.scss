@@ -39,5 +39,12 @@
    .search-button{
      min-width: auto;
      margin-right: -5px;
+     transform: translateY(0%);
+     transition: 0.2s ease;
+
+     &.is-hidden{
+          @include is-hidden;
+          transform: translateY(50%);
+     }
    }
 }

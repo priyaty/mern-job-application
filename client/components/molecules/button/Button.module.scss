@@ -10,7 +10,7 @@
     position: relative;
     text-decoration: none;
     text-align: center;
-    transition: 0.2s ease;
+    transition: $button-transition;
 
     @include tablets{
         font-size: 14px;

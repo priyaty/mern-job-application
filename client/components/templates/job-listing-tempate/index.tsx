@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef } from "react";
 import JobCard from "@/components/organisms/job-card";
 import styles from "./JobListingTemplate.module.scss";
 import CardLoader from "@/components/organisms/card-loader";
@@ -11,10 +11,14 @@ import {
   jobSeniorityLevel,
 } from "./JobListingTemplate.data";
 import Button from "@/components/molecules/button";
+import IconButton from "@/components/molecules/icon-button";
+import { classNames } from "@/utils/class-names";
 
 const JobListingTemplate = () => {
   const cardLoaders: number = 3;
   const loaderArray = new Array(cardLoaders).fill(0);
+
+  const mainFiltersRef = useRef(null);
 
   const {
     isLoading,
@@ -28,51 +32,61 @@ const JobListingTemplate = () => {
     searchQueryValue,
     resetFilters,
     disableSearch,
-    handleSearchOnEnterPress
-  } = useJobListingTemplate();
+    handleSearchOnEnterPress,
+    handleMoreFilterToggle,
+    toggleMoreFilters
+  } = useJobListingTemplate(mainFiltersRef);
 
   return (
     <div className={styles.wrapper}>
       <div className="content-wrapper">
-        <div className={styles["filters-group"]}>
-          <SearchField
-            ariaLabel="Search for keyword"
-            handleOnChange={handleOnKeyStroke}
-            value={searchQueryValue}
-            handleOnKeyDown={handleSearchOnEnterPress}
-            showSearchButton={true}
-            handleSearchClick={handleSearch}
-          />
+        <div className={classNames(`${styles["filters-group"]} ${toggleMoreFilters ? styles['is-open'] : ""}`)}>
+          <div className={styles['primary-filter']}>
+            <SearchField
+              ariaLabel="Search for keyword"
+              handleOnChange={handleOnKeyStroke}
+              value={searchQueryValue}
+              handleOnKeyDown={handleSearchOnEnterPress}
+              showSearchButton={!toggleMoreFilters}
+              handleSearchClick={handleSearch}
+              className={styles['search-field']}
+            />
+            <IconButton className={styles['more-filters-button']} icon="filters" handleClick={handleMoreFilterToggle} ariaLabel="Click to open more Filters" />
+          </div>
 
-          <div className={styles["filters"]}>
-            <FilterDropdown
-              id="employment-type"
-              data={employementType}
-              filterName={"Employement Type"}
-              handleSelectedSet={handleFilteredItems}
-              handleSetFilters={setFiltersObject}
-              isClearAll={resetFilters}
-            />
-            <FilterDropdown
-              id="location-type"
-              data={jobLocationType}
-              filterName={"Location Type"}
-              handleSelectedSet={handleFilteredItems}
-              handleSetFilters={setFiltersObject}
-              isClearAll={resetFilters}
-            />
-            <FilterDropdown
-              id="seniority-level"
-              data={jobSeniorityLevel}
-              filterName={"Seniority"}
-              handleSelectedSet={handleFilteredItems}
-              handleSetFilters={setFiltersObject}
-              isClearAll={resetFilters}
-            />
+          <div className={styles['main-filters-area']} ref={mainFiltersRef}>
+            <div className={styles["filters"]}>
+              <FilterDropdown
+                id="employment-type"
+                data={employementType}
+                filterName={"Employement Type"}
+                handleSelectedSet={handleFilteredItems}
+                handleSetFilters={setFiltersObject}
+                isClearAll={resetFilters}
+              />
+              <FilterDropdown
+                id="location-type"
+                data={jobLocationType}
+                filterName={"Location Type"}
+                handleSelectedSet={handleFilteredItems}
+                handleSetFilters={setFiltersObject}
+                isClearAll={resetFilters}
+              />
+              <FilterDropdown
+                id="seniority-level"
+                data={jobSeniorityLevel}
+                filterName={"Seniority"}
+                handleSelectedSet={handleFilteredItems}
+                handleSetFilters={setFiltersObject}
+                isClearAll={resetFilters}
+              />
+            </div>
+            <div className={styles['filter-cta-group']}>
+              <Button className={styles['filter-cta']} buttonCopy="Search" onClick={handleSearch} disabled={disableSearch} />
+              <Button className={styles['filter-cta']} buttonCopy="Clear Search" onClick={clearSearch} disabled={disableSearch} />
+            </div>
           </div>
         </div>
-        <Button buttonCopy="Search" onClick={handleSearch} disabled={disableSearch} />
-        <Button buttonCopy="Clear Search" onClick={clearSearch} disabled={disableSearch} />
 
         <p className={styles['results-copy']}>Results Displayed: <b>{filteredData.length}</b></p>
 
