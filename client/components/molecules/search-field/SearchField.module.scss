@@ -48,4 +48,17 @@
           transform: translateY(50%);
      }
    }
+
+   .reset-button{
+     border: 0;
+     padding: 10px;
+     background: none;
+     margin-right: 5px;
+
+     .reset-icon{
+          --size: 18px;
+          height: var(--size);
+          width: var(--size);
+     }
+   }
 }

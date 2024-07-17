@@ -12,6 +12,7 @@ interface SearchFieldProps {
   handleOnKeyDown?: (e: React.KeyboardEvent<HTMLInputElement>) => void;
   showSearchButton?: boolean;
   handleSearchClick?: () => void;
+  handleResetFilteredData: () => void;
 }
 
 const SearchField: React.FC<SearchFieldProps> = ({
@@ -22,6 +23,7 @@ const SearchField: React.FC<SearchFieldProps> = ({
   handleOnKeyDown,
   showSearchButton,
   handleSearchClick,
+  handleResetFilteredData
 }) => {
 
   const [ searchButtonHidden, setSearchButtonHidden ] = useState<boolean>(false);
@@ -66,6 +68,9 @@ const SearchField: React.FC<SearchFieldProps> = ({
         value={value}
         onKeyDown={handleOnKeyDown}
       />
+      <button type="button" className={styles['reset-button']} onClick={handleResetFilteredData}>
+        <SvgIcon name="reset" className={styles['reset-icon']} />
+      </button>
       {!searchButtonHidden && handleSearchClick && (
         <Button
           buttonCopy="Search"

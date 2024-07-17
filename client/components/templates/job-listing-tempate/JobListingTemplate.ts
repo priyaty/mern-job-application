@@ -33,7 +33,7 @@ export const useJobListingTemplate = (mainFilterRef: RefObject<HTMLDivElement>) 
     setJobFilters(jobFilterArr);
     setSearchQueryValue("");
     setFilteredData(data)
-
+    setIsResultsFound(true)
     setResetFilters(true);
 
     clearTimeout(timeout)
@@ -59,12 +59,7 @@ export const useJobListingTemplate = (mainFilterRef: RefObject<HTMLDivElement>) 
           
           newFilteredData = data.filter((item) => {
             if(item.companyName.toLowerCase().includes(fieldValueArr[i]) || item.role.toLowerCase().includes(fieldValueArr[i])){
-              let dataExistsInFilteredData = false;
-              // console.log(item.id);
-              
-              const existingItem = newFilteredArr.some(item2 => item2.id === item.id)
-              console.log(existingItem, newFilteredArr);
-              
+              const existingItem = newFilteredArr.some(item2 => item2.id === item.id)              
               if(!existingItem){
                 return item;
               }
@@ -72,7 +67,6 @@ export const useJobListingTemplate = (mainFilterRef: RefObject<HTMLDivElement>) 
           })
 
           newFilteredArr.push(...newFilteredData);
-          console.log(newFilteredArr, newFilteredData);
         }        
     
         setFilteredData(newFilteredArr)
@@ -192,6 +186,10 @@ export const useJobListingTemplate = (mainFilterRef: RefObject<HTMLDivElement>) 
 
   const handleMoreFilterToggle = () => {
     setToggleMoreFilters(!toggleMoreFilters);
+  }
+
+  const resetFilteredData = () => {
+    clearSearch()
   }
 
   useEffect(() => {
