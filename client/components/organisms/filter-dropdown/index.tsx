@@ -46,7 +46,7 @@ const FilterDropdownComponent: React.FC<FilterDropdownProps> = ({
   return (
     <div
       className={classNames(
-        `${styles.wrapper} ${className} ${
+        `${styles.wrapper} ${className} ${selectedItems.length > 0 ? styles['has-selections'] : ''} ${
           toggleDropdown ? styles["is-open"] : ""
         }`
       )}
