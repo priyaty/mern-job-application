@@ -40,8 +40,12 @@
         @include is-hidden;
         transition: 0.4s ease;
     }
-    
+
     &.is-open{
+        .main-filters-area{
+            overflow: visible;
+        }
+
         .filters, .filter-cta-group{
             @include is-visible;
             transition-delay: 0.2s;

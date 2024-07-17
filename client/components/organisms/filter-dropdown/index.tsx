@@ -14,6 +14,7 @@ interface FilterDropdownProps {
   };
   handleSetFilters: (id: string) => void;
   isClearAll?: boolean;
+  isDropdownClosed?: boolean;
 }
 
 const FilterDropdownComponent: React.FC<FilterDropdownProps> = ({
@@ -23,6 +24,7 @@ const FilterDropdownComponent: React.FC<FilterDropdownProps> = ({
   handleSelectedSet,
   handleSetFilters,
   isClearAll,
+  isDropdownClosed,
   id,
 }) => {
   const listWrapperRef = useRef(null);
@@ -37,7 +39,8 @@ const FilterDropdownComponent: React.FC<FilterDropdownProps> = ({
     handleSelectedSet,
     handleSetFilters,
     id,
-    isClearAll
+    isClearAll,
+    isDropdownClosed
   );
 
   return (

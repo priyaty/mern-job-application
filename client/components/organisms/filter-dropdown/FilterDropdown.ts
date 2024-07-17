@@ -1,7 +1,7 @@
 import useOutsideClick from "@/hook/useOutsideClick";
 import { RefObject, useEffect, useRef, useState } from "react";
 
-export const useFilterDropdown = (listWrapperRef: RefObject<HTMLDivElement>, handleSelectedSet: Function, handleSetFilters: Function, id: string, isClearAll?: boolean) => {
+export const useFilterDropdown = (listWrapperRef: RefObject<HTMLDivElement>, handleSelectedSet: Function, handleSetFilters: Function, id: string, isClearAll?: boolean, isDropdownClosed?: boolean) => {
     const hasMounted = useRef(false);
     const [selectedItems, setSelectedItems] = useState<string[]>([]);
     const [ toggleDropdown, setToggleDropdown ] = useState<boolean>(false);
@@ -75,7 +75,13 @@ export const useFilterDropdown = (listWrapperRef: RefObject<HTMLDivElement>, han
       }
 
       setToggleDropdown(false)
-    }, [isClearAll])
+    }, [isClearAll]);
+
+    useEffect(() => {
+      if(isDropdownClosed){
+        setToggleDropdown(false)
+      }
+    }, [isDropdownClosed])
 
     return {
         handleSelection,

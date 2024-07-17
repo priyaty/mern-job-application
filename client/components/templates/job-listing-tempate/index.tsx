@@ -63,6 +63,7 @@ const JobListingTemplate = () => {
                 handleSelectedSet={handleFilteredItems}
                 handleSetFilters={setFiltersObject}
                 isClearAll={resetFilters}
+                isDropdownClosed={!toggleMoreFilters}
               />
               <FilterDropdown
                 id="location-type"
@@ -71,6 +72,7 @@ const JobListingTemplate = () => {
                 handleSelectedSet={handleFilteredItems}
                 handleSetFilters={setFiltersObject}
                 isClearAll={resetFilters}
+                isDropdownClosed={!toggleMoreFilters}
               />
               <FilterDropdown
                 id="seniority-level"
@@ -79,6 +81,7 @@ const JobListingTemplate = () => {
                 handleSelectedSet={handleFilteredItems}
                 handleSetFilters={setFiltersObject}
                 isClearAll={resetFilters}
+                isDropdownClosed={!toggleMoreFilters}
               />
             </div>
             <div className={styles['filter-cta-group']}>

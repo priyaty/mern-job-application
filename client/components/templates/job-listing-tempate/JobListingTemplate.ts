@@ -162,7 +162,7 @@ export const useJobListingTemplate = (mainFilterRef: RefObject<HTMLDivElement>) 
   }
 
   const handleMoreFilterToggle = () => {
-    setToggleMoreFilters(!toggleMoreFilters)
+    setToggleMoreFilters(!toggleMoreFilters);
   }
 
   useEffect(() => {
