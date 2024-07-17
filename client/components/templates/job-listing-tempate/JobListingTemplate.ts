@@ -1,6 +1,6 @@
 import { JobCardDataProps } from "@/components/organisms/job-card/JobCard.types";
 import { fetchData } from "@/utils/fetch-data";
-import { kebabToCamelCase } from "@/utils/functions";
+import { kebabToCamelCase, normalizeSpaces } from "@/utils/functions";
 import { RefObject, useCallback, useEffect, useState } from "react";
 
 interface FilterType {
@@ -49,16 +49,35 @@ export const useJobListingTemplate = (mainFilterRef: RefObject<HTMLDivElement>) 
     let dataToFilter: JobCardDataProps[] = filteredData.length > 0 ? filteredData : data;
     
     if(fieldValue.length > 0){
+      const fieldValueArr = normalizeSpaces(fieldValue).split(" ");
+      let newFilteredData = data;
+
       if(dataToFilter.length > 0){
-        const newFilteredData = data.filter((item) => {     
-          if(item.companyName.toLowerCase().includes(fieldValue) || item.role.toLowerCase().includes(fieldValue)){
-            return item
-          }
-        })
+        let newFilteredArr: JobCardDataProps[] = []
+
+        for(let i = 0; i < fieldValueArr.length; i++){
+          
+          newFilteredData = data.filter((item) => {
+            if(item.companyName.toLowerCase().includes(fieldValueArr[i]) || item.role.toLowerCase().includes(fieldValueArr[i])){
+              let dataExistsInFilteredData = false;
+              // console.log(item.id);
+              
+              const existingItem = newFilteredArr.some(item2 => item2.id === item.id)
+              console.log(existingItem, newFilteredArr);
+              
+              if(!existingItem){
+                return item;
+              }
+            }
+          })
+
+          newFilteredArr.push(...newFilteredData);
+          console.log(newFilteredArr, newFilteredData);
+        }        
     
-        setFilteredData(newFilteredData)
+        setFilteredData(newFilteredArr)
   
-        return newFilteredData;
+        return newFilteredArr;
       }
     }
 
@@ -116,6 +135,12 @@ export const useJobListingTemplate = (mainFilterRef: RefObject<HTMLDivElement>) 
     // [] - invalid entry
     // [...] - some data filtered
 
+    const totalFilterSelected = Object.keys(jobFilters).filter(item => jobFilters[item].length > 0)
+
+    // if(searchQueryValue.length > 0 || totalFilterSelected.length > 0){
+    //   setDisableSearch
+    // }
+
     if(searchQueryValue.length > 0){      
       dataFiltered = handleFieldValueFilter(searchQueryValue)
     }else{
@@ -125,7 +150,6 @@ export const useJobListingTemplate = (mainFilterRef: RefObject<HTMLDivElement>) 
     if(dataFiltered !== null && dataFiltered.length === 0){
       setIsResultsFound(false)
     }else{
-      const totalFilterSelected = Object.keys(jobFilters).filter(item => jobFilters[item].length > 0)
     
       // search based on the filters selected
       
@@ -140,7 +164,12 @@ export const useJobListingTemplate = (mainFilterRef: RefObject<HTMLDivElement>) 
   }, [searchQueryValue, jobFilters])
 
   const handleOnKeyStroke = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const inputValue = e.target.value.trim();
+    let inputValue = e.target.value;
+    
+    if(searchQueryValue.length < 1){
+      inputValue = inputValue.trim();
+    }
+
     setSearchQueryValue(inputValue);
   }
 

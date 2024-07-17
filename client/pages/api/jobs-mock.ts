@@ -1,6 +1,6 @@
 // Next.js API route support: https://nextjs.org/docs/api-routes/introduction
-import { JobCardDataProps } from "@/components/organisms/job-card";
 import { JobCardMockData } from "@/components/organisms/job-card/JobCard.mock";
+import { JobCardDataProps } from "@/components/organisms/job-card/JobCard.types";
 import type { NextApiRequest, NextApiResponse } from "next";
 
 type Data = ReadonlyArray<JobCardDataProps>
