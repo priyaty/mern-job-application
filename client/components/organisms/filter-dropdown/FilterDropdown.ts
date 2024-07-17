@@ -1,11 +1,12 @@
 // import useOutsideClick from "@/hook/useOutsideClick";
-import { RefObject, useEffect, useRef, useState } from "react";
+import { RefObject, useEffect, useReducer, useRef, useState } from "react";
+import { filterDropdownInitialState, filterDropdownReducer } from "./FilterDropdown.state";
 
 export const useFilterDropdown = (listWrapperRef: RefObject<HTMLDivElement>, handleSelectedSet: Function, handleSetFilters: Function, id: string, isClearAll?: boolean, isDropdownClosed?: boolean) => {
     const hasMounted = useRef(false);
-    const [selectedItems, setSelectedItems] = useState<string[]>([]);
-    const [ toggleDropdown, setToggleDropdown ] = useState<boolean>(false);
-    const [ defaultHeight, setDefaultHeight ] = useState<number>(0);
+    
+    const [ state, dispatch ] = useReducer(filterDropdownReducer, filterDropdownInitialState);
+    const { selectedItems, toggleDropdown, defaultHeight } = state;
 
     const handleSelection = (e: React.ChangeEvent<HTMLInputElement>) => {            
       const targetItem = e.target;
@@ -24,8 +25,7 @@ export const useFilterDropdown = (listWrapperRef: RefObject<HTMLDivElement>, han
         }
       }
 
-      setSelectedItems(selectedItemsArr);
-      // console.log(selectedItemsArr);
+      dispatch({ type: 'set-selected-items', payload: selectedItemsArr })
       
       handleSelectedSet(selectedItemsArr, id);
     };
@@ -38,7 +38,7 @@ export const useFilterDropdown = (listWrapperRef: RefObject<HTMLDivElement>, han
     // useOutsideClick(listWrapperRef, closeDropdown);
 
     const handleDropdownClick = () => {            
-      setToggleDropdown(!toggleDropdown)
+      dispatch({ type: 'toggle-dropdown', payload: !toggleDropdown })
     }
 
     useEffect(() => {
@@ -58,27 +58,27 @@ export const useFilterDropdown = (listWrapperRef: RefObject<HTMLDivElement>, han
       }
 
       return () => {
-        setSelectedItems([])
+        dispatch({ type: 'set-selected-items', payload: [] })
       }
     }, [hasMounted, id])
 
     useEffect(() => {
       if(listWrapperRef.current){
-        setDefaultHeight(listWrapperRef.current.scrollHeight)
+        dispatch({ type: 'set-default-height', payload: listWrapperRef.current.scrollHeight })
       }
     }, [])
 
     useEffect(() => {
       if(isClearAll){        
-        setSelectedItems([]);
+        dispatch({ type: 'set-selected-items', payload: [] })
       }
 
-      setToggleDropdown(false)
+      dispatch({ type: 'toggle-dropdown', payload: false })
     }, [isClearAll]);
 
     useEffect(() => {
       if(isDropdownClosed){
-        setToggleDropdown(false)
+        dispatch({ type: 'toggle-dropdown', payload: false })
       }
     }, [isDropdownClosed])
 

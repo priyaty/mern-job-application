@@ -3,19 +3,7 @@ import React, { useRef } from "react";
 import styles from "./FilterDropdown.module.scss";
 import Checkbox from "@/components/molecules/checkbox";
 import { useFilterDropdown } from "./FilterDropdown";
-
-interface FilterDropdownProps {
-  id: string;
-  filterName: string;
-  className?: string;
-  handleSelectedSet: (selectedFilterItems: string[], id: string) => void;
-  data: {
-    [key: string]: string;
-  };
-  handleSetFilters: (id: string) => void;
-  isClearAll?: boolean;
-  isDropdownClosed?: boolean;
-}
+import { FilterDropdownProps } from "./FilterDropdown.types";
 
 const FilterDropdownComponent: React.FC<FilterDropdownProps> = ({
   className,
