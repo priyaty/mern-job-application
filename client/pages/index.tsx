@@ -1,4 +1,5 @@
 import { fetchData } from "@/utils/fetch-data";
+import axios from "axios";
 import { Inter } from "next/font/google";
 import Link from "next/link";
 
@@ -14,6 +15,29 @@ export default function Home() {
     })
   }
 
+  const handleApiFetch = () => {
+    const API_URL = process.env.BACKEND_PUBLIC_API_URL;
+
+    // GET
+    fetch('http://localhost:4000/api/v1/jobs?someQuery=hllowji')
+    .then(response => response.json())
+    .then(data => console.log(data))
+    .catch(error => console.error('Error:', error));
+  }
+
+  const handlePostRequest = () => {
+    axios.post('http://localhost:4000/api/v1/jobs', {
+      company: 'lollypop',
+      position: 'frontend developer'
+    })
+    .then(response => {
+      console.log('success', response.data);
+    })
+    .catch(error => {
+      console.error('Error:', error)
+    })
+  }
+
   return (
     <>
       <h1 className="h1">Welcome to Jobsy</h1>
@@ -22,6 +46,8 @@ export default function Home() {
       <br />
       <Link href="/register">Register</Link>
       <button onClick={handleApiCall}>Hit API</button>
+      <button onClick={handleApiFetch}>Fetch All Jobs</button>
+      <button onClick={handlePostRequest}>Post a job Jobs</button>
     </>
   );
 }
