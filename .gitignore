@@ -5,8 +5,13 @@ client/node_modules
 client/.pnp
 client/.pnp.js
 
+server/node_modules
+server/.pnp
+server/.pnp.js
+
 # testing
 client/coverage
+server/coverage
 
 # next.js
 client/.next/
@@ -21,10 +26,18 @@ client/.DS_Store
 client/**/*/.DS_Store
 client/*.pem
 
+server/**/*/.DS_Store
+server/.DS_Store
+server/*.pem
+
 # debug
 client/npm-debug.log*
 client/yarn-debug.log*
 client/yarn-error.log*
+
+server/npm-debug.log*
+server/yarn-debug.log*
+server/yarn-error.log*
 
 # local env files
 client/.env*.local

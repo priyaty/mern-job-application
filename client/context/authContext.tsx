@@ -6,17 +6,18 @@
 // for protecting the route, use the hoc
 import React, { createContext, ReactNode, useContext, useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
-import { jwtDecode } from 'jwt-decode';
 import axios from 'axios';
+import { baseURL } from '@/utils/constant';
 
-interface User {
+export interface User {
     id: string;
     role: 'user' | 'admin'
 }
 
 interface AuthContextType {
     user: User | null;
-    login: (email: string, password: string) => Promise<void>;
+    // login: (email: string, password: string) => Promise<void>;
+    login: () => Promise<void>;
     logout: () => void;
 }
 
@@ -27,33 +28,57 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     const router = useRouter();
 
     useEffect(() => {
-        const token = localStorage.getItem('token');
-        if(token){
-            const decode = jwtDecode<User>(token);
-            console.log('useEffect decode', decode);
+        // const token = localStorage.getItem('token');
+        // if(token){
+        //     const decode = jwtDecode<User>(token);
+        //     console.log('useEffect decode', decode);
             
-            setUser(decode);
-        }
+        //     // setUser(decode);
+        // }
+        console.log('app mounted')
     }, []);
 
-    const login = async (email: string, password: string) => {
+    // const login = async (email: string, password: string) => {
+    const login = async () => {
+        console.log("login user now");
+        
         try {
-            const { data } = await axios.post('/api/auth/login', { email, password });
-            localStorage.setItem('tokn', data.token);
-            const decode = jwtDecode<User>(data.token);
-            console.log('login decode', decode);
+            // const { data } = await axios.post('http://localhost:4000/api/v1/user/login', { email, password });
+
+            console.log('checking...', baseURL);
             
-            setUser(decode);
-            router.push('/');       // take either to home page or profile page for 'user' type user
+
+            const { data } = await axios.post(`${baseURL}/api/v1/user/login`, {
+                email: 'tanjiro@gmail.com',
+                password: 'secret123'
+            });
+
+            // console.log('data', data);
+            setUser(data.userData);
+            
+
+            // localStorage.setItem('tokn', data.token);
+            // const decode = jwtDecode<User>(data.token);
+            // console.log('login decode', decode);
+            
+            // setUser(decode);
+            // router.push('/');       // take either to home page or profile page for 'user' type user
         } catch (error) {
-            console.error(error)
+            // console.error(error)
+            console.log('error', error);
+            
         }
     }
 
-    const logout = () => {
-        localStorage.removeItem('token');
-        setUser(null);
-        router.push('/login')
+    const logout = async () => {
+
+        try {
+            const data = await axios.post(`${baseURL}/api/v1/user/logout`, {}, { withCredentials: true });
+            setUser(null);
+            router.push('/login')
+        } catch (error) {
+            console.log('something went wrong', error)
+        }
     }
 
     return (

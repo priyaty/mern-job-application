@@ -1,5 +1,6 @@
 // for admin view only
 
+import withAuth from '@/hoc/withAuth'
 import React from 'react'
 
 const JobUpdate = () => {
@@ -8,4 +9,4 @@ const JobUpdate = () => {
   )
 }
 
-export default JobUpdate
+export default withAuth(JobUpdate, ['admin']);
