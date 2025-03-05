@@ -1,4 +1,9 @@
-// creates a wrapper around components that can be visited by authenticated users only
+// this is used to check for authentication and authorization
+// this only provides user data (if any)
+// provides functionality to login and logout
+// this does no protect the routes from access
+// it only provides the contexts mentioned
+// for protecting the route, use the hoc
 import React, { createContext, ReactNode, useContext, useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { jwtDecode } from 'jwt-decode';
