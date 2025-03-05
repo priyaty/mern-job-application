@@ -1,101 +1,14 @@
 import FieldRow from '@/components/molecules/field-row';
 import LoginSignupCard from '@/components/organisms/login-signup-card';
 import { classNames } from '@/utils/class-names';
-import React, { useCallback, useEffect, useState } from 'react'
+import React from 'react'
 import styles from './RegisterTemplate.module.scss';
-
-export type UserDataTypes = {
-  [key: string]: string
-}
-
-interface RegisterTemplateProps {
-  handleSubmit: (data: UserDataTypes) => void;
-  status?: number;
-  message?: string;
-}
-
-const initData = {
-  firstName: "",
-  lastName: "",
-  email: "",
-  password: "",
-  role: "",
-  location: ""
-}
+import { useRegisterTemplate } from './RegisterTemplate';
+import { RegisterTemplateProps } from './RegisterTemplate.types';
 
 const RegisterTemplate: React.FC<RegisterTemplateProps> = ({ handleSubmit, status, message }) => {
-  const [ registerData, setRegisterData ] = useState<UserDataTypes>(initData);
-  const [ confirmPassword, setConfirmPassword ] = useState<string>("");
-  const [ showErrorStatus, setShowErrorStatus ] = useState<boolean>(false);
-  const [ isValidData, setIsValidData ] = useState<boolean>(false);
-  const [ resetFields, setResetFields ] = useState<boolean>(false);
 
-  const onChangeHandler = (id: string, e: React.ChangeEvent<HTMLInputElement>) => {
-    const inputData = e.target.value;
-
-    if(id === "confirm-password"){
-      setConfirmPassword(inputData)
-    }else{
-      const data: UserDataTypes = {...registerData};
-      data[id] = inputData;
-      setRegisterData(data);
-    }
-  };
-
-  const handleFormSubmit = () => {
-    let isError: boolean = false;
-
-    for(const key in registerData){      
-      if(registerData[key].length === 0){
-        isError = isError || true;        
-        break;
-      }else{
-        isError = isError || false;
-      }
-    }
-
-    if(registerData["password"].length > 0 && confirmPassword.length > 0){
-      if(confirmPassword === registerData["password"]){
-        isError = isError || false;
-      }else{
-        isError = isError || true;
-      }
-    }else {
-      isError = isError || true;
-    }
-
-    setShowErrorStatus(isError);    
-
-    if(!isError){
-      setIsValidData(true);
-    }
-  }
-
-  useEffect(() => {
-    let timer;
-
-    if(isValidData){
-      clearTimeout(timer);
-      handleSubmit(registerData);
-      timer = setTimeout(() => {
-        setIsValidData(false);
-      }, 1)
-    }
-
-  }, [registerData, isValidData]);
-
-  useEffect(() => {
-    let timer;
-
-    if(status !== 409){
-      setResetFields(true)
-      setRegisterData(initData);
-
-      timer = setTimeout(() => {
-        setResetFields(false)
-      }, 1)
-    }
-  }, [status])
+  const { handleFormSubmit, onChangeHandler, showErrorStatus, registerData, resetFields, confirmPassword } = useRegisterTemplate(handleSubmit, status)
 
   return (
     <div className={`content-wrapper ${styles.wrapper}`}>
