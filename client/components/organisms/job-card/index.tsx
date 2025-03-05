@@ -12,7 +12,7 @@ import { employementType, jobLocationType, jobSeniorityLevel } from '@/component
 
 const JobCard: React.FC<JobCardProps> = ({ className, data, index }) => {
 
-    const { id, companyName, companyLogo, role, datePosted, location, locationType, employmentType, topSkills, seniorityLevel, salary } = data;
+    const { id, companyName, role, datePosted, location, locationType, employmentType, topSkills, seniorityLevel, salary } = data;
 
     const { loaded, showCard } = useJobCard(index ? index : null);
 
@@ -21,7 +21,7 @@ const JobCard: React.FC<JobCardProps> = ({ className, data, index }) => {
         {!loaded && <CardLoader />}
         {loaded && <div className={classNames(`${styles.wrapper} ${!showCard ? styles['is-hidden'] : ""} ${className}`)}>
             <div className={classNames(`${styles.header}`)}>
-                <CompanyLogo src={`/company-logos/${companyLogo}.svg`} alt={companyName} height={40} width={40} className={styles.logo} />
+                {/* <CompanyLogo src={`/company-logos/${companyLogo}.svg`} alt={companyName} height={40} width={40} className={styles.logo} /> */}
                 <div className={styles['date-posted']}>{datePosted}</div>
             </div>
             <div className={classNames(`${styles['company-name']}`)}>{companyName}</div>

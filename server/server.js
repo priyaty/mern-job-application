@@ -1,7 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import { nanoid } from 'nanoid';
-import authRouter from './routes/authRouter.js';
+import jobRouter from './routes/jobRouter.js';
 import mongoose from 'mongoose';
 import * as dotenv from "dotenv";
 dotenv.config();
@@ -12,14 +12,14 @@ app.use(cors());
 app.use(express.json())
 
 export let jobs = [
-    { id: nanoid(), company: 'apple', position: 'front-end' },
-    { id: nanoid(), company: 'google', position: 'back-end' },
+    { id: nanoid(), companyName: 'apple', role: 'front-end' },
+    { id: nanoid(), companyName: 'google', role: 'back-end' },
 ];
 
 // app.get('/api/v1/jobs', getJobs);
 // app.post('/api/v1/jobs', postJob)
 
-app.use('/api/v1/jobs', authRouter)
+app.use('/api/v1/jobs', jobRouter)
 
 app.use("*", (req, res) => {
     res.status(404).json({ msg: 'not found' })

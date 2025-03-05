@@ -1,6 +1,6 @@
 export interface JobCardDataProps {
     id: string;
-    companyLogo: string;
+    // companyLogo: string;
     companyName: string;
     role: string;
     datePosted: string;

@@ -26,9 +26,20 @@ export default function Home() {
   }
 
   const handlePostRequest = () => {
+    // axios.post('http://localhost:4000/api/v1/jobs', {
+    //   companyName: 'lollypop',
+    //   role: 'frontend developer'
+    // })
     axios.post('http://localhost:4000/api/v1/jobs', {
-      company: 'lollypop',
-      position: 'frontend developer'
+      companyName: 'Google',
+      location: 'USA',
+      locationType: 'remote',
+      employmentType: 'part-time',
+      datePosted: '14 Jun 2024',
+      topSkills: ['NodeJs', 'Express', 'React', 'Python'],
+      salary: '$46/hr',
+      role: 'Senior Backend Developer',
+      seniorityLevel: 'senior'
     })
     .then(response => {
       console.log('success', response.data);
