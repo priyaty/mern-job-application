@@ -1,6 +1,8 @@
 import FieldRow from '@/components/molecules/field-row';
 import LoginSignupCard from '@/components/organisms/login-signup-card';
-import React, { useEffect, useState } from 'react'
+import { classNames } from '@/utils/class-names';
+import React, { useCallback, useEffect, useState } from 'react'
+import styles from './RegisterTemplate.module.scss';
 
 export type UserDataTypes = {
   [key: string]: string
@@ -8,6 +10,8 @@ export type UserDataTypes = {
 
 interface RegisterTemplateProps {
   handleSubmit: (data: UserDataTypes) => void;
+  status?: number;
+  message?: string;
 }
 
 const initData = {
@@ -19,7 +23,7 @@ const initData = {
   location: ""
 }
 
-const RegisterTemplate: React.FC<RegisterTemplateProps> = ({ handleSubmit }) => {
+const RegisterTemplate: React.FC<RegisterTemplateProps> = ({ handleSubmit, status, message }) => {
   const [ registerData, setRegisterData ] = useState<UserDataTypes>(initData);
   const [ confirmPassword, setConfirmPassword ] = useState<string>("");
   const [ showErrorStatus, setShowErrorStatus ] = useState<boolean>(false);
@@ -48,19 +52,19 @@ const RegisterTemplate: React.FC<RegisterTemplateProps> = ({ handleSubmit }) => 
       }else{
         isError = isError || false;
       }
-
-      if(registerData["password"].length > 0 && confirmPassword.length > 0){
-        if(confirmPassword === registerData["password"]){
-          isError = isError || false;
-        }else{
-          isError = isError || true;
-        }
-      }else {
-        isError = isError || true;
-      }
     }
 
-    setShowErrorStatus(isError);
+    if(registerData["password"].length > 0 && confirmPassword.length > 0){
+      if(confirmPassword === registerData["password"]){
+        isError = isError || false;
+      }else{
+        isError = isError || true;
+      }
+    }else {
+      isError = isError || true;
+    }
+
+    setShowErrorStatus(isError);    
 
     if(!isError){
       setIsValidData(true);
@@ -73,17 +77,29 @@ const RegisterTemplate: React.FC<RegisterTemplateProps> = ({ handleSubmit }) => 
     if(isValidData){
       clearTimeout(timer);
       handleSubmit(registerData);
-      setResetFields(true)
       timer = setTimeout(() => {
         setIsValidData(false);
-        setRegisterData(initData);
+      }, 1)
+    }
+
+  }, [registerData, isValidData]);
+
+  useEffect(() => {
+    let timer;
+
+    if(status !== 409){
+      setResetFields(true)
+      setRegisterData(initData);
+
+      timer = setTimeout(() => {
         setResetFields(false)
       }, 1)
     }
-  }, [registerData, isValidData])
+  }, [status])
 
   return (
-    <div className={`content-wrapper`}>
+    <div className={`content-wrapper ${styles.wrapper}`}>
+      {status !== 0 && message && <p className={classNames(`${styles['status-message']} ${status === 200 ? styles['is-success'] : ""} ${status === 409 ? styles['is-error'] : ""}`)}>{message}</p>}
       <LoginSignupCard
         title="Welcome to Jobsy"
         secondaryCopy="Already a member?"
@@ -101,7 +117,7 @@ const RegisterTemplate: React.FC<RegisterTemplateProps> = ({ handleSubmit }) => 
           onChange={onChangeHandler}
           errorCopy="Please enter your first name"
           showError={registerData['firstName'].length < 1 && showErrorStatus}
-          clearField={isValidData}
+          clearField={resetFields}
         />
        
         <FieldRow
@@ -113,7 +129,7 @@ const RegisterTemplate: React.FC<RegisterTemplateProps> = ({ handleSubmit }) => 
           onChange={onChangeHandler}
           errorCopy="Please enter your last name"
           showError={registerData['lastName'].length < 1 && showErrorStatus}
-          clearField={isValidData}
+          clearField={resetFields}
         />
 
         <FieldRow
@@ -147,8 +163,8 @@ const RegisterTemplate: React.FC<RegisterTemplateProps> = ({ handleSubmit }) => 
           labelCopy="Email Address"
           cols="12"
           onChange={onChangeHandler}
-          errorCopy="Please enter your email address"
-          showError={registerData['email'].length < 1 && showErrorStatus}
+          errorCopy={status === 409 ? "Please enter a different email address" : "Please enter your email address"}
+          showError={(registerData['email'].length < 1 && showErrorStatus) || status === 409}
           clearField={resetFields}
         />
        

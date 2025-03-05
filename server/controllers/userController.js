@@ -15,11 +15,17 @@ export const createUser = async (req, res) => {
     const bytes = CryptoJS.AES.decrypt(receivedData, process.env.CRYPTO_KEY);
     const decryptedData = JSON.parse(bytes.toString(CryptoJS.enc.Utf8));
 
+    const checkUser = await User.findOne({ email: decryptedData.email});
+
+    if(checkUser){
+        return res.status(StatusCodes.CONFLICT).json({ msg: 'This email already exists' })
+    }
+
     const hashedPassword = await hashPassword(decryptedData.password);
     decryptedData.password = hashedPassword;
 
     const user = await User.create(decryptedData);
-    res.status(StatusCodes.OK).json({ msg: 'user created successfully', user })
+    res.status(StatusCodes.OK).json({ msg: 'Thank you for registering with us!!!', user })
 }
 
 export const login = async (req, res) => {

@@ -1,0 +1,14 @@
+.wrapper{
+
+    .status-message{
+        @include copy-2;
+
+        &.is-success{
+            color: $green;
+        }
+    
+        &.is-error{
+            color: $red;
+        }
+    }
+}
