@@ -2,6 +2,7 @@ import User from "../models/UserModel.js"
 import { StatusCodes } from "http-status-codes";
 import { createJWT } from '../utils/tokenUtils.js';
 import CryptoJS from "crypto-js";
+import { hashPassword } from "../utils/passwordUtils.js";
 
 export const getAllUsers = async (req, res) => {
     const users = await User.find({});
@@ -10,11 +11,13 @@ export const getAllUsers = async (req, res) => {
 
 export const createUser = async (req, res) => {
     const receivedData = req.body.data;
-    console.log("data", receivedData);
 
-    const bytes = CryptoJS.AES.decrypt(receivedData, 'secret123');
+    const bytes = CryptoJS.AES.decrypt(receivedData, process.env.CRYPTO_KEY);
     const decryptedData = JSON.parse(bytes.toString(CryptoJS.enc.Utf8));
-    console.log("decryptedData", decryptedData);
+
+    const hashedPassword = await hashPassword(decryptedData.password);
+    decryptedData.password = hashedPassword;
+
     const user = await User.create(decryptedData);
     res.status(StatusCodes.OK).json({ msg: 'user created successfully', user })
 }

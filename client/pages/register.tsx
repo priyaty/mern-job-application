@@ -8,8 +8,7 @@ import CryptoJS from 'crypto-js';
 const Register = () => {
 
   const handleRegisterData = (data: UserDataTypes) => {
-    const encryptedData = CryptoJS.AES.encrypt(JSON.stringify(data), 'secret123').toString();
-    console.log(encryptedData);
+    const encryptedData = CryptoJS.AES.encrypt(JSON.stringify(data), secretKey).toString();
     
     axios.post(`${baseURL}/api/v1/user/register`, {
       data: encryptedData
