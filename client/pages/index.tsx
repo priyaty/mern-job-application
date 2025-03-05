@@ -1,4 +1,5 @@
 import { useAuth } from "@/context/authContext";
+import { baseURL } from "@/utils/constant";
 import { fetchData } from "@/utils/fetch-data";
 import axios from "axios";
 import { Inter } from "next/font/google";
@@ -21,7 +22,7 @@ export default function Home() {
     const API_URL = process.env.BACKEND_PUBLIC_API_URL;
 
     // GET
-    fetch('http://localhost:4000/api/v1/jobs')
+    fetch(`${baseURL}/api/v1/jobs`)
     .then(response => response.json())
     .then(data => console.log(data))
     .catch(error => console.error('Error:', error));
@@ -47,7 +48,7 @@ export default function Home() {
     //   role: 'frontend developer'
     // })
     // axios.post('http://localhost:4000/api/v1/jobs', {
-    axios.post('http://localhost:4000/api/v1/user/register', {
+    axios.post(`${baseURL}/api/v1/user/register`, {
       firstName: 'Tanjiro',
       lastName: 'Kamado',
       email: 'tanjiro@gmail.com',

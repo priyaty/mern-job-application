@@ -1,5 +1,5 @@
 import { classNames } from "@/utils/class-names";
-import React from "react";
+import React, { useRef } from "react";
 import styles from './FieldRow.module.scss';
 import SvgIcon from "@/components/atoms/svg-icon";
 import { FieldRowProps } from "./FieldRow.types";
@@ -19,15 +19,19 @@ const FieldRow: React.FC<FieldRowProps> = ({
   cols,
   onChange,
   hideLabel,
-  isDisabled
+  isDisabled,
+  clearField
 }) => {
-  const { isFocused, isPasswordHidden, setIsFocused, togglePasswordVisibility } = useFieldRow(isDisabled);
+  const inputFieldRef = useRef<HTMLInputElement>(null);
+
+  const { isFocused, isPasswordHidden, setIsFocused, togglePasswordVisibility } = useFieldRow(inputFieldRef, clearField, isDisabled);
 
   return (
     <div className={classNames(`${styles.wrapper} ${styles['col-'+cols]} ${className} ${showError ? styles['is-error'] : ""} ${isDisabled ? styles['is-disabled'] : ""}`)} aria-label={labelCopy}>
       {!hideLabel && <label htmlFor={id}>{labelCopy}</label>}
       <div className={classNames(`${styles['input-wrapper']} ${type === "password" ? styles['is-passowrd-field'] : ""} ${isFocused ? styles['is-focused'] : ''}`)}>
         <input
+          ref={inputFieldRef}
           type={type !== 'password' ? type : (isPasswordHidden ? 'password' : 'text')}
           id={id}
           name={name ? name : id}
