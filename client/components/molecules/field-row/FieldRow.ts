@@ -1,11 +1,13 @@
 import { useState } from "react";
 
-export const useFieldRow = () => {
+export const useFieldRow = (isDisabled?: boolean) => {
     const [ isPasswordHidden, setIsPasswordHidden ] = useState<boolean>(true);
     const [isFocused, setIsFocused] = useState<boolean>(false);
 
     const togglePasswordVisibility = () => {
-        setIsPasswordHidden(!isPasswordHidden);
+        if(!isDisabled){
+            setIsPasswordHidden(!isPasswordHidden);
+        }
     }
 
     return {

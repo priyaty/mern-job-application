@@ -1,25 +1,33 @@
 import express from 'express';
 import cors from 'cors';
 import { nanoid } from 'nanoid';
-import authRouter from './routes/authRouter.js';
+import jobRouter from './routes/jobRouter.js';
+import userRouter from './routes/userRouter.js';
 import mongoose from 'mongoose';
 import * as dotenv from "dotenv";
 dotenv.config();
 
+const corsOptions = {
+    // origin: 'http://localhost:3000', // Replace with your frontend URL
+    origin: process.env.NODE_ENV === 'production' ? 'some_url.com' : 'http://localhost:3000', // Replace with your frontend URL
+    credentials: true, // This is important to allow cookies to be sent
+};
+
 const app = express();
-app.use(cors());
+app.use(cors(corsOptions));
 
 app.use(express.json())
 
 export let jobs = [
-    { id: nanoid(), company: 'apple', position: 'front-end' },
-    { id: nanoid(), company: 'google', position: 'back-end' },
+    { id: nanoid(), companyName: 'apple', role: 'front-end' },
+    { id: nanoid(), companyName: 'google', role: 'back-end' },
 ];
 
 // app.get('/api/v1/jobs', getJobs);
 // app.post('/api/v1/jobs', postJob)
 
-app.use('/api/v1/jobs', authRouter)
+app.use('/api/v1/jobs', jobRouter)
+app.use('/api/v1/user', userRouter)
 
 app.use("*", (req, res) => {
     res.status(404).json({ msg: 'not found' })

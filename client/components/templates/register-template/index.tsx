@@ -1,15 +1,58 @@
 import FieldRow from '@/components/molecules/field-row';
 import LoginSignupCard from '@/components/organisms/login-signup-card';
-import React from 'react'
+import React, { useState } from 'react'
+
+type UserDataTypes = {
+  [key: string]: string
+}
 
 const RegisterTemplate = () => {
-  const onChangeHandler = (e: React.ChangeEvent<HTMLInputElement>) => {
-    console.log(e.target.value);
+  const [ registerData, setRegisterData ] = useState<UserDataTypes>({
+    firstName: "",
+    lastName: "",
+    email: "",
+    password: "",
+    role: "",
+    location: ""
+  });
+  const [ confirmPassword, setConfirmPassword ] = useState<string>("");
+  const [ showErrorStatus, setShowErrorStatus ] = useState<boolean>(false);
+
+  const onChangeHandler = (id: string, e: React.ChangeEvent<HTMLInputElement>) => {
+    const inputData = e.target.value;
+
+    if(id === "confirm-password"){
+      setConfirmPassword(inputData)
+    }
+
+    const data: UserDataTypes = {...registerData};
+    data[id] = inputData;
+    setRegisterData(data);
   };
 
   const handleFormSubmit = () => {
-    console.log('submit data');
-    
+    let isError: boolean = false;
+
+    for(const key in registerData){      
+      if(registerData[key].length === 0){
+        isError = isError || true;        
+        break;
+      }else{
+        isError = isError || false;
+      }
+
+      if(registerData["password"].length > 0 && confirmPassword.length > 0){
+        if(confirmPassword === registerData["password"]){
+          isError = isError || false;
+        }else{
+          isError = isError || true;
+        }
+      }else {
+        isError = isError || true;
+      }
+    }
+
+    setShowErrorStatus(isError);
   }
 
   return (
@@ -29,6 +72,8 @@ const RegisterTemplate = () => {
           labelCopy="First Name"
           cols="6"
           onChange={onChangeHandler}
+          errorCopy="Please enter your first name"
+          showError={registerData['firstName'].length < 1 && showErrorStatus}
         />
        
         <FieldRow
@@ -38,6 +83,30 @@ const RegisterTemplate = () => {
           labelCopy="Last Name"
           cols="6"
           onChange={onChangeHandler}
+          errorCopy="Please enter your last name"
+          showError={registerData['lastName'].length < 1 && showErrorStatus}
+        />
+
+        <FieldRow
+          type="text"
+          placeholder="Frontend Developer"
+          id="role"
+          labelCopy="Role"
+          cols="12"
+          onChange={onChangeHandler}
+          errorCopy="Please enter your role"
+          showError={registerData['role'].length < 1 && showErrorStatus}
+        />
+
+        <FieldRow
+          type="text"
+          placeholder="India"
+          id="location"
+          labelCopy="Location"
+          cols="12"
+          onChange={onChangeHandler}
+          errorCopy="Please enter your location"
+          showError={registerData['location'].length < 1 && showErrorStatus}
         />
        
         <FieldRow
@@ -47,6 +116,8 @@ const RegisterTemplate = () => {
           labelCopy="Email Address"
           cols="12"
           onChange={onChangeHandler}
+          errorCopy="Please enter your email address"
+          showError={registerData['email'].length < 1 && showErrorStatus}
         />
        
         <FieldRow
@@ -56,6 +127,8 @@ const RegisterTemplate = () => {
           labelCopy="New Password"
           cols="12"
           onChange={onChangeHandler}
+          errorCopy="Please enter your password"
+          showError={registerData['password'].length < 1 && showErrorStatus}
         />
        
         <FieldRow
@@ -65,6 +138,9 @@ const RegisterTemplate = () => {
           labelCopy="Confirm Password"
           cols="12"
           onChange={onChangeHandler}
+          errorCopy="Password does not match"
+          isDisabled={registerData['password'].length === 0}
+          // showError
         />
       </LoginSignupCard>
     </div>

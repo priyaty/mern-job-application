@@ -5,14 +5,15 @@ interface FieldRowDataProps {
     placeholder: string;
     labelCopy: string;
     value?: string;
-    notMandatory?: boolean;
     errorCopy?: string;
-    showError?: boolean;
 }
-  
+
 export interface FieldRowProps extends FieldRowDataProps {
     className?: string;
     cols: "3" | "6" | "12";
-    onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+    onChange: (id: string, e: React.ChangeEvent<HTMLInputElement>) => void;
     hideLabel?: boolean;
+    showError?: boolean;
+    notMandatory?: boolean;
+    isDisabled?: boolean;
 }
