@@ -8,7 +8,8 @@ import * as dotenv from "dotenv";
 dotenv.config();
 
 const corsOptions = {
-    origin: 'http://localhost:3000', // Replace with your frontend URL
+    // origin: 'http://localhost:3000', // Replace with your frontend URL
+    origin: process.env.NODE_ENV === 'production' ? 'some_url.com' : 'http://localhost:3000', // Replace with your frontend URL
     credentials: true, // This is important to allow cookies to be sent
 };
 
