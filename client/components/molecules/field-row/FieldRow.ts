@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-export const useFieldRow = (isDisabled?: boolean) => {
+export const useFieldRow = (inputFieldRef: React.RefObject<HTMLInputElement>, clearField?: boolean, isDisabled?: boolean) => {
     const [ isPasswordHidden, setIsPasswordHidden ] = useState<boolean>(true);
     const [isFocused, setIsFocused] = useState<boolean>(false);
 
@@ -9,6 +9,14 @@ export const useFieldRow = (isDisabled?: boolean) => {
             setIsPasswordHidden(!isPasswordHidden);
         }
     }
+
+    useEffect(() => {
+        if(clearField){
+            if(inputFieldRef.current){
+                inputFieldRef.current.value = "";
+            }
+        }
+    }, [clearField])
 
     return {
         isPasswordHidden,

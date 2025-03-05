@@ -1,33 +1,41 @@
 import FieldRow from '@/components/molecules/field-row';
 import LoginSignupCard from '@/components/organisms/login-signup-card';
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 
-type UserDataTypes = {
+export type UserDataTypes = {
   [key: string]: string
 }
 
-const RegisterTemplate = () => {
-  const [ registerData, setRegisterData ] = useState<UserDataTypes>({
-    firstName: "",
-    lastName: "",
-    email: "",
-    password: "",
-    role: "",
-    location: ""
-  });
+interface RegisterTemplateProps {
+  handleSubmit: (data: UserDataTypes) => void;
+}
+
+const initData = {
+  firstName: "",
+  lastName: "",
+  email: "",
+  password: "",
+  role: "",
+  location: ""
+}
+
+const RegisterTemplate: React.FC<RegisterTemplateProps> = ({ handleSubmit }) => {
+  const [ registerData, setRegisterData ] = useState<UserDataTypes>(initData);
   const [ confirmPassword, setConfirmPassword ] = useState<string>("");
   const [ showErrorStatus, setShowErrorStatus ] = useState<boolean>(false);
+  const [ isValidData, setIsValidData ] = useState<boolean>(false);
+  const [ resetFields, setResetFields ] = useState<boolean>(false);
 
   const onChangeHandler = (id: string, e: React.ChangeEvent<HTMLInputElement>) => {
     const inputData = e.target.value;
 
     if(id === "confirm-password"){
       setConfirmPassword(inputData)
+    }else{
+      const data: UserDataTypes = {...registerData};
+      data[id] = inputData;
+      setRegisterData(data);
     }
-
-    const data: UserDataTypes = {...registerData};
-    data[id] = inputData;
-    setRegisterData(data);
   };
 
   const handleFormSubmit = () => {
@@ -53,7 +61,26 @@ const RegisterTemplate = () => {
     }
 
     setShowErrorStatus(isError);
+
+    if(!isError){
+      setIsValidData(true);
+    }
   }
+
+  useEffect(() => {
+    let timer;
+
+    if(isValidData){
+      clearTimeout(timer);
+      handleSubmit(registerData);
+      setResetFields(true)
+      timer = setTimeout(() => {
+        setIsValidData(false);
+        setRegisterData(initData);
+        setResetFields(false)
+      }, 1)
+    }
+  }, [registerData, isValidData])
 
   return (
     <div className={`content-wrapper`}>
@@ -74,6 +101,7 @@ const RegisterTemplate = () => {
           onChange={onChangeHandler}
           errorCopy="Please enter your first name"
           showError={registerData['firstName'].length < 1 && showErrorStatus}
+          clearField={isValidData}
         />
        
         <FieldRow
@@ -85,6 +113,7 @@ const RegisterTemplate = () => {
           onChange={onChangeHandler}
           errorCopy="Please enter your last name"
           showError={registerData['lastName'].length < 1 && showErrorStatus}
+          clearField={isValidData}
         />
 
         <FieldRow
@@ -96,6 +125,7 @@ const RegisterTemplate = () => {
           onChange={onChangeHandler}
           errorCopy="Please enter your role"
           showError={registerData['role'].length < 1 && showErrorStatus}
+          clearField={resetFields}
         />
 
         <FieldRow
@@ -107,6 +137,7 @@ const RegisterTemplate = () => {
           onChange={onChangeHandler}
           errorCopy="Please enter your location"
           showError={registerData['location'].length < 1 && showErrorStatus}
+          clearField={resetFields}
         />
        
         <FieldRow
@@ -118,6 +149,7 @@ const RegisterTemplate = () => {
           onChange={onChangeHandler}
           errorCopy="Please enter your email address"
           showError={registerData['email'].length < 1 && showErrorStatus}
+          clearField={resetFields}
         />
        
         <FieldRow
@@ -129,6 +161,7 @@ const RegisterTemplate = () => {
           onChange={onChangeHandler}
           errorCopy="Please enter your password"
           showError={registerData['password'].length < 1 && showErrorStatus}
+          clearField={resetFields}
         />
        
         <FieldRow
@@ -140,7 +173,8 @@ const RegisterTemplate = () => {
           onChange={onChangeHandler}
           errorCopy="Password does not match"
           isDisabled={registerData['password'].length === 0}
-          // showError
+          clearField={resetFields}
+          showError={registerData['password'].length > 0 && confirmPassword.length > 0 && registerData['password'] !== confirmPassword}
         />
       </LoginSignupCard>
     </div>

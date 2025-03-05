@@ -16,4 +16,5 @@ export interface FieldRowProps extends FieldRowDataProps {
     showError?: boolean;
     notMandatory?: boolean;
     isDisabled?: boolean;
+    clearField?: boolean;
 }
