@@ -1,45 +1,80 @@
-import { useEffect, useState } from "react";
-import { UserDataTypes } from "./RegisterTemplate.types";
+import { useEffect, useReducer } from "react";
+import { registerTemplateInitialState, registerTemplateReducer } from "./RegisterTemplate.state";
+import { GenericObjectType } from "@/types/generic.types";
+import validator from 'validator';
 
-const initData = {
-    firstName: "",
-    lastName: "",
-    email: "",
-    password: "",
-    role: "",
-    location: ""
+export const useRegisterTemplate = (handleSubmit: Function, response?: any) => {
+const [ state, dispatch ] = useReducer( registerTemplateReducer, registerTemplateInitialState );
+const { registerData, confirmPassword, isValidData, showErrorStatus, resetFields, errors, validFields } = state;
+
+useEffect(() => {
+  if(response.errors){
+    const errorStatusList = response.errors;
+    const errorStatus: any = {};
+
+    for(let i = 0; i < errorStatusList.length; i++){
+      errorStatus[errorStatusList[i].path] = errorStatusList[i].msg
+    }
+
+    dispatch({ type: 'set-errors', payload: errorStatus })
   }
-
-export const useRegisterTemplate = (handleSubmit: Function, status?: number) => {
-  const [registerData, setRegisterData] = useState<UserDataTypes>(initData);
-  const [confirmPassword, setConfirmPassword] = useState<string>("");
-  const [showErrorStatus, setShowErrorStatus] = useState<boolean>(false);
-  const [isValidData, setIsValidData] = useState<boolean>(false);
-  const [resetFields, setResetFields] = useState<boolean>(false);
+}, [response.errors])
 
   const onChangeHandler = (id: string, e: React.ChangeEvent<HTMLInputElement>) => {
     const inputData = e.target.value;
 
     if(id === "confirm-password"){
-      setConfirmPassword(inputData)
+      dispatch({ type: 'set-confirm-password', payload: inputData })
     }else{
-      const data: UserDataTypes = {...registerData};
+      const data: GenericObjectType = {...registerData};
       data[id] = inputData;
-      setRegisterData(data);
+      dispatch({ type: 'set-register-data', payload: data })
     }
   };
 
   const handleFormSubmit = () => {    
     let isError: boolean = false;
+    const validFieldsObject: GenericObjectType = {};
+    const data: GenericObjectType = {...registerData};
 
-    for(const key in registerData){      
-      if(registerData[key].length === 0){
-        isError = isError || true;        
-        break;
+    for(const key in registerData){            
+      if(registerData[key].trim().length === 0){
+        isError = isError || true;
+        validFieldsObject[key] = "This is required";
+        
+        data[key] = "";
+
       }else{
-        isError = isError || false;
+
+        if(key === "email"){
+          if(!validator.isEmail(registerData["email"])){
+            isError = isError || true;
+            validFieldsObject[key] = "Please enter a valid email address";
+            data[key] = "";
+          }else{
+            isError = isError || false;
+            validFieldsObject[key] = "";
+          }
+        } else if(key !== "password"){
+          if(!validator.isAlpha(registerData[key])){
+            isError = isError || true;
+            validFieldsObject[key] = "Please enter a valid value";
+            data[key] = "";
+          }else{
+            isError = isError || false;
+          }
+       }else {
+        if(registerData["password"].length < 9){
+          isError = isError || true;
+          validFieldsObject[key] = "Password should be at least 8 characters long";
+          data[key] = "";
+        }
+       }
       }
     }
+
+    dispatch({ type: 'set-register-data', payload: data })
+    dispatch({ type: 'set-valid-fields', payload: validFieldsObject })
 
     if(registerData["password"].length > 0 && confirmPassword.length > 0){
       if(confirmPassword === registerData["password"]){
@@ -49,12 +84,12 @@ export const useRegisterTemplate = (handleSubmit: Function, status?: number) => 
       }
     }else {
       isError = isError || true;
-    }
+    }    
 
-    setShowErrorStatus(isError);    
+    dispatch({ type: 'set-show-error-status', payload: isError })   
 
     if(!isError){
-      setIsValidData(true);
+      dispatch({ type: 'set-is-valid-data', payload: true })
     }
   }
 
@@ -62,27 +97,20 @@ export const useRegisterTemplate = (handleSubmit: Function, status?: number) => 
     let timer;
 
     if(isValidData){
+      window.scrollTo(0, 0)
       clearTimeout(timer);
       handleSubmit(registerData);
+      dispatch({ type: 'set-reset-fields', payload: true });
+
       timer = setTimeout(() => {
-        setIsValidData(false);
+        dispatch({ type: 'set-reset-fields', payload: false });
+        dispatch({ type: 'set-is-valid-data', payload: false })
+        dispatch({ type: 'set-valid-fields', payload: {} })
       }, 1)
     }
 
   }, [registerData, isValidData]);
 
-  useEffect(() => {
-    let timer;
-
-    if(status !== 409){
-      setResetFields(true)
-      setRegisterData(initData);
-
-      timer = setTimeout(() => {
-        setResetFields(false)
-      }, 1)
-    }
-  }, [status])
 
   return {
     handleFormSubmit,
@@ -90,6 +118,8 @@ export const useRegisterTemplate = (handleSubmit: Function, status?: number) => 
     registerData,
     showErrorStatus,
     resetFields,
-    confirmPassword
+    confirmPassword,
+    errors,
+    validFields
   };
 }

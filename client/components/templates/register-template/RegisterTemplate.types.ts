@@ -1,9 +1,10 @@
-export type UserDataTypes = {
-    [key: string]: string
-  }
+import { GenericObjectType } from "@/types/generic.types";
+
+// export type UserDataTypes = {
+//     [key: string]: string
+//   }
   
 export interface RegisterTemplateProps {
-    handleSubmit: (data: UserDataTypes) => void;
-    status?: number;
-    message?: string;
+    handleSubmit: (data: GenericObjectType) => void;
+    response: any;
   }

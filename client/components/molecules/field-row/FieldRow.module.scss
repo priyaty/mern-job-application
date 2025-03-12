@@ -20,6 +20,10 @@
     &.is-error{
         .input-wrapper{
             border-color: $red;
+
+            &.is-focused{
+                border-color: $red;
+            }
         }
     }
 

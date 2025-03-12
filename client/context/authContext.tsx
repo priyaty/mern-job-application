@@ -8,23 +8,31 @@ import React, { createContext, ReactNode, useContext, useEffect, useState } from
 import { useRouter } from 'next/router';
 import axios from 'axios';
 import { baseURL } from '@/utils/constant';
+import { GenericObjectType } from '@/types/generic.types';
 
 export interface User {
     id: string;
     role: 'user' | 'admin'
 }
 
+type LoginErrorType = {
+    message: string;
+    errorType: 'field-type' | 'be-type'
+}
+
 interface AuthContextType {
     user: User | null;
     // login: (email: string, password: string) => Promise<void>;
-    login: () => Promise<void>;
+    login: (loginData: GenericObjectType) => Promise<void>;
     logout: () => void;
+    loginErrorStatus: LoginErrorType | null
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
     const [ user, setUser ] = useState<User | null>(null);
+    const [ loginError, setLoginError ] = useState<LoginErrorType | null>(null);
     const router = useRouter();
 
     useEffect(() => {
@@ -39,34 +47,32 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }, []);
 
     // const login = async (email: string, password: string) => {
-    const login = async () => {
-        console.log("login user now");
+    const login = async (loginData: GenericObjectType) => {
         
         try {
             // const { data } = await axios.post('http://localhost:4000/api/v1/user/login', { email, password });
-
-            console.log('checking...', baseURL);
             
+            const response = await axios.post(`${baseURL}/api/v1/user/login`, loginData);
+            const responseData = response.data;
 
-            const { data } = await axios.post(`${baseURL}/api/v1/user/login`, {
-                email: 'tanjiro@gmail.com',
-                password: 'secret123'
-            });
-
-            // console.log('data', data);
-            setUser(data.userData);
+            setUser(responseData.userData);
             
 
             // localStorage.setItem('tokn', data.token);
             // const decode = jwtDecode<User>(data.token);
             // console.log('login decode', decode);
+            setLoginError(null);
             
             // setUser(decode);
-            // router.push('/');       // take either to home page or profile page for 'user' type user
-        } catch (error) {
+            router.push(`/user-profile/${responseData.userData.id}`);       // take either to home page or profile page for 'user' type user
+
+        } catch (error: any) {
             // console.error(error)
-            console.log('error', error);
-            
+            console.log('error logging in', error.response);
+            setLoginError({
+                message: error.response.data.msg,
+                errorType: 'be-type'
+            })
         }
     }
 
@@ -82,7 +88,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
 
     return (
-        <AuthContext.Provider value={{ user, login, logout }}>
+        <AuthContext.Provider value={{ user, login, logout, loginErrorStatus: loginError }}>
             {children}
         </AuthContext.Provider>
     )

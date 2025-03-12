@@ -1,0 +1,32 @@
+import { body, validationResult } from 'express-validator';
+import { StatusCodes } from "http-status-codes";
+import User from '../models/UserModel.js'
+
+const withValidationErrors = (validateValues) => {
+    return [validateValues, (req, res, next) => {
+        const errors = validationResult(req);
+        if(!errors.isEmpty()){
+            return res.status(StatusCodes.BAD_REQUEST).json({ errors: errors.array() })
+        }
+        console.log("validation worked");
+
+        // res.send('User data is valid')
+        next();
+    }]
+}
+
+export const validateRegisterInput = withValidationErrors([
+    body('firstName').trim().notEmpty().withMessage('First name is required'),
+    body('lastName').trim().notEmpty().withMessage('Last name is required'),
+    body('role').trim().notEmpty().withMessage('Role is required'),
+    body('location').trim().notEmpty().withMessage('Location is required'),
+    body('email').notEmpty().withMessage('Email is required').isEmail().withMessage('Invalid email format').custom(async(email, { req }) => {
+        const user = await User.findOne({email});
+    
+        if(user){
+          throw new Error('Email already exists');
+        }
+      }),
+    body('password').notEmpty().withMessage('Password is required')
+        .isLength({ min: 8 }).withMessage('Password should be at least 8 characters long')
+])

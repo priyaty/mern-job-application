@@ -4,8 +4,7 @@ export type FilterDropdownState = {
     defaultHeight: number
 }
 
-type Action =
-|{ type: 'set-selected-items', payload: string[] }
+type Action = { type: 'set-selected-items', payload: string[] }
 |{ type: 'toggle-dropdown', payload: boolean }
 |{ type: 'set-default-height', payload: number }
 

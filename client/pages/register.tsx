@@ -4,18 +4,18 @@ import axios from 'axios'
 import Head from 'next/head'
 import React, { useState } from 'react'
 import CryptoJS from 'crypto-js';
-import { UserDataTypes } from '@/components/templates/register-template/RegisterTemplate.types'
+import { GenericObjectType } from '@/types/generic.types'
 
 const Register = () => {
   const [ requestStatus, setRequestStatus ] = useState<{
-    status: number;
-    message: string
-  }>({
-    status: 0,
-    message: ""
-  });
+    status?: number;
+    message?: string;
+    errors?: GenericObjectType[];
+  }>({});
 
-  const handleRegisterData = (data: UserDataTypes) => {
+// encryption here can be skipped when using HTTPS to secure the transmission
+
+  const handleRegisterData = (data: GenericObjectType) => {
     const encryptedData = CryptoJS.AES.encrypt(JSON.stringify(data), secretKey).toString();
     
     axios.post(`${baseURL}/api/v1/user/register`, {
@@ -33,10 +33,15 @@ const Register = () => {
       })
     })
     .catch(error => {
+      // console.log("some error at the time of registering", error);
+      
+      // error.response.data.errors has a list of errors along with the field names
+      // console.log(error.response.status);
+      
       // user already exists
       setRequestStatus({
         status: error.response.status,
-        message: error.response.data.msg
+        errors: error.response.data.errors
       })
     })
   }
@@ -46,7 +51,7 @@ const Register = () => {
       <Head>
         <title>Register page</title>
       </Head>
-      <RegisterTemplate handleSubmit={handleRegisterData} status={requestStatus.status} message={requestStatus.message} />
+      <RegisterTemplate handleSubmit={handleRegisterData} response={requestStatus} />
     </>
   )
 }

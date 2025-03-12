@@ -14,6 +14,7 @@ interface LoginSignupProps {
   className?: string;
   onSubmit: () => void;
   ctaCopy?: string;
+  buttonDisabled?: boolean;
 }
 
 const LoginSignupCard: React.FC<LoginSignupProps> = ({
@@ -24,7 +25,8 @@ const LoginSignupCard: React.FC<LoginSignupProps> = ({
   secondaryLinkCopy,
   className,
   onSubmit,
-  ctaCopy
+  ctaCopy,
+  buttonDisabled
 }) => {
   return (
     <div className={classNames(`${styles.wrapper} ${className}`)}>
@@ -36,6 +38,7 @@ const LoginSignupCard: React.FC<LoginSignupProps> = ({
             className={styles["submit-button"]}
             buttonCopy={ctaCopy ? ctaCopy : 'Submit'}
             onClick={onSubmit}
+            disabled={buttonDisabled}
           />
         </Form>
         <div className={classNames(`${styles["register-action-wrapper"]}`)}>
