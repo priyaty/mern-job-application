@@ -1,31 +1,20 @@
-import { useEffect, useState } from "react";
+import { useEffect, useReducer } from "react";
 import { UserDataTypes } from "./RegisterTemplate.types";
-
-const initData = {
-    firstName: "",
-    lastName: "",
-    email: "",
-    password: "",
-    role: "",
-    location: ""
-  }
+import { initData, registerTemplateInitialState, registerTemplateReducer } from "./RegisterTemplate.state";
 
 export const useRegisterTemplate = (handleSubmit: Function, status?: number) => {
-  const [registerData, setRegisterData] = useState<UserDataTypes>(initData);
-  const [confirmPassword, setConfirmPassword] = useState<string>("");
-  const [showErrorStatus, setShowErrorStatus] = useState<boolean>(false);
-  const [isValidData, setIsValidData] = useState<boolean>(false);
-  const [resetFields, setResetFields] = useState<boolean>(false);
+const [ state, dispatch ] = useReducer( registerTemplateReducer, registerTemplateInitialState );
+const { registerData, confirmPassword, isValidData, showErrorStatus, resetFields } = state;
 
   const onChangeHandler = (id: string, e: React.ChangeEvent<HTMLInputElement>) => {
     const inputData = e.target.value;
 
     if(id === "confirm-password"){
-      setConfirmPassword(inputData)
+    dispatch({ type: 'set-confirm-password', payload: inputData })
     }else{
       const data: UserDataTypes = {...registerData};
       data[id] = inputData;
-      setRegisterData(data);
+    dispatch({ type: 'set-register-data', payload: data })
     }
   };
 
@@ -51,10 +40,10 @@ export const useRegisterTemplate = (handleSubmit: Function, status?: number) => 
       isError = isError || true;
     }
 
-    setShowErrorStatus(isError);    
+    dispatch({ type: 'set-show-error-status', payload: isError })   
 
     if(!isError){
-      setIsValidData(true);
+    dispatch({ type: 'set-is-valid-data', payload: true })
     }
   }
 
@@ -65,7 +54,7 @@ export const useRegisterTemplate = (handleSubmit: Function, status?: number) => 
       clearTimeout(timer);
       handleSubmit(registerData);
       timer = setTimeout(() => {
-        setIsValidData(false);
+        dispatch({ type: 'set-is-valid-data', payload: false })
       }, 1)
     }
 
@@ -75,11 +64,11 @@ export const useRegisterTemplate = (handleSubmit: Function, status?: number) => 
     let timer;
 
     if(status !== 409){
-      setResetFields(true)
-      setRegisterData(initData);
+    dispatch({ type: 'set-reset-fields', payload: true });
+    dispatch({ type: 'set-register-data', payload: initData })
 
       timer = setTimeout(() => {
-        setResetFields(false)
+        dispatch({ type: 'set-reset-fields', payload: false })
       }, 1)
     }
   }, [status])
