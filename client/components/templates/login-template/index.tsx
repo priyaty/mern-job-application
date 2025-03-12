@@ -12,7 +12,7 @@ interface LoginTemplateProps {
 }
 
 const LoginTemplate: React.FC<LoginTemplateProps> = ({ handleSubmit, response }) => {
-  const { onChangeHandler, handleFormSubmit, showErrorStatus, loginError, loginData } = useLoginTemplate(handleSubmit, response);  
+  const { onChangeHandler, handleFormSubmit, showErrorStatus, loginError } = useLoginTemplate(handleSubmit, response);  
   
   return (
     <div className={`content-wrapper`}>

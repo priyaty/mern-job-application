@@ -6,13 +6,14 @@ export const getCurrentUser = async (req, res) => {
 
     if(user){
         const userWithoutPassword = user.toJSON();
-        console.log(userWithoutPassword);
+
         const dataToSend = {
             firstName: userWithoutPassword.firstName,
             lastName: userWithoutPassword.lastName,
             email: userWithoutPassword.email,
             location: userWithoutPassword.location,
-            role: userWithoutPassword.role
+            role: userWithoutPassword.role,
+            aboutMe: ""
         }
         res.status(StatusCodes.OK).json({ msg: 'successful', data: dataToSend })
     }else {

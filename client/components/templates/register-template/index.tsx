@@ -21,7 +21,7 @@ const RegisterTemplate: React.FC<RegisterTemplateProps> = ({
     validFields
   } = useRegisterTemplate(handleSubmit, response);
 
-  const { status, message } = response;  
+  const { status, message } = response;
 
   return (
     <div className={`content-wrapper ${styles.wrapper}`}>
@@ -129,7 +129,7 @@ const RegisterTemplate: React.FC<RegisterTemplateProps> = ({
           onChange={onChangeHandler}
           errorCopy="Password does not match"
           isDisabled={registerData["password"].length === 0}
-          clearField={(errors && errors['password']) || resetFields}
+          clearField={(errors && errors['password']) || resetFields || validFields['password']}
           showError={
             registerData["password"].length > 0 &&
             confirmPassword.length > 0 &&

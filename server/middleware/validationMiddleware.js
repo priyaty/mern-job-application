@@ -8,8 +8,6 @@ const withValidationErrors = (validateValues) => {
         if(!errors.isEmpty()){
             return res.status(StatusCodes.BAD_REQUEST).json({ errors: errors.array() })
         }
-        console.log("validation worked");
-
         // res.send('User data is valid')
         next();
     }]

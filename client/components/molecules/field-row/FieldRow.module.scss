@@ -17,6 +17,12 @@
         --space: 5px;
     }
 
+    textarea{
+        &:focus{
+            outline: none;
+        }
+    }
+
     &.is-error{
         .input-wrapper{
             border-color: $red;
@@ -29,6 +35,11 @@
 
     &.is-readonly{
         pointer-events: none;
+        
+        input{
+            background: $light-gray-2;
+            color: $gray-2;
+        }
     }
 
     &.is-disabled {
@@ -66,12 +77,16 @@
         box-sizing: border-box;
         overflow: hidden;
         
-        input{
+        input, textarea{
             @include copy-1;
             width: 100%;
             border: 0;
             padding: 10px;
             border-radius: 8px;
+        }
+
+        textarea{
+            resize: none;
         }
 
         &.is-passowrd-field{

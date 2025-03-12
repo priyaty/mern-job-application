@@ -1,12 +1,30 @@
 .wrapper{
+    grid-column: 1/-1;
+
+    .title {
+        @include h2-heading;
+        text-transform: capitalize;
+    }
+
+    .form{
+        margin-top: 20px;
+    }
+
     .field-row{
+        &:not(.is-default){
+            input{
+                text-transform: capitalize;
+            }
+        }
         label{
             font-weight: 500;
             color: $gray-2;
         }
+    }
 
-        input{
-            text-transform: capitalize;
-        }
+    .submit-button̉{
+        margin-left: auto;
+        width: auto;
+        min-width: auto;
     }
 }

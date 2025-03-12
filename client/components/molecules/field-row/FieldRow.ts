@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-export const useFieldRow = (inputFieldRef: React.RefObject<HTMLInputElement>, clearField?: boolean, isDisabled?: boolean) => {
+export const useFieldRow = (inputFieldRef?: React.RefObject<HTMLInputElement>, textareaFieldRef?: React.RefObject<HTMLTextAreaElement>, clearField?: boolean, isDisabled?: boolean) => {
     const [ isPasswordHidden, setIsPasswordHidden ] = useState<boolean>(true);
     const [isFocused, setIsFocused] = useState<boolean>(false);
 
@@ -12,8 +12,14 @@ export const useFieldRow = (inputFieldRef: React.RefObject<HTMLInputElement>, cl
 
     useEffect(() => {
         if(clearField){
-            if(inputFieldRef.current){
-                inputFieldRef.current.value = "";
+            if(inputFieldRef){
+                if(inputFieldRef.current){
+                    inputFieldRef.current.value = "";
+                }
+            }else if(textareaFieldRef){
+                if(textareaFieldRef.current){
+                    textareaFieldRef.current.value = "";
+                }
             }
         }
     }, [clearField])

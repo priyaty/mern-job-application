@@ -25,6 +25,7 @@ interface AuthContextType {
     // login: (email: string, password: string) => Promise<void>;
     login: (loginData: GenericObjectType) => Promise<void>;
     logout: () => void;
+    resetLoginError: () => void;
     loginErrorStatus: LoginErrorType | null
 }
 
@@ -87,8 +88,12 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         }
     }
 
+    const resetLoginError = () => {
+        setLoginError(null);
+    }
+
     return (
-        <AuthContext.Provider value={{ user, login, logout, loginErrorStatus: loginError }}>
+        <AuthContext.Provider value={{ user, login, logout, resetLoginError, loginErrorStatus: loginError }}>
             {children}
         </AuthContext.Provider>
     )
