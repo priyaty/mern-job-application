@@ -10,6 +10,10 @@ const UserSchema = new mongoose.Schema({
     userType: {
         type: String,
         default: 'user'
+    },
+    aboutMe: {
+        type: String,
+        default: ""
     }
 }, { timestamps: true });
 

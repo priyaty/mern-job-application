@@ -13,10 +13,27 @@ export const getCurrentUser = async (req, res) => {
             email: userWithoutPassword.email,
             location: userWithoutPassword.location,
             role: userWithoutPassword.role,
-            aboutMe: ""
+            aboutMe: userWithoutPassword.aboutMe
         }
         res.status(StatusCodes.OK).json({ msg: 'successful', data: dataToSend })
     }else {
         res.status(StatusCodes.BAD_REQUEST).json({ msg: 'invalid user credentails' })
+    }
+}
+
+export const updateUser = async (req, res) => {
+    const userData = req.body;
+    const userId = req.params.id;
+    const user = await User.findOne({ _id: req.params.id });
+
+    if(user){
+        const dataToUpdate = userData;
+        console.log("DATA TO UPDATE", dataToUpdate);
+        
+        const userUpdate = await User.findOneAndUpdate({ _id: userId }, dataToUpdate, { new: true } );
+        
+        res.status(StatusCodes.OK).json({ user: userUpdate, msg: 'update user' });
+    }else {
+        res.status(StatusCodes.BAD_REQUEST).json({ msg: 'user not found' });
     }
 }

@@ -35,7 +35,6 @@ const RegisterTemplate: React.FC<RegisterTemplateProps> = ({
             )}
           >
             {message && message}
-            {/* {errorCodeList.includes(status) && !message && "Validation Error. Please check the fields."} */}
             {errors && !message && "Validation Error. Please check the fields."}
           </p>
         </div>

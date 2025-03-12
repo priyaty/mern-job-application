@@ -28,3 +28,8 @@ export const validateRegisterInput = withValidationErrors([
     body('password').notEmpty().withMessage('Password is required')
         .isLength({ min: 8 }).withMessage('Password should be at least 8 characters long')
 ])
+
+export const validateUpdateUser = withValidationErrors([
+    body('role').trim().notEmpty().withMessage('Role is required'),
+    body('location').trim().notEmpty().withMessage('Location is required')
+])

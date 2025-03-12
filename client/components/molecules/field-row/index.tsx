@@ -64,6 +64,7 @@ const FieldRow: React.FC<FieldRowProps> = ({
                 ? "password"
                 : "text"
             }
+            tabIndex={readonly ? -1 : undefined}
             id={id}
             name={name ? name : id}
             placeholder={placeholder}
@@ -80,6 +81,8 @@ const FieldRow: React.FC<FieldRowProps> = ({
         {textArea && (
           <textarea
             ref={textareaFieldRef}
+            id={id}
+            name={name ? name : id}
             rows={textAreaRows || 4}
             placeholder={placeholder}
             defaultValue={value}

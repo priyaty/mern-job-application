@@ -19,7 +19,7 @@ export const register = async (req, res) => {
     const hashedPassword = await hashPassword(receivedData.password);
     receivedData.password = hashedPassword;
 
-    const user = await User.create(receivedData);
+    const user = await User.create({...receivedData, aboutMe: ""});
     res.status(StatusCodes.OK).json({ msg: 'Thank you for registering with us!!!', user })
 }
 

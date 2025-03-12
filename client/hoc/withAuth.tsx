@@ -13,9 +13,7 @@ const withAuth = <P extends object>( WrapperComponent: React.ComponentType<P>, r
         const { user } = useAuth();
         const router = useRouter();
 
-        useEffect(() => {
-            console.log(user);
-            
+        useEffect(() => {            
             if(!user){
                 router.push('/login');
             }else if(roles.length && !roles.includes(user.role)){
