@@ -37,7 +37,31 @@ const AddJobTemplate = () => {
                         />
                     </FieldCol>
                     <FieldCol cols="12">
-                        <RadioSelectDropdown options={["Senior", "Junior", "Lead", "Medior"]} />
+                        <FieldRow
+                            type="text"
+                            placeholder="Enter location"
+                            id="text"
+                            labelCopy="Location"                          
+                            onChange={onChangeHandler}
+                        />
+                    </FieldCol>
+                    <FieldCol cols="12">
+                        <FieldRow
+                            type="text"
+                            placeholder="Enter Salary"
+                            id="text"
+                            labelCopy="Salary"                          
+                            onChange={onChangeHandler}
+                        />
+                    </FieldCol>
+                    <FieldCol cols="12">
+                        <RadioSelectDropdown options={["Senior", "Junior", "Lead", "Medior"]} title="Seniority" name="seniority-level" />
+                    </FieldCol>
+                    <FieldCol cols="12">
+                        <RadioSelectDropdown options={["Remote", "Hybrid", "On Site"]} title="Location Type" name="location-ttype" />
+                    </FieldCol>
+                    <FieldCol cols="12">
+                        <RadioSelectDropdown options={["Part Time", "Full Time", "Contract", "Freelance"]} title="Employment Type" name="employment-ttype" />
                     </FieldCol>
                     hello world
                 </Form>

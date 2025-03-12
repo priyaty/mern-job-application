@@ -16,7 +16,6 @@ const FieldRow: React.FC<FieldRowProps> = ({
   errorCopy,
   showError,
   className,
-  // cols,
   onChange,
   hideLabel,
   isDisabled,

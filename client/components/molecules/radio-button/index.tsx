@@ -1,5 +1,6 @@
 import React from 'react'
 import styles from './RadioButton.module.scss';
+import { classNames } from '@/utils/class-names';
 
 interface RadioButtonProps {
     id: string;
@@ -12,7 +13,7 @@ interface RadioButtonProps {
 
 const RadioButton: React.FC<RadioButtonProps> = ({ id, label, checked, onChange, className, name }) => {
   return (
-    <div className={`${styles.wrapper} ${className}`}>
+    <div className={classNames(`${styles.wrapper} ${className}`)}>
       <input
         type="radio"
         id={id}
