@@ -4,7 +4,7 @@ import React from "react";
 import styles from "./RegisterTemplate.module.scss";
 import { useRegisterTemplate } from "./RegisterTemplate";
 import { RegisterTemplateProps } from "./RegisterTemplate.types";
-import { classNames } from "@/utils/class-names";
+import StatusMessage from "@/components/molecules/status-message";
 
 const RegisterTemplate: React.FC<RegisterTemplateProps> = ({
   handleSubmit,
@@ -21,24 +21,17 @@ const RegisterTemplate: React.FC<RegisterTemplateProps> = ({
     validFields
   } = useRegisterTemplate(handleSubmit, response);
 
-  const { status, message } = response;  
+  const { status, message } = response;
 
   return (
     <div className={`content-wrapper ${styles.wrapper}`}>
       {status && (
-        <div className={classNames(`${styles["status-message-wrapper"]}`)}>
-          <p
-            className={classNames(
-              `${styles["status-message"]} ${
-                status === 200 ? styles["is-success"] : ""
-              } ${errors ? styles["is-error"] : ""}`
-            )}
-          >
+        <StatusMessage isSuccess={status === 200} isError={errors} className={styles["status-message-wrapper"]}>
+          <>
             {message && message}
-            {/* {errorCodeList.includes(status) && !message && "Validation Error. Please check the fields."} */}
             {errors && !message && "Validation Error. Please check the fields."}
-          </p>
-        </div>
+          </>
+        </StatusMessage>
       )}
       <LoginSignupCard
         title="Welcome to Jobsy"
@@ -129,7 +122,7 @@ const RegisterTemplate: React.FC<RegisterTemplateProps> = ({
           onChange={onChangeHandler}
           errorCopy="Password does not match"
           isDisabled={registerData["password"].length === 0}
-          clearField={(errors && errors['password']) || resetFields}
+          clearField={(errors && errors['password']) || resetFields || validFields['password']}
           showError={
             registerData["password"].length > 0 &&
             confirmPassword.length > 0 &&

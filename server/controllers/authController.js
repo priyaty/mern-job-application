@@ -19,7 +19,7 @@ export const register = async (req, res) => {
     const hashedPassword = await hashPassword(receivedData.password);
     receivedData.password = hashedPassword;
 
-    const user = await User.create(receivedData);
+    const user = await User.create({...receivedData, aboutMe: ""});
     res.status(StatusCodes.OK).json({ msg: 'Thank you for registering with us!!!', user })
 }
 
@@ -49,8 +49,8 @@ export const login = async (req, res) => {
     res.cookie('token', token, {
         httpOnly: true,
         secure: false, // Set to false for localhost
-        sameSite: 'Strict',
-        // path: '/'
+        sameSite: 'Lax',
+        path: '/',
         expires: new Date(Date.now() + oneDay)
     });
 

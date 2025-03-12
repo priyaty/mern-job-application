@@ -1,4 +1,5 @@
 import express from 'express';
+import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import { nanoid } from 'nanoid';
 import jobRouter from './routes/jobRouter.js';
@@ -9,12 +10,14 @@ dotenv.config();
 
 const corsOptions = {
     // origin: 'http://localhost:3000', // Replace with your frontend URL
-    origin: process.env.NODE_ENV === 'production' ? 'some_url.com' : 'http://localhost:3000', // Replace with your frontend URL
+    // origin: process.env.NODE_ENV === 'production' ? 'some_url.com' : 'http://localhost:3000', // Replace with your frontend URL
+    origin: 'http://localhost:3000', // Replace with your frontend URL
     credentials: true, // This is important to allow cookies to be sent
 };
 
 const app = express();
 app.use(cors(corsOptions));
+app.use(cookieParser());
 
 app.use(express.json())
 

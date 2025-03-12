@@ -1,0 +1,22 @@
+.wrapper{
+    text-align: center;
+    
+    .status-message{
+        @include copy-1;
+        border: $default-border;
+        display: inline-block;
+        padding: 10px 20px;
+        border-radius: $default-border-radius;
+        max-width: 330px;
+    
+        &.is-success{
+            color: $green;
+            border-color: $green;
+        }
+    
+        &.is-error{
+            color: $red;
+            border-color: $red;
+        }
+    }
+}

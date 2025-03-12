@@ -20,14 +20,14 @@ useEffect(() => {
   }
 }, [response.errors])
 
-  const onChangeHandler = (id: string, e: React.ChangeEvent<HTMLInputElement>) => {
-    const inputData = e.target.value;
+  const onChangeHandler = ( e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const {name, value: inputData} = e.target;
 
-    if(id === "confirm-password"){
+    if(name === "confirm-password"){
       dispatch({ type: 'set-confirm-password', payload: inputData })
     }else{
       const data: GenericObjectType = {...registerData};
-      data[id] = inputData;
+      data[name] = inputData;
       dispatch({ type: 'set-register-data', payload: data })
     }
   };
@@ -64,10 +64,11 @@ useEffect(() => {
             isError = isError || false;
           }
        }else {
-        if(registerData["password"].length < 9){
+        if(registerData["password"].length < 8){
           isError = isError || true;
           validFieldsObject[key] = "Password should be at least 8 characters long";
           data[key] = "";
+          dispatch({ type: 'set-confirm-password', payload: "" })
         }
        }
       }

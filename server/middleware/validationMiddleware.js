@@ -8,8 +8,6 @@ const withValidationErrors = (validateValues) => {
         if(!errors.isEmpty()){
             return res.status(StatusCodes.BAD_REQUEST).json({ errors: errors.array() })
         }
-        console.log("validation worked");
-
         // res.send('User data is valid')
         next();
     }]
@@ -29,4 +27,9 @@ export const validateRegisterInput = withValidationErrors([
       }),
     body('password').notEmpty().withMessage('Password is required')
         .isLength({ min: 8 }).withMessage('Password should be at least 8 characters long')
+])
+
+export const validateUpdateUser = withValidationErrors([
+    body('role').trim().notEmpty().withMessage('Role is required'),
+    body('location').trim().notEmpty().withMessage('Location is required')
 ])

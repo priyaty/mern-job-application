@@ -13,7 +13,9 @@
 }
 
 @mixin h2-heading{
-
+    @include font(500, $open-sans);
+    font-size: 24px;
+    line-height: 1.2;
 }
 
 @mixin h3-heading{

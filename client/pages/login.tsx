@@ -1,11 +1,17 @@
 import LoginTemplate from '@/components/templates/login-template'
 import { useAuth } from '@/context/authContext';
 import Head from 'next/head'
-import React from 'react'
+import React, { useEffect } from 'react'
 
 const Login = () => {
 
-  const { login, loginErrorStatus } = useAuth();
+  const { login, loginErrorStatus, resetLoginError } = useAuth();
+
+  useEffect(() => {
+    return () => {
+      resetLoginError();
+    }
+  }, [])
 
   return (
     <>

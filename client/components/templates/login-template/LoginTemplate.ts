@@ -9,11 +9,11 @@ export const useLoginTemplate = (handleSubmit: Function, response: any) => {
     const [ state, dispatch ] = useReducer( loginTemplateReducer, loginTemplateInitalState );
     const { loginData, showErrorStatus, isValidData, loginError } = state;
 
-    const onChangeHandler = (id: string, e: React.ChangeEvent<HTMLInputElement>) => {
-        const inputData = e.target.value;
+    const onChangeHandler = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        const {name, value: inputData} = e.target;
         
         const data: GenericObjectType = {...loginData};
-        data[id] = inputData;
+        data[name] = inputData;
         dispatch({ type: 'set-login-data', payload: data })
     };
 
