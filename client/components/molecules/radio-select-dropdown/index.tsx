@@ -76,7 +76,7 @@ const RadioSelectDropdown: React.FC<RadioSelectDropdownProps> = ({ options, titl
         {title}
         <SvgIcon name='arrow-down' className={styles['arrow-icon']} />
       </div>
-      <div className={styles['list-wrapper']} ref={listRef}>
+      <div className={styles['list-wrapper']} ref={listRef} aria-hidden={!isOpen} aria-expanded={isOpen}>
         <ul className={styles['dropdown-list']}>
           {
             options.map((item, index) => <li className={styles['dropdown-item']} key={item}>

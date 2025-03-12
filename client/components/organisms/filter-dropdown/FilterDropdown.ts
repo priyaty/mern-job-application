@@ -6,7 +6,7 @@ export const useFilterDropdown = (dropdownRef: RefObject<HTMLDivElement>, listWr
     const hasMounted = useRef(false);
     
     const [ state, dispatch ] = useReducer(filterDropdownReducer, filterDropdownInitialState);
-    const { selectedItems, toggleDropdown, defaultHeight } = state;
+    const { selectedItems, isOpen, defaultHeight } = state;
 
     const handleSelection = (e: React.ChangeEvent<HTMLInputElement>) => {            
       const targetItem = e.target;
@@ -35,18 +35,18 @@ export const useFilterDropdown = (dropdownRef: RefObject<HTMLDivElement>, listWr
     }
 
     const handleDropdownClick = () => {            
-      dispatch({ type: 'toggle-dropdown', payload: !toggleDropdown })
+      dispatch({ type: 'toggle-dropdown', payload: !isOpen })
     }
 
     useEffect(() => {
       if(listWrapperRef.current){
-        if(toggleDropdown){
+        if(isOpen){
           listWrapperRef.current.style.height = defaultHeight+'px';
         }else{
           listWrapperRef.current.style.height = 0+'px';
         }
       }      
-    }, [toggleDropdown])
+    }, [isOpen])
 
     useEffect(() => {
       if (!hasMounted.current) {
@@ -79,11 +79,11 @@ export const useFilterDropdown = (dropdownRef: RefObject<HTMLDivElement>, listWr
       }
     }, [isDropdownClosed])
 
-    useOutsideClick(dropdownRef, closeDropdown, toggleDropdown)
+    useOutsideClick(dropdownRef, closeDropdown, isOpen)
 
     return {
         handleSelection,
-        toggleDropdown,
+        isOpen,
         handleDropdownClick,
         selectedItems
     }

@@ -1,6 +1,6 @@
 export type FilterDropdownState = {
     selectedItems: string[];
-    toggleDropdown: boolean;
+    isOpen: boolean;
     defaultHeight: number
 }
 
@@ -13,7 +13,7 @@ export const filterDropdownReducer = (state: FilterDropdownState, action: Action
         case 'set-selected-items':
             return { ...state, selectedItems: action.payload }
         case 'toggle-dropdown':
-            return { ...state, toggleDropdown: action.payload }
+            return { ...state, isOpen: action.payload }
         case 'set-default-height':
             return { ...state, defaultHeight: action.payload }
         default:
@@ -23,6 +23,6 @@ export const filterDropdownReducer = (state: FilterDropdownState, action: Action
 
 export const filterDropdownInitialState: FilterDropdownState = {
     selectedItems: [],
-    toggleDropdown: false,
+    isOpen: false,
     defaultHeight: 0
 }
