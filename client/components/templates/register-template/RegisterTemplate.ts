@@ -51,6 +51,7 @@ const { registerData, confirmPassword, isValidData, showErrorStatus, resetFields
     let timer;
 
     if(isValidData){
+      window.scrollTo(0, 0)
       clearTimeout(timer);
       handleSubmit(registerData);
       timer = setTimeout(() => {
