@@ -1,0 +1,19 @@
+.wrapper {
+    box-sizing: border-box;
+    width: calc(var(--width) - var(--space));
+
+    &.col-12{
+        --width: 100%;
+        --space: 0px;
+    }
+
+    &.col-6{
+        --width: 50%;
+        --space: 5px;
+    }
+
+    &.col-3{
+        --width: 33.33%;
+        --space: 5px;
+    }
+}

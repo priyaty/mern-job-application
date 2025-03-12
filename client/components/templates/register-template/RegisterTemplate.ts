@@ -98,16 +98,16 @@ useEffect(() => {
     let timer;
 
     if(isValidData){
-      window.scrollTo(0, 0)
-      clearTimeout(timer);
+      // window.scrollTo(0, 0)
+      // clearTimeout(timer);
       handleSubmit(registerData);
-      dispatch({ type: 'set-reset-fields', payload: true });
+      // dispatch({ type: 'set-reset-fields', payload: true });
 
-      timer = setTimeout(() => {
-        dispatch({ type: 'set-reset-fields', payload: false });
-        dispatch({ type: 'set-is-valid-data', payload: false })
-        dispatch({ type: 'set-valid-fields', payload: {} })
-      }, 1)
+      // timer = setTimeout(() => {
+      //   dispatch({ type: 'set-reset-fields', payload: false });
+      //   dispatch({ type: 'set-is-valid-data', payload: false })
+      //   dispatch({ type: 'set-valid-fields', payload: {} })
+      // }, 1)
     }
 
   }, [registerData, isValidData]);

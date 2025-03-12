@@ -1,0 +1,16 @@
+.wrapper {
+    .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .arrow-icon {
+        --size: 18px;
+        height: var(--size);
+        width: var(--size);
+        margin-left: 4px;
+        position: relative;
+        top: 1px;
+    }
+}

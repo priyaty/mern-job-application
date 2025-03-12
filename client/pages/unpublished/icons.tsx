@@ -3,6 +3,7 @@ import path from 'path';
 import { GetStaticProps } from 'next';
 import React from 'react';
 import SvgIcon from '@/components/atoms/svg-icon';
+import Link from 'next/link';
 
 interface FileData {
   filename: string;
@@ -17,6 +18,7 @@ const IconsPage: React.FC<IconsPageProps> = ({ files }) => {
   return (
     <div>
       <h1>List of Icons:</h1>
+      Refer: <Link href="https://www.flaticon.com/search?word=arrow&type=uicon" target="_blank" >Icons source</Link>
       <ul>
         {files.map((file, index) => {
             const iconName = file.filename.split(".")[0];            
