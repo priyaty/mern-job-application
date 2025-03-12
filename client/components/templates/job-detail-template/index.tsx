@@ -1,11 +1,8 @@
-// import { baseURL } from '@/utils/constant';
-// import axios from 'axios';
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React from "react";
 import styles from "./JobDetailTemplate.module.scss";
 import Form from "@/components/organisms/form";
 import FieldCol from "@/components/molecules/field-col";
 import FieldRow from "@/components/molecules/field-row";
-import { getDataSingleJobData } from "./JobDetailTemplate.server";
 import Button from "@/components/molecules/button";
 import { FormDataProps } from "../add-job-template";
 import RadioSelectDropdown from "@/components/molecules/radio-select-dropdown";
@@ -16,133 +13,30 @@ import {
   topSkillsOptions,
 } from "../add-job-template/AddJobTemplate.data";
 import MultiSelectDropdown from "@/components/molecules/multi-select-dropdown";
-import { alphebetsRegEx, salaryRegEx } from "@/utils/regex";
 import StatusMessage from "@/components/molecules/status-message";
-import { GenericObjectType } from "@/types/generic.types";
+import { useJobDetailTemplate } from "./JobDetailTemplate";
 
 interface JobDetailTemplateProps {
   id: string;
   handleUpdatedJob: (data: FormDataProps) => void;
+  handleDeleteJob: (id: string) => void;
   response: any;
 }
 
-interface JobDataProps {
+export interface JobDataProps {
   [key: string]: any;
 }
-
-const formDataStructure: FormDataProps = {
-  companyName: null,
-  employmentType: null,
-  locationType: null,
-  location: null,
-  role: null,
-  salary: null,
-  seniorityLevel: null,
-  topSkills: [],
-};
 
 export const JobDetailTemplate: React.FC<JobDetailTemplateProps> = ({
   id,
   handleUpdatedJob,
-  response
+  response,
+  handleDeleteJob
 }) => {
-  const [jobData, setJobData] = useState<JobDataProps | null>(null);
-  const [ updatedJobData, setUpdatedJobData ] = useState<JobDataProps>(formDataStructure);
-  const [disableSubmit, setDisableSubmit] = useState(true);
-  const [fieldErrorMessages, setFieldErrorMessages] =
-      useState<GenericObjectType>({});
 
-  const { successMessage, errorMessage, errors } = response;
-    
-  // NOTE: Please make sure to not re-fetch the same job. if new job detail is opended only then should there be a fetch. so every job should be stored globally, and only if a new request for a new job is there, fetch, not othwrwise
-  // NOTE: Please ensure that input component's don't re-render unnecessarily. i.e the handleChange fn should not render for all. only the one the user is typing in should be allowed to re-render.
+  const { successMessage, errorMessage } = response;
 
-  const handleSubmit = useCallback(() => {
-    if(!disableSubmit){
-      handleUpdatedJob(updatedJobData);
-      setDisableSubmit(true);
-    }
-  }, [updatedJobData]);
-
-  const onChangeHandler = useCallback((
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    let jobItem = {...updatedJobData};
-    jobItem[e.target.name as string] = e.target.value.trim().length === 0 ? null : e.target.value.trim();
-    setUpdatedJobData(jobItem);
-  }, [updatedJobData])
-
-  const handleSelectedRadioValue = useCallback((name: string, value: string | string[]) => {
-    let jobItem = {...updatedJobData};
-    jobItem[name as string] = value;
-    setUpdatedJobData(jobItem);
-  }, [updatedJobData]);
-
-  const handleDeleteAccount = useCallback(() => {
-
-  }, []);
-
-  useEffect(() => {
-    if(jobData !== null){
-      let isDataChanged = false;
-
-      for(const key in updatedJobData) {
-        if(key !== 'topSkills'){
-
-          if(updatedJobData[key] !== null){
-            let isChanged;
-  
-            if(key !== 'salary') {
-              isChanged = updatedJobData[key].trim() !== jobData[key]  && updatedJobData[key].trim() !== "";
-            }else {
-              isChanged = updatedJobData[key].trim() !== jobData[key]  && updatedJobData[key].trim() !== "" && salaryRegEx.test(updatedJobData["salary"])
-            }
-  
-            isDataChanged = isDataChanged || isChanged;
-          }
-
-
-        }else {
-          const isChanged = JSON.stringify(updatedJobData['topSkills'].sort()) !== JSON.stringify(jobData['topSkills'].sort()) && updatedJobData['topSkills'].length > 0;
-
-          isDataChanged = isDataChanged || isChanged;
-        }
-
-        setDisableSubmit(!isDataChanged)
-      }
-    }
-  }, [updatedJobData, jobData])
-
-  useEffect(() => {
-    getDataSingleJobData(id)
-      .then((data) => {
-        setJobData(data.job);
-        setUpdatedJobData(data.job);
-      })
-      .catch(console.error);
-  }, [id]); // Re-fetch data if `id` changes
-
-  useEffect(() => {
-    if (errors && errors?.length > 0) {
-      let errorMessagesObject = {};
-
-      for (const key in errors) {
-        const errorItem = errors[key] as any;
-
-        const errorObject = {
-          [errorItem.path]: errorItem.msg,
-        };
-
-        errorMessagesObject = { ...errorMessagesObject, ...errorObject };
-      }
-
-      setFieldErrorMessages(errorMessagesObject);
-    }
-  }, [errors]);
-
-  useEffect(() => {
-    successMessage && setFieldErrorMessages({});
-  }, [successMessage])
+  const { jobData, fieldErrorMessages, disableSubmit, onChangeHandler, handleSelectedRadioValue, handleSubmit, handleDeleteJobButton } = useJobDetailTemplate(id, response, handleUpdatedJob, handleDeleteJob)
 
   if (!jobData) return <p>Loading...</p>;
 
@@ -264,13 +158,11 @@ export const JobDetailTemplate: React.FC<JobDetailTemplateProps> = ({
 
       <div className={styles["advanced-options-wrapper"]}>
         <Button
-          onClick={handleDeleteAccount}
-          buttonCopy="Delete Account"
-          className={styles["delete-account-button̉"]}
+          onClick={handleDeleteJobButton}
+          buttonCopy="Delete Job"
+          className={styles["delete-job-button̉"]}
         />
       </div>
     </div>
   );
 };
-
-// <div>JobDetailTemplate: {id}</div>

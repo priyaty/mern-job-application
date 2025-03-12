@@ -10,6 +10,8 @@ export const getJobs = async (req, res) => {
 }
 
 export const createJob = async (req, res) => {
+    // TODO: cookie verification is mandatory here. Check if the token is valid when this request is made.
+    // Only admin can create a job
     const job = await Job.create(req.body)
     res.status(200).json({ msg: 'Job is successfully added!!!', job })
 
@@ -28,6 +30,7 @@ export const createJob = async (req, res) => {
 }
 
 export const getSingleJob = async (req, res) => {
+    // TODO: cookie verification is mandatory here. Check if the token is valid when this request is made.
     const singleJob = await Job.findOne({ _id: req.params.id });
 
     // NOTE: Make sure that only an admin can get these jobs since these will be modified
@@ -45,11 +48,14 @@ export const getSingleJob = async (req, res) => {
 
         res.status(StatusCodes.OK).json({ msg: 'successful', job: jobDataToSend })
     }else {
-        res.status(StatusCodes.BAD_REQUEST).json({ msg: 'job not found' });
+        res.status(StatusCodes.NOT_FOUND).json({ msg: 'job not found' });
     }
 }
 
 export const updateJob = async (req, res) => {
+    // TODO: cookie verification is mandatory here. Check if the token is valid when this request is made.
+    // Only admin can update a job
+
     const jobId = req.params.id;
 
     const singleJob = await Job.findOne({ _id: jobId });
@@ -60,6 +66,21 @@ export const updateJob = async (req, res) => {
 
         res.status(StatusCodes.OK).json({ msg: 'Job is successfully updated!!!', job: jobUpdate })
     }else {
-        res.status(StatusCodes.BAD_REQUEST).json({ msg: 'job not found' })
+        res.status(StatusCodes.NOT_FOUND).json({ msg: 'job not found' })
+    }
+}
+
+export const deleteJob = async (req, res) => {
+    // TODO: cookie verification is mandatory here. Check if the token is valid when this request is made.
+    // Only admin can delete a job
+
+    const jobId = req.params.id;
+    const job = await Job.findOne({ _id: jobId });
+
+    if(job) {
+        await Job.findOneAndDelete({ _id: jobId });
+        res.status(StatusCodes.OK).json({ msg: 'Job deleted successfully!!!' })
+    }else {
+        res.status(StatusCodes.NOT_FOUND).json({ msg: 'Job to delete not found.' })
     }
 }

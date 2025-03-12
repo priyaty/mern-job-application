@@ -1,0 +1,133 @@
+import { useCallback, useEffect, useState } from "react";
+import { getDataSingleJobData } from "./JobDetailTemplate.server";
+import { JobDataProps } from ".";
+import { GenericObjectType } from "@/types/generic.types";
+import { FormDataProps } from "../add-job-template";
+import { salaryRegEx } from "@/utils/regex";
+
+const formDataStructure: FormDataProps = {
+  companyName: null,
+  employmentType: null,
+  locationType: null,
+  location: null,
+  role: null,
+  salary: null,
+  seniorityLevel: null,
+  topSkills: [],
+};
+
+export const useJobDetailTemplate = (id: string, response: any, handleUpdatedJob: (data: FormDataProps) => void, handleDeleteJob: (id: string) => void) => {
+    const [jobData, setJobData] = useState<JobDataProps | null>(null);
+    const [ updatedJobData, setUpdatedJobData ] = useState<JobDataProps>(formDataStructure);
+    const [disableSubmit, setDisableSubmit] = useState(true);
+    const [fieldErrorMessages, setFieldErrorMessages] =
+        useState<GenericObjectType>({});
+  
+    const { successMessage, errors, isJobDeleted } = response;
+      
+    // NOTE: Please make sure to not re-fetch the same job. if new job detail is opended only then should there be a fetch. so every job should be stored globally, and only if a new request for a new job is there, fetch, not othwrwise
+    // NOTE: Please ensure that input component's don't re-render unnecessarily. i.e the handleChange fn should not render for all. only the one the user is typing in should be allowed to re-render.
+  
+    const handleSubmit = useCallback(() => {
+      if(!disableSubmit){
+        handleUpdatedJob(updatedJobData);
+        setDisableSubmit(true);
+      }
+    }, [updatedJobData]);
+  
+    const onChangeHandler = useCallback((
+      e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    ) => {
+      let jobItem = {...updatedJobData};
+      jobItem[e.target.name as string] = e.target.value.trim().length === 0 ? null : e.target.value.trim();
+      setUpdatedJobData(jobItem);
+    }, [updatedJobData])
+  
+    const handleSelectedRadioValue = useCallback((name: string, value: string | string[]) => {
+      let jobItem = {...updatedJobData};
+      jobItem[name as string] = value;
+      setUpdatedJobData(jobItem);
+    }, [updatedJobData]);
+  
+    const handleDeleteJobButton = useCallback(() => {
+      handleDeleteJob(id)
+    }, []);
+  
+    useEffect(() => {
+      if(jobData !== null){
+        let isDataChanged = false;
+  
+        for(const key in updatedJobData) {
+          if(key !== 'topSkills'){
+  
+            if(updatedJobData[key] !== null){
+              let isChanged;
+    
+              if(key !== 'salary') {
+                isChanged = updatedJobData[key].trim() !== jobData[key]  && updatedJobData[key].trim() !== "";
+              }else {
+                isChanged = updatedJobData[key].trim() !== jobData[key]  && updatedJobData[key].trim() !== "" && salaryRegEx.test(updatedJobData["salary"])
+              }
+    
+              isDataChanged = isDataChanged || isChanged;
+            }
+  
+  
+          }else {
+            const isChanged = JSON.stringify(updatedJobData['topSkills'].sort()) !== JSON.stringify(jobData['topSkills'].sort()) && updatedJobData['topSkills'].length > 0;
+  
+            isDataChanged = isDataChanged || isChanged;
+          }
+  
+          setDisableSubmit(!isDataChanged)
+        }
+      }
+    }, [updatedJobData, jobData])
+  
+    useEffect(() => {
+      getDataSingleJobData(id)
+        .then((data) => {
+          setJobData(data.job);
+          setUpdatedJobData(data.job);
+        })
+        .catch(console.error);
+    }, [id]); // Re-fetch data if `id` changes
+  
+    useEffect(() => {
+      if (errors && errors?.length > 0) {
+        let errorMessagesObject = {};
+  
+        for (const key in errors) {
+          const errorItem = errors[key] as any;
+  
+          const errorObject = {
+            [errorItem.path]: errorItem.msg,
+          };
+  
+          errorMessagesObject = { ...errorMessagesObject, ...errorObject };
+        }
+  
+        setFieldErrorMessages(errorMessagesObject);
+      }
+    }, [errors]);
+  
+    useEffect(() => {
+      if(isJobDeleted) {
+  
+      }
+    }, [isJobDeleted])
+  
+    useEffect(() => {
+      successMessage && setFieldErrorMessages({});
+    }, [successMessage])
+
+    return {
+        jobData,
+        fieldErrorMessages,
+        disableSubmit,
+        onChangeHandler,
+        handleSelectedRadioValue,
+        handleSubmit,
+        handleDeleteJobButton
+    }
+}

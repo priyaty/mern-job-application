@@ -16,7 +16,35 @@ const JobDetails = () => {
     successMessage?: string;
     errorMessage?: string;
     errors?: GenericObjectType[] | string;
+    jobDeleted?: boolean;
   }>({});
+
+  const handleJobDelete = async (id: string) => {
+    // if there is no internet connection
+    if (!navigator.onLine) {
+      setRequestStatus({
+        errorMessage:'Connection Error. Please check your connection.'
+      })
+      return;
+    }
+
+    try {
+      await axios.delete(`${baseURL}/api/v1/jobs/${id}`);
+
+      // Redirect to the listing page after deleting the job
+
+    } catch (error) {
+      // console.log('there is some error', error)
+      if(error){
+        const axiosError = error as AxiosError<{ msg: any }>; // ✅ Define response type
+
+        setRequestStatus({
+          errorMessage: axiosError?.response?.data?.msg,
+        })
+      }
+      // console.error('update failed', error);
+    }
+  }
 
   const handleJobData = async (data: any) => {
 
@@ -50,7 +78,7 @@ const JobDetails = () => {
     }
   }
 
-  return <JobDetailTemplate id={jobId} handleUpdatedJob={handleJobData} response={requestStatus} />;
+  return <JobDetailTemplate id={jobId} handleUpdatedJob={handleJobData} response={requestStatus} handleDeleteJob={handleJobDelete}/>;
 };
 
 // export default withAuth(JobDetails, ['admin']);
