@@ -16,7 +16,6 @@ const JobDetails = () => {
     successMessage?: string;
     errorMessage?: string;
     errors?: GenericObjectType[] | string;
-    jobDeleted?: boolean;
   }>({});
 
   const handleJobDelete = async (id: string) => {

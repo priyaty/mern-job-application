@@ -67,7 +67,7 @@ export const login = async (req, res) => {
     
     res.status(StatusCodes.OK).json({ msg: 'user logged in successfully', userData: {
         id: user._id,
-        role: user.userType
+        userType: user.userType,
     } })
 }
 
