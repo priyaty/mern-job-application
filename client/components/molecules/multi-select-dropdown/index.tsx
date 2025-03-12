@@ -39,6 +39,7 @@ const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
 
   const [selectedValues, setSelectedValues] = useState<string[]>([]);
   const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [ preselectionEnabled, setPreselectionEnabled ] = useState<boolean>(false);
 
   const toggleDropdown = () => {
     setIsOpen(!isOpen);
@@ -58,6 +59,7 @@ const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
     
     setSelectedValues(selectedItemsCopy);
     handleSelectedItem(selectedItemsCopy);
+    setPreselectionEnabled(false)
   };
 
   useOutsideClick(wrapperRef, closeDropdown, isOpen);
@@ -92,11 +94,13 @@ const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
 
   useEffect(() => {
     setSelectedValues([]);
+    setPreselectionEnabled(false)
   }, [clearSelection])
 
   useEffect(() => {
-    if(preSelectedValues && preSelectedValues?.length > 0){
-      setSelectedValues(preSelectedValues)
+    if(preSelectedValues && preSelectedValues?.length > 0){      
+      setSelectedValues(preSelectedValues);
+      setPreselectionEnabled(true)
     }
   }, [preSelectedValues])
 
@@ -152,6 +156,7 @@ const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
                   label={item}
                   onChange={() => handleOnSelect(item)}
                   className={styles["radio-button"]}
+                  checked={preselectionEnabled ? preSelectedValues?.includes(item) : selectedValues.includes(item)}
                 />
               </li>
             ))}

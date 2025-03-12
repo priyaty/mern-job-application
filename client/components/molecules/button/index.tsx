@@ -24,4 +24,4 @@ const Button: React.FC<ButtonDataProps> = ({ buttonCopy, disabled, type, classNa
   )
 }
 
-export default Button
+export default React.memo(Button);
