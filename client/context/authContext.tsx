@@ -49,6 +49,14 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
     // const login = async (email: string, password: string) => {
     const login = async (loginData: GenericObjectType) => {
+
+        if (!navigator.onLine) {
+            setLoginError({
+                message:'Connection Error. Please check your connection.',
+                errorType: 'be-type'
+            })
+            return;
+        }
         
         try {
             // const { data } = await axios.post('http://localhost:4000/api/v1/user/login', { email, password });
@@ -68,8 +76,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             router.push(`/user-profile/${responseData.userData.id}`);       // take either to home page or profile page for 'user' type user
 
         } catch (error: any) {
-            // console.error(error)
-            console.log('error logging in', error.response);
             setLoginError({
                 message: error.response.data.msg,
                 errorType: 'be-type'

@@ -10,12 +10,22 @@ const Register = () => {
   const [ requestStatus, setRequestStatus ] = useState<{
     status?: number;
     message?: string;
-    errors?: GenericObjectType[];
+    errors?: GenericObjectType[] | string;
   }>({});
 
 // encryption here can be skipped when using HTTPS to secure the transmission
 
   const handleRegisterData = (data: GenericObjectType) => {
+
+    if (!navigator.onLine) {
+      setRequestStatus({
+        status: 100,
+        errors: 'connection error',
+        message:'Connection Error. Please check your connection.'
+      })
+      return;
+    }
+
     const encryptedData = CryptoJS.AES.encrypt(JSON.stringify(data), secretKey).toString();
     
     axios.post(`${baseURL}/api/v1/user/register`, {
@@ -33,16 +43,13 @@ const Register = () => {
       })
     })
     .catch(error => {
-      // console.log("some error at the time of registering", error);
-      
-      // error.response.data.errors has a list of errors along with the field names
-      // console.log(error.response.status);
       
       // user already exists
       setRequestStatus({
         status: error.response.status,
-        errors: error.response.data.errors
+        errors: error.response.data.errors,
       })
+
     })
   }
 
