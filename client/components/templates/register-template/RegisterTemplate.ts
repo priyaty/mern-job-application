@@ -1,10 +1,11 @@
 import { useEffect, useReducer } from "react";
 import { registerTemplateInitialState, registerTemplateReducer } from "./RegisterTemplate.state";
-import { GenericObjectType } from "@/types/generic.types";
+import { GenericBooleanObjectType, GenericObjectType } from "@/types/generic.types";
+import validator from 'validator';
 
 export const useRegisterTemplate = (handleSubmit: Function, response?: any) => {
 const [ state, dispatch ] = useReducer( registerTemplateReducer, registerTemplateInitialState );
-const { registerData, confirmPassword, isValidData, showErrorStatus, resetFields, errors } = state;
+const { registerData, confirmPassword, isValidData, showErrorStatus, resetFields, errors, validFields } = state;
 
 useEffect(() => {
   if(response.errors){
@@ -16,7 +17,6 @@ useEffect(() => {
     }
 
     dispatch({ type: 'set-errors', payload: errorStatus })
-    console.log(errorStatus);
   }
 }, [response.errors])
 
@@ -24,28 +24,50 @@ useEffect(() => {
     const inputData = e.target.value;
 
     if(id === "confirm-password"){
-    dispatch({ type: 'set-confirm-password', payload: inputData })
+      dispatch({ type: 'set-confirm-password', payload: inputData })
     }else{
       const data: GenericObjectType = {...registerData};
       data[id] = inputData;
-    dispatch({ type: 'set-register-data', payload: data })
+      dispatch({ type: 'set-register-data', payload: data })
     }
   };
 
   const handleFormSubmit = () => {    
     let isError: boolean = false;
-    let timer;
+    const validFieldsObject: GenericBooleanObjectType = {};
 
-    for(const key in registerData){   
-      console.log("key", key, registerData[key], registerData[key].trim().length);
-         
+    for(const key in registerData){            
       if(registerData[key].trim().length === 0){
-        isError = isError || true;        
-        break;
+        isError = isError || true;
+        validFieldsObject[key] = false;
       }else{
-        isError = isError || false;
+
+        if(key === "email"){
+          if(!validator.isEmail(registerData["email"])){
+            isError = isError || true;
+            validFieldsObject[key] = false;
+          }else{
+            isError = isError || false;
+            validFieldsObject[key] = true;
+          }
+        } else if(key !== "password"){
+          if(!validator.isAlpha(registerData[key])){
+            isError = isError || true;
+            validFieldsObject[key] = false;
+          }else{
+            isError = isError || false;
+            validFieldsObject[key] = true;
+          }
+       }else {
+        if(registerData["password"].length < 9){
+          isError = isError || true;
+          validFieldsObject[key] = false;
+        }
+       }
       }
     }
+
+    dispatch({ type: 'set-valid-fields', payload: validFieldsObject })
 
     if(registerData["password"].length > 0 && confirmPassword.length > 0){
       if(confirmPassword === registerData["password"]){
@@ -55,19 +77,12 @@ useEffect(() => {
       }
     }else {
       isError = isError || true;
-    }
+    }    
 
     dispatch({ type: 'set-show-error-status', payload: isError })   
 
     if(!isError){
       dispatch({ type: 'set-is-valid-data', payload: true })
-    }else{
-      dispatch({ type: 'set-reset-fields', payload: true });
-
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        dispatch({ type: 'set-reset-fields', payload: false });
-      }, 10)
     }
   }
 
@@ -78,8 +93,12 @@ useEffect(() => {
       window.scrollTo(0, 0)
       clearTimeout(timer);
       handleSubmit(registerData);
+      dispatch({ type: 'set-reset-fields', payload: true });
+
       timer = setTimeout(() => {
+        dispatch({ type: 'set-reset-fields', payload: false });
         dispatch({ type: 'set-is-valid-data', payload: false })
+        dispatch({ type: 'set-valid-fields', payload: {} })
       }, 1)
     }
 
@@ -93,6 +112,7 @@ useEffect(() => {
     showErrorStatus,
     resetFields,
     confirmPassword,
-    errors
+    errors,
+    validFields
   };
 }

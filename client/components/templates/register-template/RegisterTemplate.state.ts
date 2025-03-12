@@ -1,4 +1,4 @@
-import { GenericObjectType } from "@/types/generic.types";
+import { GenericBooleanObjectType, GenericObjectType } from "@/types/generic.types";
 
 type RegisterTemplateStates = {
     registerData: GenericObjectType;
@@ -6,6 +6,7 @@ type RegisterTemplateStates = {
     showErrorStatus: boolean;
     isValidData: boolean;
     resetFields: boolean;
+    validFields: GenericBooleanObjectType;
     errors?: any;
 }
 
@@ -13,6 +14,7 @@ type Action = { type: 'set-register-data', payload: GenericObjectType }
 | { type: 'set-confirm-password', payload: string }
 | { type: 'set-show-error-status', payload: boolean }
 | { type: 'set-is-valid-data', payload: boolean }
+| { type: 'set-valid-fields', payload: GenericBooleanObjectType }
 | { type: 'set-reset-fields', payload: boolean }
 | { type: 'set-errors', payload: any }
 
@@ -27,6 +29,8 @@ export const registerTemplateReducer = ( state: RegisterTemplateStates, action: 
             return { ...state, showErrorStatus: action.payload }
         case 'set-is-valid-data':
             return { ...state, isValidData: action.payload }
+        case 'set-valid-fields':
+            return { ...state, validFields: action.payload }
         case 'set-reset-fields':
             return { ...state, resetFields: action.payload }
         case 'set-errors':
@@ -50,5 +54,6 @@ export const registerTemplateInitialState: RegisterTemplateStates = {
     confirmPassword: "",
     showErrorStatus: false,
     isValidData: false,
-    resetFields: false
+    resetFields: false,
+    validFields: {},
 }
