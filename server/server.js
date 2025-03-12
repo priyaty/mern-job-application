@@ -2,7 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import { nanoid } from 'nanoid';
 import jobRouter from './routes/jobRouter.js';
-import userRouter from './routes/userRouter.js';
+import authRouter from './routes/authRouter.js';
 import mongoose from 'mongoose';
 import * as dotenv from "dotenv";
 dotenv.config();
@@ -27,7 +27,7 @@ export let jobs = [
 // app.post('/api/v1/jobs', postJob)
 
 app.use('/api/v1/jobs', jobRouter)
-app.use('/api/v1/user', userRouter)
+app.use('/api/v1/user', authRouter)
 
 app.use("*", (req, res) => {
     res.status(404).json({ msg: 'not found' })
