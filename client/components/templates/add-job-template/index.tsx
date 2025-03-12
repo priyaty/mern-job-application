@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useRef } from "react";
 import styles from "./AddJobTemplate.module.scss";
 import { classNames } from "@/utils/class-names";
 import Form from "@/components/organisms/form";
@@ -7,19 +7,15 @@ import RadioSelectDropdown from "@/components/molecules/radio-select-dropdown";
 import FieldCol from "@/components/molecules/field-col";
 import Button from "@/components/molecules/button";
 import MultiSelectDropdown from "@/components/molecules/multi-select-dropdown";
-// import axios from 'axios';
-// import { baseURL } from '@/utils/constant';
-// import { GenericObjectType } from '@/types/generic.types';
 import {
   employmentType,
   locationType,
   seniorityLevel,
 } from "./AddJobTemplate.data";
-import { alphebetsRegEx, salaryRegEx } from "@/utils/regex";
+import StatusMessage from "@/components/molecules/status-message";
+import { useAddJobTemplate } from "./AddJobTemplate";
 
-// TODO: Add a multi-selection dropdown
-
-type FormDataProps = {
+export type FormDataProps = {
   [key: string]: string | string[] | null;
 };
 
@@ -44,110 +40,28 @@ const AddJobTemplate: React.FC<AddJobTemplateProps> = ({
   response,
 }) => {
   const formDataRef = useRef<FormDataProps>(formDataStructure);
-  const { status, message } = response;
+  const { status, message, errors } = response;
 
-  //form states
-  const [invalidFields, setInvalidFields] = useState<string[]>([]);
-  const [ resetFields, setResetFields ] = useState<boolean>(false);
-
-  let clearFieldTimeout:  NodeJS.Timeout;
-
-  const onChangeHandler = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    formDataRef.current[e.target.name as string] =
-      e.target.value.trim().length === 0 ? null : e.target.value.trim();
-  };
-
-  const handleSelectedRadioValue = (name: string, value: string | string[]) => {
-    formDataRef.current[name as string] = value;
-  };
-
-  const addJobHandler = () => {
-    validateJobDetails(formDataRef.current);
-  };
-
-  const validateJobDetails = (jobData: FormDataProps) => {
-    let isError: boolean = false;
-    let invalidFieldsArr = [...invalidFields];
-
-    for (const key in jobData) {
-      const keyIndex = invalidFieldsArr.indexOf(key);
-      if (key !== "topSkills") {
-        if (jobData[key] === null) {
-          isError = isError || true;
-
-          if (!invalidFields.includes(key)) {
-            invalidFieldsArr.push(key);
-          }
-        } else {
-          if (key === "salary") {
-            if (salaryRegEx.test(jobData["salary"] as string)) {
-              isError = isError || false;
-
-              if (keyIndex > -1) {
-                invalidFieldsArr.splice(keyIndex, 1);
-              }
-            } else {
-              isError = isError || true;
-
-              if (!invalidFields.includes(key)) {
-                invalidFieldsArr.push(key);
-              }
-            }
-          } else {
-            if (alphebetsRegEx.test(jobData[key] as string)) {
-              isError = isError || false;
-
-              if (keyIndex > -1) {
-                invalidFieldsArr.splice(keyIndex, 1);
-              }
-            } else {
-              isError = isError || true;
-
-              if (!invalidFields.includes(key)) {
-                invalidFieldsArr.push(key);
-              }
-            }
-          }
-        }
-      } else {
-        if (jobData["topSkills"]!.length === 0) {
-          isError = isError || true;
-          if (!invalidFields.includes(key)) {
-            invalidFieldsArr.push(key);
-          }
-        } else {
-          isError = isError || false;
-          if (keyIndex > -1) {
-            invalidFieldsArr.splice(keyIndex, 1);
-          }
-        }
-      }
-    }
-
-    setInvalidFields(invalidFieldsArr);
-
-    if (!isError) {
-      handleSubmit(jobData);
-      setResetFields(true);
-
-      clearFieldTimeout = setTimeout(() => {
-        setResetFields(false);
-        clearTimeout(clearFieldTimeout);
-      }, 10);
-    }
-  };
+  const {
+    invalidFields,
+    resetFields,
+    fieldErrorMessages,
+    onChangeHandler,
+    handleSelectedRadioValue,
+    addJobHandler
+  } = useAddJobTemplate(formDataRef, handleSubmit, errors);
 
   return (
     <div className={`content-wrapper`}>
       <div className={styles.wrapper}>
-        {status && (
+      {status && (
+        <StatusMessage isSuccess={status === 200} isError={errors} className={styles["status-message-wrapper"]}>
           <>
-            <div>{status}</div>
-            <div>{message}</div>
+            {message && message}
+            {errors && !message && "Validation Error. Please check the fields."}
           </>
-        )}
+        </StatusMessage>
+      )}
         <h1 className={classNames(`h1 ${styles["form-title"]}`)}>
           {"Add a Job"}
         </h1>
@@ -160,8 +74,8 @@ const AddJobTemplate: React.FC<AddJobTemplateProps> = ({
                 id="companyName"
                 labelCopy="Company Name"
                 onChange={onChangeHandler}
-                errorCopy="Please enter the company name"
-                showError={invalidFields.includes("companyName")}
+                errorCopy={fieldErrorMessages['companyName'] || "Please enter the company name"}
+                showError={invalidFields.includes("companyName") || (errors && fieldErrorMessages['companyName'])}
                 clearField={resetFields}
               />
             </FieldCol>
@@ -172,8 +86,8 @@ const AddJobTemplate: React.FC<AddJobTemplateProps> = ({
                 id="role"
                 labelCopy="Role"
                 onChange={onChangeHandler}
-                errorCopy="Please enter the role"
-                showError={invalidFields.includes("role")}
+                errorCopy={fieldErrorMessages['role'] || "Please enter the role"}
+                showError={invalidFields.includes("role") || (errors && fieldErrorMessages['role'])}
                 clearField={resetFields}
               />
             </FieldCol>
@@ -184,8 +98,8 @@ const AddJobTemplate: React.FC<AddJobTemplateProps> = ({
                 id="location"
                 labelCopy="Location"
                 onChange={onChangeHandler}
-                errorCopy="Please enter the job location"
-                showError={invalidFields.includes("location")}
+                errorCopy={fieldErrorMessages['location'] || "Please enter the job location"}
+                showError={invalidFields.includes("location") || (errors && fieldErrorMessages['location'])}
                 clearField={resetFields}
               />
             </FieldCol>
@@ -196,8 +110,8 @@ const AddJobTemplate: React.FC<AddJobTemplateProps> = ({
                 id="salary"
                 labelCopy="Salary"
                 onChange={onChangeHandler}
-                errorCopy="Please enter the salary for the job"
-                showError={invalidFields.includes("salary")}
+                errorCopy={fieldErrorMessages['salary'] || "Please enter the salary for the job"}
+                showError={invalidFields.includes("salary") || (errors && fieldErrorMessages['salary'])}
                 clearField={resetFields}
               />
             </FieldCol>
@@ -217,11 +131,11 @@ const AddJobTemplate: React.FC<AddJobTemplateProps> = ({
                 ]}
                 title="Skills"
                 name="topSkills"
-                errorCopy="Please select at least one skill"
+                errorCopy={fieldErrorMessages['topSkills'] || "Please select at least one skill"}
                 handleSelectedItem={(items) =>
                   handleSelectedRadioValue("topSkills", items)
                 }
-                showError={invalidFields.includes("topSkills")}
+                showError={invalidFields.includes("topSkills") || (errors && fieldErrorMessages['topSkills'])}
                 clearSelection={resetFields}
               />
             </FieldCol>
@@ -230,11 +144,11 @@ const AddJobTemplate: React.FC<AddJobTemplateProps> = ({
                 options={seniorityLevel}
                 title="Seniority"
                 name="seniorityLevel"
-                errorCopy="Please select a seniority for the job"
+                errorCopy={fieldErrorMessages['seniorityLevel'] || "Please select a seniority for the job"}
                 handleSelectedItem={(value) =>
                   handleSelectedRadioValue("seniorityLevel", value)
                 }
-                showError={invalidFields.includes("seniorityLevel")}
+                showError={invalidFields.includes("seniorityLevel") || (errors && fieldErrorMessages['seniorityLevel'])}
                 clearSelection={resetFields}
               />
             </FieldCol>
@@ -243,11 +157,11 @@ const AddJobTemplate: React.FC<AddJobTemplateProps> = ({
                 options={locationType}
                 title="Location Type"
                 name="locationType"
-                errorCopy="Please select a location type"
+                errorCopy={fieldErrorMessages['locationType'] || "Please select a location type"}
                 handleSelectedItem={(value) =>
                   handleSelectedRadioValue("locationType", value)
                 }
-                showError={invalidFields.includes("locationType")}
+                showError={invalidFields.includes("locationType") || (errors && fieldErrorMessages['locationType'])}
                 clearSelection={resetFields}
               />
             </FieldCol>
@@ -256,11 +170,11 @@ const AddJobTemplate: React.FC<AddJobTemplateProps> = ({
                 options={employmentType}
                 title="Employment Type"
                 name="employmentType"
-                errorCopy="Please select an employment type"
+                errorCopy={fieldErrorMessages['employmentType'] ||"Please select an employment type"}
                 handleSelectedItem={(value) =>
                   handleSelectedRadioValue("employmentType", value)
                 }
-                showError={invalidFields.includes("employmentType")}
+                showError={invalidFields.includes("employmentType") || (errors && fieldErrorMessages['employmentType'])}
                 clearSelection={resetFields}
               />
             </FieldCol>

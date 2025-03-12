@@ -44,7 +44,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             
         //     // setUser(decode);
         // }
-        console.log('app mounted')
+        // console.log('app mounted')
     }, []);
 
     // const login = async (email: string, password: string) => {

@@ -6,13 +6,12 @@ export const getJobs = async (req, res) => {
     // res.status(200).json({ msg: 'here are all the jobs', jobs })
     const jobs = await Job.find({});
     console.log(jobs);
-    res.status(200).json({ msg: 'here are all the jobs now!!!', jobs })
+    res.status(200).json({ msg: 'all the jobs', jobs })
 }
 
 export const createJob = async (req, res) => {
-    console.log(req.body.data)
-    const job = await Job.create(req.body.data)
-    res.status(200).json({ msg: 'data is added', job })
+    const job = await Job.create(req.body)
+    res.status(200).json({ msg: 'Job is successfully added!!!', job })
 
 
     // res.status(200).json({ msg: 'data is added'})
