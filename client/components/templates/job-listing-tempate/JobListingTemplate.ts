@@ -72,6 +72,7 @@ export const useJobListingTemplate = (mainFilterRef: RefObject<HTMLDivElement>) 
     let isMatch = true;
     let filtersSelected = false;
     let dataToFilter: JobCardDataProps[] = newFilteredData.length > 0 ? newFilteredData : data;
+    console.log(dataToFilter);
     
     // 1 - filter the original data based on the filterItems    
     for(let key in jobFilters){
@@ -124,7 +125,7 @@ export const useJobListingTemplate = (mainFilterRef: RefObject<HTMLDivElement>) 
     //   setDisableSearch
     // }
 
-    if(searchQueryValue.length > 0){      
+    if(searchQueryValue.length > 0){
       dataFiltered = handleFieldValueFilter(searchQueryValue)
     }else{
       dataFiltered = null;

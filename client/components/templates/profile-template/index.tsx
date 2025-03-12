@@ -7,6 +7,7 @@ import Form from '@/components/organisms/form';
 import FieldRow from '@/components/molecules/field-row';
 import Button from '@/components/molecules/button';
 import StatusMessage from '@/components/molecules/status-message';
+import { useAuth } from '@/context/authContext';
 
 interface ProfileTemplateProps {
     id: string;
@@ -17,6 +18,8 @@ const ProfileTemplate: React.FC<ProfileTemplateProps> = ({ id }) => {
     const [ newData, setNewData ] = useState<GenericObjectType | null>(null);
     const [ disableSubmit, setDisableSubmit ] = useState(true);
     const [ successState, setSuccessState ] = useState<string | null>(null);
+
+    const { logout } = useAuth();
 
     const onChangeHandler = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const {name, value: inputValue} = e.target;
@@ -30,10 +33,24 @@ const ProfileTemplate: React.FC<ProfileTemplateProps> = ({ id }) => {
             setSuccessState(response.data.msg);
             setDisableSubmit(true);
 
+            setUser(newData);
             setTimeout(() => {
                 setSuccessState(null)
             }, 3000)
         }).catch((error) => console.error(error))
+    }
+
+    const handleDeleteAccount = () => {
+        console.log("delete account");
+        
+        // A popup should appear to confirm the deletion of account
+        axios.delete(`${baseURL}/api/v1/user/delete-user/${id}`, { withCredentials: true })
+        .then(() => {            
+            logout();
+        })
+        .catch(error => {
+            console.error('Error deleting account', error)
+        })
     }
 
     useEffect(() => {
@@ -48,11 +65,11 @@ const ProfileTemplate: React.FC<ProfileTemplateProps> = ({ id }) => {
         }
     }, [id])
 
-    useEffect(() => {
+    useEffect(() => {        
         const handleChanged: boolean | null = (user && newData) && Object.keys(user).some(key => (newData[key].trim() !== user[key] && newData[key].trim() !== ""));
 
         handleChanged !== null && setDisableSubmit(!handleChanged);
-    }, [newData])
+    }, [newData, user])
 
   return (
     <div className={`content-wrapper`}>
@@ -70,6 +87,9 @@ const ProfileTemplate: React.FC<ProfileTemplateProps> = ({ id }) => {
                 <Button type='submit' onClick={handleSubmit} buttonCopy='Save Changes' disabled={disableSubmit} className={styles['submit-button̉']} />
             </Form>
         </div>}
+        <div className={styles['advanced-options-wrapper']}>
+            <Button onClick={handleDeleteAccount} buttonCopy='Delete Account' className={styles['delete-account-button̉']} />
+        </div>
     </div>
   )
 }

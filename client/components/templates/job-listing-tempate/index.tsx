@@ -9,11 +9,11 @@ import {
   employementType,
   jobLocationType,
   jobSeniorityLevel,
+  topSkills,
 } from "./JobListingTemplate.data";
 import Button from "@/components/molecules/button";
 import IconButton from "@/components/molecules/icon-button";
 import { classNames } from "@/utils/class-names";
-import SvgIcon from "@/components/atoms/svg-icon";
 
 const JobListingTemplate = () => {
   const cardLoaders: number = 3;
@@ -81,6 +81,15 @@ const JobListingTemplate = () => {
                 id="seniority-level"
                 data={jobSeniorityLevel}
                 filterName={"Seniority"}
+                handleSelectedSet={handleFilteredItems}
+                handleSetFilters={setFiltersObject}
+                isClearAll={resetFilters}
+                isDropdownClosed={!toggleMoreFilters}
+              />
+              <FilterDropdown
+                id="top-skills"
+                data={topSkills}
+                filterName={"Skills"}
                 handleSelectedSet={handleFilteredItems}
                 handleSetFilters={setFiltersObject}
                 isClearAll={resetFilters}

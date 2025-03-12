@@ -10,10 +10,12 @@
     position: relative;
     text-decoration: none;
     text-align: center;
+    width: 100%;
     transition: $button-transition;
 
     @include tablets{
         font-size: 14px;
+        width: auto;
     }
     
     &::before{

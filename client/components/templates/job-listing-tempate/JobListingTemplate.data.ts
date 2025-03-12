@@ -17,3 +17,14 @@ export const jobSeniorityLevel = {
     'contract': 'Contract',
     'full-time': 'Full Time'
   }
+  
+  export const topSkills = {
+    'react': 'React',
+    'next': 'Next',
+    'typescript': 'Typescript',
+    'javascript': 'Javascript',
+    'scss': 'SCSS',
+    'nodejs': 'NodeJs',
+    'express': 'Express',
+    'python': 'Python',
+  }

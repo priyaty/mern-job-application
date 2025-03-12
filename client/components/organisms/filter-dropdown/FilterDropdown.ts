@@ -2,7 +2,7 @@
 import { RefObject, useEffect, useReducer, useRef, useState } from "react";
 import { filterDropdownInitialState, filterDropdownReducer } from "./FilterDropdown.state";
 
-export const useFilterDropdown = (listWrapperRef: RefObject<HTMLDivElement>, handleSelectedSet: Function, handleSetFilters: Function, id: string, isClearAll?: boolean, isDropdownClosed?: boolean) => {
+export const useFilterDropdown = (dropdownRef: RefObject<HTMLDivElement>, listWrapperRef: RefObject<HTMLDivElement>, handleSelectedSet: Function, handleSetFilters: Function, id: string, isClearAll?: boolean, isDropdownClosed?: boolean) => {
     const hasMounted = useRef(false);
     
     const [ state, dispatch ] = useReducer(filterDropdownReducer, filterDropdownInitialState);
@@ -30,12 +30,9 @@ export const useFilterDropdown = (listWrapperRef: RefObject<HTMLDivElement>, han
       handleSelectedSet(selectedItemsArr, id);
     };
 
-    // const closeDropdown = () => {
-    //   setToggleDropdown(false);
-    // }
-
-    // TODO: this hook does not work correctly
-    // useOutsideClick(listWrapperRef, closeDropdown);
+    const closeDropdown = () => {
+      dispatch({ type: 'toggle-dropdown', payload: false })
+    }
 
     const handleDropdownClick = () => {            
       dispatch({ type: 'toggle-dropdown', payload: !toggleDropdown })
@@ -81,6 +78,24 @@ export const useFilterDropdown = (listWrapperRef: RefObject<HTMLDivElement>, han
         dispatch({ type: 'toggle-dropdown', payload: false })
       }
     }, [isDropdownClosed])
+
+    useEffect(() => {
+      const handleClickOutside = (event: any) => {
+        if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+          closeDropdown(); // Close the dropdown if clicking outside
+        }
+      };
+  
+      if (toggleDropdown) {
+        document.addEventListener('mousedown', handleClickOutside);
+      } else {
+        document.removeEventListener('mousedown', handleClickOutside);
+      }
+  
+      return () => {
+        document.removeEventListener('mousedown', handleClickOutside);
+      };
+    }, [toggleDropdown, closeDropdown]);
 
     return {
         handleSelection,
