@@ -4,6 +4,7 @@ import { JobDataProps } from ".";
 import { GenericObjectType } from "@/types/generic.types";
 import { FormDataProps } from "../add-job-template";
 import { salaryRegEx } from "@/utils/regex";
+import { useAuth } from "@/context/authContext";
 
 const formDataStructure: FormDataProps = {
   companyName: null,
@@ -23,14 +24,16 @@ export const useJobDetailTemplate = (id: string, response: any, handleUpdatedJob
     const [fieldErrorMessages, setFieldErrorMessages] =
         useState<GenericObjectType>({});
   
-    const { successMessage, errors, isJobDeleted } = response;
+    const { successMessage, errors } = response;
+
+    const { singleJobData, handleUserJobData, handleDeleteUserJobData } = useAuth();
       
-    // NOTE: Please make sure to not re-fetch the same job. if new job detail is opended only then should there be a fetch. so every job should be stored globally, and only if a new request for a new job is there, fetch, not othwrwise
     // NOTE: Please ensure that input component's don't re-render unnecessarily. i.e the handleChange fn should not render for all. only the one the user is typing in should be allowed to re-render.
   
     const handleSubmit = useCallback(() => {
       if(!disableSubmit){
         handleUpdatedJob(updatedJobData);
+        handleUserJobData(updatedJobData);
         setDisableSubmit(true);
       }
     }, [updatedJobData]);
@@ -50,8 +53,9 @@ export const useJobDetailTemplate = (id: string, response: any, handleUpdatedJob
     }, [updatedJobData]);
   
     const handleDeleteJobButton = useCallback(() => {
-      handleDeleteJob(id)
-    }, []);
+      handleDeleteJob(id);
+      handleDeleteUserJobData();
+    }, [id]);
   
     useEffect(() => {
       if(jobData !== null){
@@ -85,13 +89,31 @@ export const useJobDetailTemplate = (id: string, response: any, handleUpdatedJob
     }, [updatedJobData, jobData])
   
     useEffect(() => {
-      getDataSingleJobData(id)
-        .then((data) => {
-          setJobData(data.job);
-          setUpdatedJobData(data.job);
-        })
-        .catch(console.error);
-    }, [id]); // Re-fetch data if `id` changes
+      if(singleJobData === null) {
+        getDataSingleJobData(id)
+          .then((data) => {
+            setJobData(data.job);
+            setUpdatedJobData(data.job);
+            handleUserJobData({...data.job, id})
+          })
+          .catch(console.error);
+      }else {
+
+        if(singleJobData.id !== id){
+          getDataSingleJobData(id)
+          .then((data) => {
+            setJobData(data.job);
+            setUpdatedJobData(data.job);
+            handleUserJobData({...data.job, id})
+          })
+          .catch(console.error);
+        }else {
+          setJobData(singleJobData);
+          setUpdatedJobData(singleJobData);
+        }
+
+      }
+    }, [id, singleJobData]); // Re-fetch data if `id` changes
   
     useEffect(() => {
       if (errors && errors?.length > 0) {
@@ -110,12 +132,6 @@ export const useJobDetailTemplate = (id: string, response: any, handleUpdatedJob
         setFieldErrorMessages(errorMessagesObject);
       }
     }, [errors]);
-  
-    useEffect(() => {
-      if(isJobDeleted) {
-  
-      }
-    }, [isJobDeleted])
   
     useEffect(() => {
       successMessage && setFieldErrorMessages({});

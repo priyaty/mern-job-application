@@ -1,0 +1,60 @@
+.overlay {
+    position: fixed;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    background: rgba($white, 0.9);
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.2s ease;
+
+    &.is-visible {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+.wrapper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: $default-border-radius;
+    border: 1px solid $black-1;
+    padding: 40px 60px;
+    width: 60%;
+    max-width: 500px;
+    box-sizing: border-box;
+
+    .close-button {
+        border: 0;
+        background: transparent;
+        position: absolute;
+        top: 0;
+        right: 0;
+        font-size: 12px;
+        padding: 8px 10px;
+        transition: 0.2s ease;
+
+        &:hover {
+            color: $gray-2;
+        }
+    }
+
+    .message {
+        font-size: 14px;
+        text-align: center;
+    }
+
+    .cta-wrapper {
+        margin-top: 30px;
+        display: flex;
+        justify-content: space-between;
+        column-gap: 30px;
+
+        .cta {
+            min-width: auto;
+        }
+    }
+}

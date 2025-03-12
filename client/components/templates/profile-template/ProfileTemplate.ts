@@ -3,6 +3,7 @@ import { GenericObjectType } from "@/types/generic.types";
 import { baseURL } from "@/utils/constant";
 import axios from "axios";
 import { useEffect, useState } from "react";
+import { getDataSingleUserData } from "./ProfileTemplate.server";
 
 export const useProfileTemplate = (id: string) => {
   const [user, setUser] = useState<GenericObjectType | null>(null);
@@ -10,7 +11,7 @@ export const useProfileTemplate = (id: string) => {
   const [disableSubmit, setDisableSubmit] = useState(true);
   const [successState, setSuccessState] = useState<string | null>(null);
 
-  const { logout } = useAuth();
+  const { logout, handleUserProfileData, userProfileData } = useAuth();
 
   const onChangeHandler = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -55,19 +56,17 @@ export const useProfileTemplate = (id: string) => {
   };
 
   useEffect(() => {
-    if (id) {
-      axios
-        .get(`${baseURL}/api/v1/user/user-profile/${id}`, {
-          withCredentials: true
-        })
+    if (userProfileData === null) {
+      getDataSingleUserData(id)
         .then((response) => {
-          setUser(response.data.data);
+          handleUserProfileData(response.data);
+          setUser(response.data);
         })
-        .catch((error) => {
-          console.log("Error", error);
-        });
+        .catch(console.error);
+    }else {
+      setUser(userProfileData)
     }
-  }, [id]);
+  }, [id, userProfileData]); // Re-fetch data if `id` changes
 
   useEffect(() => {
     const handleChanged: boolean | null =
