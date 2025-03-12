@@ -35,17 +35,22 @@ useEffect(() => {
   const handleFormSubmit = () => {    
     let isError: boolean = false;
     const validFieldsObject: GenericObjectType = {};
+    const data: GenericObjectType = {...registerData};
 
     for(const key in registerData){            
       if(registerData[key].trim().length === 0){
         isError = isError || true;
         validFieldsObject[key] = "This is required";
+        
+        data[key] = "";
+
       }else{
 
         if(key === "email"){
           if(!validator.isEmail(registerData["email"])){
             isError = isError || true;
             validFieldsObject[key] = "Please enter a valid email address";
+            data[key] = "";
           }else{
             isError = isError || false;
             validFieldsObject[key] = "";
@@ -54,6 +59,7 @@ useEffect(() => {
           if(!validator.isAlpha(registerData[key])){
             isError = isError || true;
             validFieldsObject[key] = "Please enter a valid value";
+            data[key] = "";
           }else{
             isError = isError || false;
           }
@@ -61,11 +67,13 @@ useEffect(() => {
         if(registerData["password"].length < 9){
           isError = isError || true;
           validFieldsObject[key] = "Password should be at least 8 characters long";
+          data[key] = "";
         }
        }
       }
     }
 
+    dispatch({ type: 'set-register-data', payload: data })
     dispatch({ type: 'set-valid-fields', payload: validFieldsObject })
 
     if(registerData["password"].length > 0 && confirmPassword.length > 0){
