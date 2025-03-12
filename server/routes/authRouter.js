@@ -6,7 +6,7 @@ import { decryptRequestBody } from "../middleware/decryptionMiddleware.js";
 const router = Router();
 
 // router.route('/register').post(validateRegisterInput, register);
-router.route('/register').post(decryptRequestBody, register);
+router.route('/register').post(decryptRequestBody, validateRegisterInput, register);
 router.route('/login').post(login);
 router.route('/logout').post(logout);
 

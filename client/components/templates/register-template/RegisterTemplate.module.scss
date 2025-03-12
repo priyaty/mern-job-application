@@ -11,6 +11,7 @@
         display: inline-block;
         padding: 10px 20px;
         border-radius: $default-border-radius;
+        max-width: 330px;
 
         &.is-success{
             color: $green;

@@ -1,10 +1,24 @@
 import { useEffect, useReducer } from "react";
-import { UserDataTypes } from "./RegisterTemplate.types";
-import { initData, registerTemplateInitialState, registerTemplateReducer } from "./RegisterTemplate.state";
+import { registerTemplateInitialState, registerTemplateReducer } from "./RegisterTemplate.state";
+import { GenericObjectType } from "@/types/generic.types";
 
-export const useRegisterTemplate = (handleSubmit: Function, status?: number) => {
+export const useRegisterTemplate = (handleSubmit: Function, response?: any) => {
 const [ state, dispatch ] = useReducer( registerTemplateReducer, registerTemplateInitialState );
-const { registerData, confirmPassword, isValidData, showErrorStatus, resetFields } = state;
+const { registerData, confirmPassword, isValidData, showErrorStatus, resetFields, errors } = state;
+
+useEffect(() => {
+  if(response.errors){
+    const errorStatusList = response.errors;
+    const errorStatus: any = {};
+
+    for(let i = 0; i < errorStatusList.length; i++){
+      errorStatus[errorStatusList[i].path] = errorStatusList[i].msg
+    }
+
+    dispatch({ type: 'set-errors', payload: errorStatus })
+    console.log(errorStatus);
+  }
+}, [response.errors])
 
   const onChangeHandler = (id: string, e: React.ChangeEvent<HTMLInputElement>) => {
     const inputData = e.target.value;
@@ -12,7 +26,7 @@ const { registerData, confirmPassword, isValidData, showErrorStatus, resetFields
     if(id === "confirm-password"){
     dispatch({ type: 'set-confirm-password', payload: inputData })
     }else{
-      const data: UserDataTypes = {...registerData};
+      const data: GenericObjectType = {...registerData};
       data[id] = inputData;
     dispatch({ type: 'set-register-data', payload: data })
     }
@@ -20,9 +34,12 @@ const { registerData, confirmPassword, isValidData, showErrorStatus, resetFields
 
   const handleFormSubmit = () => {    
     let isError: boolean = false;
+    let timer;
 
-    for(const key in registerData){      
-      if(registerData[key].length === 0){
+    for(const key in registerData){   
+      console.log("key", key, registerData[key], registerData[key].trim().length);
+         
+      if(registerData[key].trim().length === 0){
         isError = isError || true;        
         break;
       }else{
@@ -43,7 +60,14 @@ const { registerData, confirmPassword, isValidData, showErrorStatus, resetFields
     dispatch({ type: 'set-show-error-status', payload: isError })   
 
     if(!isError){
-    dispatch({ type: 'set-is-valid-data', payload: true })
+      dispatch({ type: 'set-is-valid-data', payload: true })
+    }else{
+      dispatch({ type: 'set-reset-fields', payload: true });
+
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        dispatch({ type: 'set-reset-fields', payload: false });
+      }, 10)
     }
   }
 
@@ -61,18 +85,6 @@ const { registerData, confirmPassword, isValidData, showErrorStatus, resetFields
 
   }, [registerData, isValidData]);
 
-  useEffect(() => {
-    let timer;
-
-    if(status !== 409){
-    dispatch({ type: 'set-reset-fields', payload: true });
-    dispatch({ type: 'set-register-data', payload: initData })
-
-      timer = setTimeout(() => {
-        dispatch({ type: 'set-reset-fields', payload: false })
-      }, 1)
-    }
-  }, [status])
 
   return {
     handleFormSubmit,
@@ -80,6 +92,7 @@ const { registerData, confirmPassword, isValidData, showErrorStatus, resetFields
     registerData,
     showErrorStatus,
     resetFields,
-    confirmPassword
+    confirmPassword,
+    errors
   };
 }

@@ -1,15 +1,16 @@
 import FieldRow from "@/components/molecules/field-row";
 import LoginSignupCard from "@/components/organisms/login-signup-card";
-import { classNames } from "@/utils/class-names";
 import React from "react";
 import styles from "./RegisterTemplate.module.scss";
 import { useRegisterTemplate } from "./RegisterTemplate";
 import { RegisterTemplateProps } from "./RegisterTemplate.types";
+import { classNames } from "@/utils/class-names";
+
+const errorCodeList = [ 400, 401, 405, 409 ];
 
 const RegisterTemplate: React.FC<RegisterTemplateProps> = ({
   handleSubmit,
-  status,
-  message,
+  response
 }) => {
   const {
     handleFormSubmit,
@@ -18,20 +19,41 @@ const RegisterTemplate: React.FC<RegisterTemplateProps> = ({
     registerData,
     resetFields,
     confirmPassword,
-  } = useRegisterTemplate(handleSubmit, status);
+    errors
+  } = useRegisterTemplate(handleSubmit, response);
+
+  // const [ errors, setErrors ] = useState<any>({})
+
+
+  // useEffect(() => {
+  //   let timer;
+
+  //   if(status !== 409){
+  //   dispatch({ type: 'set-reset-fields', payload: true });
+  //   dispatch({ type: 'set-register-data', payload: initData })
+
+  //   clearTimeout(timer);
+  //   timer = setTimeout(() => {
+  //     dispatch({ type: 'set-reset-fields', payload: false })
+  //   }, 1)
+  //   }
+  // }, [status])
+  const { status, message } = response;
 
   return (
     <div className={`content-wrapper ${styles.wrapper}`}>
-      {status !== 0 && message && (
+      {status && (
         <div className={classNames(`${styles["status-message-wrapper"]}`)}>
           <p
             className={classNames(
               `${styles["status-message"]} ${
                 status === 200 ? styles["is-success"] : ""
-              } ${status === 409 ? styles["is-error"] : ""}`
+              } ${errors ? styles["is-error"] : ""}`
             )}
           >
-            {message}
+            {message && message}
+            {/* {errorCodeList.includes(status) && !message && "Validation Error. Please check the fields."} */}
+            {errors && !message && "Validation Error. Please check the fields."}
           </p>
         </div>
       )}
@@ -50,9 +72,9 @@ const RegisterTemplate: React.FC<RegisterTemplateProps> = ({
           labelCopy="First Name"
           cols="6"
           onChange={onChangeHandler}
-          errorCopy="Please enter your first name"
-          showError={registerData["firstName"].length < 1 && showErrorStatus}
-          clearField={resetFields}
+          errorCopy={(errors && errors['firstName']) ? errors['firstName'] : "Please enter your first name"}
+          showError={(errors && errors['firstName']) || (registerData["firstName"].trim().length < 1 && showErrorStatus)}
+          clearField={(errors && errors['firstName']) || resetFields}
         />
 
         <FieldRow
@@ -63,8 +85,8 @@ const RegisterTemplate: React.FC<RegisterTemplateProps> = ({
           cols="6"
           onChange={onChangeHandler}
           errorCopy="Please enter your last name"
-          showError={registerData["lastName"].length < 1 && showErrorStatus}
-          clearField={resetFields}
+          showError={(errors && errors['lastName']) || (registerData["lastName"].trim().length < 1 && showErrorStatus)}
+          clearField={(errors && errors['lastName']) || resetFields}
         />
 
         <FieldRow
@@ -75,8 +97,8 @@ const RegisterTemplate: React.FC<RegisterTemplateProps> = ({
           cols="12"
           onChange={onChangeHandler}
           errorCopy="Please enter your role"
-          showError={registerData["role"].length < 1 && showErrorStatus}
-          clearField={resetFields}
+          showError={(errors && errors['role']) || (registerData["role"].trim().length < 1 && showErrorStatus)}
+          clearField={(errors && errors['role']) || resetFields}
         />
 
         <FieldRow
@@ -86,9 +108,9 @@ const RegisterTemplate: React.FC<RegisterTemplateProps> = ({
           labelCopy="Location"
           cols="12"
           onChange={onChangeHandler}
-          errorCopy="Please enter your location"
-          showError={registerData["location"].length < 1 && showErrorStatus}
-          clearField={resetFields}
+          errorCopy={(errors && errors['location']) ? errors['location'] : "Please enter your location"}
+          showError={(registerData["location"].trim().length < 1 && showErrorStatus) || (errors && errors['location'])}
+          clearField={(errors && errors['location']) || resetFields}
         />
 
         <FieldRow
@@ -98,16 +120,9 @@ const RegisterTemplate: React.FC<RegisterTemplateProps> = ({
           labelCopy="Email Address"
           cols="12"
           onChange={onChangeHandler}
-          errorCopy={
-            status === 409
-              ? "Please enter a different email address"
-              : "Please enter your email address"
-          }
-          showError={
-            (registerData["email"].length < 1 && showErrorStatus) ||
-            status === 409
-          }
-          clearField={resetFields}
+          errorCopy={(errors && errors['email']) ? errors['email'] : "Please enter your email address"}
+          showError={(registerData["email"].trim().length < 1 && showErrorStatus) || (errors && errors['email'])}
+          clearField={(errors && errors['email']) || resetFields}
         />
 
         <FieldRow
@@ -117,9 +132,9 @@ const RegisterTemplate: React.FC<RegisterTemplateProps> = ({
           labelCopy="New Password"
           cols="12"
           onChange={onChangeHandler}
-          errorCopy="Please enter your password"
-          showError={registerData["password"].length < 1 && showErrorStatus}
-          clearField={resetFields}
+          errorCopy={(errors && errors['password']) ? errors['password'] : "Please enter your password"}
+          showError={(errors && errors['password']) || (registerData["password"].length < 9 && showErrorStatus)}
+          clearField={(errors && errors['password']) || resetFields}
         />
 
         <FieldRow
@@ -131,7 +146,7 @@ const RegisterTemplate: React.FC<RegisterTemplateProps> = ({
           onChange={onChangeHandler}
           errorCopy="Password does not match"
           isDisabled={registerData["password"].length === 0}
-          clearField={resetFields}
+          clearField={(errors && errors['password']) || resetFields}
           showError={
             registerData["password"].length > 0 &&
             confirmPassword.length > 0 &&

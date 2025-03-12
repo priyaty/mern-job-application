@@ -1,18 +1,20 @@
-import { UserDataTypes } from "./RegisterTemplate.types"
+import { GenericObjectType } from "@/types/generic.types";
 
 type RegisterTemplateStates = {
-    registerData: UserDataTypes;
+    registerData: GenericObjectType;
     confirmPassword: string;
     showErrorStatus: boolean;
     isValidData: boolean;
     resetFields: boolean;
+    errors?: any;
 }
 
-type Action = { type: 'set-register-data', payload: UserDataTypes }
+type Action = { type: 'set-register-data', payload: GenericObjectType }
 | { type: 'set-confirm-password', payload: string }
 | { type: 'set-show-error-status', payload: boolean }
 | { type: 'set-is-valid-data', payload: boolean }
 | { type: 'set-reset-fields', payload: boolean }
+| { type: 'set-errors', payload: any }
 
 
 export const registerTemplateReducer = ( state: RegisterTemplateStates, action: Action ): RegisterTemplateStates => {
@@ -27,6 +29,8 @@ export const registerTemplateReducer = ( state: RegisterTemplateStates, action: 
             return { ...state, isValidData: action.payload }
         case 'set-reset-fields':
             return { ...state, resetFields: action.payload }
+        case 'set-errors':
+            return { ...state, errors: action.payload }
         default:
             throw new Error('Uncaught action type')
     }

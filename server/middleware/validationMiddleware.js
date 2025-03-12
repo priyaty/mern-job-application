@@ -4,9 +4,8 @@ import User from '../models/UserModel.js'
 
 const withValidationErrors = (validateValues) => {
     return [validateValues, (req, res, next) => {
-        console.log(req);
         const errors = validationResult(req);
-        if(!errors.isEmpty){
+        if(!errors.isEmpty()){
             return res.status(StatusCodes.BAD_REQUEST).json({ errors: errors.array() })
         }
 
@@ -15,19 +14,17 @@ const withValidationErrors = (validateValues) => {
 }
 
 export const validateRegisterInput = withValidationErrors([
-    body('firstName').trim().notEmpty().withMessage('First Name is required'),
-    body('lastName').trim().notEmpty().withMessage('Last Name is required'),
+    body('firstName').trim().notEmpty().withMessage('First name is required'),
+    body('lastName').trim().notEmpty().withMessage('Last name is required'),
     body('role').trim().notEmpty().withMessage('Role is required'),
     body('location').trim().notEmpty().withMessage('Location is required'),
-    body('email').trim().notEmpty('Email is reuired')
-    .isEmail().withMessage('Email is not valid')
-    .custom(async(email) => {
-        const user = User.findOne({ email });
-
+    body('email').notEmpty().withMessage('Email is required').isEmail().withMessage('Invalid email format').custom(async(email, { req }) => {
+        const user = await User.findOne({email});
+    
         if(user){
-            throw new Error('Email address already exists')
+          throw new Error('Email already exists');
         }
-    }),
-    body('passoword').notEmpty().withMessage('Password is required')
+      }),
+    body('password').notEmpty().withMessage('Password is required')
         .isLength({ min: 8 }).withMessage('Password should be at least 8 characters long')
 ])
