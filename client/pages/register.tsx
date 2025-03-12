@@ -46,7 +46,7 @@ const Register = () => {
         message: response.data.msg
       })
 
-      // router.push('/login')
+      router.push('/login')
     })
     .catch(error => {
       // console.log(error.response)

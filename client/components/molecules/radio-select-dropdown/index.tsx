@@ -17,6 +17,7 @@ interface RadioSelectDropdownProps {
   showError?: boolean;
   handleSelectedItem: (item: string) => void;
   clearSelection?: boolean;
+  preSelectedValue?: string;
 }
 
 const RadioSelectDropdown: React.FC<RadioSelectDropdownProps> = ({
@@ -27,7 +28,8 @@ const RadioSelectDropdown: React.FC<RadioSelectDropdownProps> = ({
   errorCopy,
   showError,
   handleSelectedItem,
-  clearSelection
+  clearSelection,
+  preSelectedValue
 }) => {
   const listRef = useRef<HTMLDivElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -85,6 +87,13 @@ const RadioSelectDropdown: React.FC<RadioSelectDropdownProps> = ({
   useEffect(() => {
     setSelectedValues('')
   }, [clearSelection])
+
+  useEffect(() => {
+    if(preSelectedValue) {
+      console.log('preselected radio value:',preSelectedValue)
+      setSelectedValues(preSelectedValue)
+    }
+  }, [preSelectedValue])
 
   useEffect(() => {
     // NOTE: These values should also be updated on resize. Add the dependency for the same in the dependency array of this useEffect

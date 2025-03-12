@@ -78,9 +78,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             router.push(`/home`);
 
         } catch (error: any) {
-            console.log(error);
+            // console.log(error);
             
-
             setLoginError({
                 message: error.response ? error.response.data.msg : error.message,
                 errorType: error.response ? 'be-type' : 'local-network-error'

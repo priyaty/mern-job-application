@@ -1,7 +1,7 @@
 import React from 'react'
 import styles from './JobCard.module.scss';
 import { classNames } from '@/utils/class-names';
-import CompanyLogo from '@/components/molecules/company-logo';
+// import CompanyLogo from '@/components/molecules/company-logo';
 import Button from '@/components/molecules/button';
 import Tag from '@/components/atoms/tag';
 import SvgIcon from '@/components/atoms/svg-icon';
@@ -9,12 +9,19 @@ import CardLoader from '../card-loader';
 import { JobCardProps } from './JobCard.types';
 import { useJobCard } from './JobCard';
 import { employementType, jobLocationType, jobSeniorityLevel } from '@/components/templates/job-listing-tempate/JobListingTemplate.data';
+import { useAuth } from '@/context/authContext';
 
 const JobCard: React.FC<JobCardProps> = ({ className, data, index }) => {
 
-    const { id, companyName, role, datePosted, location, locationType, employmentType, topSkills, seniorityLevel, salary } = data;
+    const { _id, companyName, role, datePosted, location, locationType, employmentType, topSkills, seniorityLevel, salary } = data;
 
     const { loaded, showCard } = useJobCard(index ? index : null);
+
+    const { user } = useAuth();
+
+    const handleJobApply = () => {
+        alert('Thank you for applying for the job')
+    }
 
   return (
     <>
@@ -44,7 +51,11 @@ const JobCard: React.FC<JobCardProps> = ({ className, data, index }) => {
             </div>
             <div className={classNames(`${styles.footer}`)}>
                 <div className={styles.salary}>{salary}</div>
-                <Button shape='rounded' className={styles['details-link']} href={'/job-details/'+id} buttonCopy='Apply' />
+
+                {user === null && <Button shape='rounded' className={styles['details-link']} href={'/login'} buttonCopy='Apply' />}
+                {user?.role === "admin" && <Button shape='rounded' className={styles['details-link']} href={'/job-details/'+_id} buttonCopy='Edit' />}
+                {user?.role === "user" && <Button shape='rounded' className={styles['details-link']} onClick={handleJobApply} buttonCopy='Apply' />}
+
             </div>
         </div>}
     </>

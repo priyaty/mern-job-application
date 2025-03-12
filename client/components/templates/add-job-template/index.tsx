@@ -8,9 +8,10 @@ import FieldCol from "@/components/molecules/field-col";
 import Button from "@/components/molecules/button";
 import MultiSelectDropdown from "@/components/molecules/multi-select-dropdown";
 import {
-  employmentType,
-  locationType,
-  seniorityLevel,
+  employmentTypeOptions,
+  locationTypeOptions,
+  seniorityLevelOptions,
+  topSkillsOptions,
 } from "./AddJobTemplate.data";
 import StatusMessage from "@/components/molecules/status-message";
 import { useAddJobTemplate } from "./AddJobTemplate";
@@ -117,18 +118,7 @@ const AddJobTemplate: React.FC<AddJobTemplateProps> = ({
             </FieldCol>
             <FieldCol cols="12">
               <MultiSelectDropdown
-                options={[
-                  "React",
-                  "Nodejs",
-                  "AngularJs",
-                  "VueJs",
-                  "Python",
-                  "HTML",
-                  "CSS",
-                  "Javascript",
-                  "Typescript",
-                  "SQL",
-                ]}
+                options={topSkillsOptions}
                 title="Skills"
                 name="topSkills"
                 errorCopy={fieldErrorMessages['topSkills'] || "Please select at least one skill"}
@@ -141,7 +131,7 @@ const AddJobTemplate: React.FC<AddJobTemplateProps> = ({
             </FieldCol>
             <FieldCol cols="12">
               <RadioSelectDropdown
-                options={seniorityLevel}
+                options={seniorityLevelOptions}
                 title="Seniority"
                 name="seniorityLevel"
                 errorCopy={fieldErrorMessages['seniorityLevel'] || "Please select a seniority for the job"}
@@ -154,7 +144,7 @@ const AddJobTemplate: React.FC<AddJobTemplateProps> = ({
             </FieldCol>
             <FieldCol cols="12">
               <RadioSelectDropdown
-                options={locationType}
+                options={locationTypeOptions}
                 title="Location Type"
                 name="locationType"
                 errorCopy={fieldErrorMessages['locationType'] || "Please select a location type"}
@@ -167,7 +157,7 @@ const AddJobTemplate: React.FC<AddJobTemplateProps> = ({
             </FieldCol>
             <FieldCol cols="12">
               <RadioSelectDropdown
-                options={employmentType}
+                options={employmentTypeOptions}
                 title="Employment Type"
                 name="employmentType"
                 errorCopy={fieldErrorMessages['employmentType'] ||"Please select an employment type"}

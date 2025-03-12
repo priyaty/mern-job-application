@@ -109,7 +109,7 @@ const JobListingTemplate = () => {
           <ul className={styles.list}>
             {!isLoading &&
               filteredData.map((item, index) => (
-                <li key={item.id} className={styles["list-item"]}>
+                <li key={item._id} className={styles["list-item"]}>
                   <JobCard
                     className={styles["card"]}
                     data={item}
