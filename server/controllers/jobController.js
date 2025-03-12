@@ -58,7 +58,7 @@ export const updateJob = async (req, res) => {
         const dataToUpdate = req.body;
         const jobUpdate = await Job.findOneAndUpdate({ _id: jobId }, dataToUpdate, { new: true });
 
-        res.status(StatusCodes.OK).json({ msg: 'data updated', job: jobUpdate })
+        res.status(StatusCodes.OK).json({ msg: 'Job is successfully updated!!!', job: jobUpdate })
     }else {
         res.status(StatusCodes.BAD_REQUEST).json({ msg: 'job not found' })
     }

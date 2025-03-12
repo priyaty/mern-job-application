@@ -39,8 +39,9 @@ const RadioSelectDropdown: React.FC<RadioSelectDropdownProps> = ({
 
   const timer = useRef<NodeJS.Timeout | null>(null); // Use useRef to persist the timer
 
-  const [selectedValues, setSelectedValues] = useState<string>("");
+  const [selectedValue, setSelectedValue] = useState<string>("");
   const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [ preselectionEnabled, setPreselectionEnabled ] = useState<boolean>(false);
 
   const toggleDropdown = () => {
     setIsOpen(!isOpen);
@@ -51,8 +52,9 @@ const RadioSelectDropdown: React.FC<RadioSelectDropdownProps> = ({
   };
 
   const handleOnSelect = (value: string) => {
-    setSelectedValues(value);
+    setSelectedValue(value);
     handleSelectedItem(value);
+    setPreselectionEnabled(false)
     closeDropdown();
   };
 
@@ -85,13 +87,14 @@ const RadioSelectDropdown: React.FC<RadioSelectDropdownProps> = ({
   }, [isOpen]);
 
   useEffect(() => {
-    setSelectedValues('')
+    setPreselectionEnabled(false)
+    setSelectedValue('')
   }, [clearSelection])
 
   useEffect(() => {
     if(preSelectedValue) {
-      console.log('preselected radio value:',preSelectedValue)
-      setSelectedValues(preSelectedValue)
+      setSelectedValue(preSelectedValue);
+      setPreselectionEnabled(true)
     }
   }, [preSelectedValue])
 
@@ -128,7 +131,7 @@ const RadioSelectDropdown: React.FC<RadioSelectDropdownProps> = ({
           ref={borderElementRef}
         ></div>
         <div className={styles.header} onClick={toggleDropdown}>
-          {selectedValues.length > 0 ? `${title}: ${options[selectedValues]}` : title}
+          {selectedValue.length > 0 ? `${title}: ${options[selectedValue]}` : title}
           <SvgIcon name="arrow-down" className={styles["arrow-icon"]} />
         </div>
         <div
@@ -146,6 +149,7 @@ const RadioSelectDropdown: React.FC<RadioSelectDropdownProps> = ({
                   onChange={() => handleOnSelect(key)}
                   name={name}
                   className={styles["radio-button"]}
+                  checked={preselectionEnabled ? key === preSelectedValue : selectedValue === key}
                 />
               </li>
             ))}

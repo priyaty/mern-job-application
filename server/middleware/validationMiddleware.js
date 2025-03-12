@@ -37,7 +37,7 @@ export const validateUpdateUser = withValidationErrors([
     body('location').trim().notEmpty().withMessage('Location is required')
 ]);
 
-export const validateNewJobInput = withValidationErrors([
+export const validateJobInput = withValidationErrors([
     body('companyName').trim().notEmpty().withMessage('Company name is required'),
     body('role').trim().notEmpty().withMessage('Role is required'),
     body('location').trim().notEmpty().withMessage('Location is required'),

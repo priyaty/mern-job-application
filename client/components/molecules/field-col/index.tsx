@@ -16,4 +16,4 @@ const FieldCol: React.FC<FieldColProps> = ({ className, cols, children }) => {
   )
 }
 
-export default FieldCol
+export default React.memo(FieldCol);
