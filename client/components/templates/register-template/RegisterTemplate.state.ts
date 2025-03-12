@@ -40,7 +40,7 @@ export const registerTemplateReducer = ( state: RegisterTemplateStates, action: 
     }
 }
 
-export const initData = {
+export const registerInitData = {
     firstName: "",
     lastName: "",
     email: "",
@@ -50,7 +50,7 @@ export const initData = {
 }
 
 export const registerTemplateInitialState: RegisterTemplateStates = {
-    registerData: initData,
+    registerData: registerInitData,
     confirmPassword: "",
     showErrorStatus: false,
     isValidData: false,

@@ -1,7 +1,7 @@
 import User from "../models/UserModel.js"
 import { StatusCodes } from "http-status-codes";
 import { createJWT } from '../utils/tokenUtils.js';
-import { hashPassword } from "../utils/passwordUtils.js";
+import { comparePassword, hashPassword } from "../utils/passwordUtils.js";
 
 // export const getAllUsers = async (req, res) => {
 //     const users = await User.find({});
@@ -26,7 +26,8 @@ export const register = async (req, res) => {
 export const login = async (req, res) => {
     const user = await User.findOne({ email: req.body.email })
 
-    const isMatch = user && req.body.password === user.password;
+    const isMatch =
+      user && (await comparePassword(req.body.password, user.password));
 
     if(!isMatch){
         // throw new Error('Invalid user')

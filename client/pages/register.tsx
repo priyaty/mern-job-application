@@ -13,6 +13,8 @@ const Register = () => {
     errors?: GenericObjectType[];
   }>({});
 
+// encryption here can be skipped when using HTTPS to secure the transmission
+
   const handleRegisterData = (data: GenericObjectType) => {
     const encryptedData = CryptoJS.AES.encrypt(JSON.stringify(data), secretKey).toString();
     
@@ -31,10 +33,10 @@ const Register = () => {
       })
     })
     .catch(error => {
-      console.log("some error at the time of registering", error);
+      // console.log("some error at the time of registering", error);
       
       // error.response.data.errors has a list of errors along with the field names
-      console.log(error.response.status);
+      // console.log(error.response.status);
       
       // user already exists
       setRequestStatus({

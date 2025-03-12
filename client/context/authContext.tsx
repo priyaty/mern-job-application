@@ -8,6 +8,7 @@ import React, { createContext, ReactNode, useContext, useEffect, useState } from
 import { useRouter } from 'next/router';
 import axios from 'axios';
 import { baseURL } from '@/utils/constant';
+import { GenericObjectType } from '@/types/generic.types';
 
 export interface User {
     id: string;
@@ -17,7 +18,7 @@ export interface User {
 interface AuthContextType {
     user: User | null;
     // login: (email: string, password: string) => Promise<void>;
-    login: () => Promise<void>;
+    login: (loginData: GenericObjectType) => Promise<void>;
     logout: () => void;
 }
 
@@ -39,7 +40,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }, []);
 
     // const login = async (email: string, password: string) => {
-    const login = async () => {
+    const login = async (loginData: GenericObjectType) => {
         console.log("login user now");
         
         try {
@@ -48,13 +49,10 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             console.log('checking...', baseURL);
             
 
-            const { data } = await axios.post(`${baseURL}/api/v1/user/login`, {
-                email: 'tanjiro@gmail.com',
-                password: 'secret123'
-            });
-
-            // console.log('data', data);
-            setUser(data.userData);
+            const response = await axios.post(`${baseURL}/api/v1/user/login`, loginData);
+            const responseData = response.data;
+            console.log('data', responseData.userData);
+            setUser(responseData.userData);
             
 
             // localStorage.setItem('tokn', data.token);
@@ -62,7 +60,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             // console.log('login decode', decode);
             
             // setUser(decode);
-            // router.push('/');       // take either to home page or profile page for 'user' type user
+            router.push(`/user-profile/${responseData.userData.id}`);       // take either to home page or profile page for 'user' type user
         } catch (error) {
             // console.error(error)
             console.log('error', error);

@@ -1,16 +1,15 @@
 import React from "react";
 import FieldRow from "@/components/molecules/field-row";
 import LoginSignupCard from "@/components/organisms/login-signup-card";
+import { useLoginTemplate } from "./LoginTemplate";
+import { GenericObjectType } from "@/types/generic.types";
 
-const LoginTemplate = () => {
-  const onChangeHandler = (e: React.ChangeEvent<HTMLInputElement>) => {
-    console.log(e.target.value);
-  };
+interface LoginTemplateProps {
+  handleSubmit: (data: GenericObjectType) => void;
+}
 
-  const handleFormSubmit = () => {
-    console.log('submit data');
-    
-  }
+const LoginTemplate: React.FC<LoginTemplateProps> = ({ handleSubmit }) => {
+  const { onChangeHandler, handleFormSubmit, showErrorStatus } = useLoginTemplate(handleSubmit);
 
   return (
     <div className={`content-wrapper`}>
@@ -28,6 +27,7 @@ const LoginTemplate = () => {
           labelCopy="Email address"
           cols="12"
           onChange={onChangeHandler}
+          showError={showErrorStatus}
         />
 
         <FieldRow
@@ -37,6 +37,7 @@ const LoginTemplate = () => {
           labelCopy="Password"
           cols="12"
           onChange={onChangeHandler}
+          showError={showErrorStatus}
         />
       </LoginSignupCard>
     </div>

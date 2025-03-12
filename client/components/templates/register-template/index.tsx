@@ -6,8 +6,6 @@ import { useRegisterTemplate } from "./RegisterTemplate";
 import { RegisterTemplateProps } from "./RegisterTemplate.types";
 import { classNames } from "@/utils/class-names";
 
-const errorCodeList = [ 400, 401, 405, 409 ];
-
 const RegisterTemplate: React.FC<RegisterTemplateProps> = ({
   handleSubmit,
   response

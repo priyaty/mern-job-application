@@ -46,7 +46,7 @@ const FieldRow: React.FC<FieldRowProps> = ({
           <SvgIcon name={isPasswordHidden ? "password-hidden" : "password"} />
         </button>}
       </div>
-      {showError && <p className={styles['error-copy']}>{errorCopy}</p>}
+      {(showError && errorCopy) && <p className={styles['error-copy']}>{errorCopy}</p>}
     </div>
   );
 };
