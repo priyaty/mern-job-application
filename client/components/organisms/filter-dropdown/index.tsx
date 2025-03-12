@@ -16,6 +16,7 @@ const FilterDropdownComponent: React.FC<FilterDropdownProps> = ({
   id,
 }) => {
   const listWrapperRef = useRef(null);
+  const dropdownRef = useRef(null);
 
   const {
     handleSelection,
@@ -23,6 +24,7 @@ const FilterDropdownComponent: React.FC<FilterDropdownProps> = ({
     toggleDropdown,
     selectedItems
   } = useFilterDropdown(
+    dropdownRef,
     listWrapperRef,
     handleSelectedSet,
     handleSetFilters,
@@ -33,6 +35,7 @@ const FilterDropdownComponent: React.FC<FilterDropdownProps> = ({
 
   return (
     <div
+    ref={dropdownRef}
       className={classNames(
         `${styles.wrapper} ${className} ${selectedItems.length > 0 ? styles['has-selections'] : ''} ${
           toggleDropdown ? styles["is-open"] : ""

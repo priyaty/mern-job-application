@@ -44,7 +44,7 @@ const JobCard: React.FC<JobCardProps> = ({ className, data, index }) => {
             </div>
             <div className={classNames(`${styles.footer}`)}>
                 <div className={styles.salary}>{salary}</div>
-                <Button shape='rounded' className={styles['details-link']} href={'/job-details/'+id} buttonCopy='Details' />
+                <Button shape='rounded' className={styles['details-link']} href={'/job-details/'+id} buttonCopy='Apply' />
             </div>
         </div>}
     </>
