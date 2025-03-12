@@ -5,6 +5,7 @@ import Head from 'next/head'
 import React, { useState } from 'react'
 import CryptoJS from 'crypto-js';
 import { GenericObjectType } from '@/types/generic.types'
+import { useRouter } from 'next/router'
 
 const Register = () => {
   const [ requestStatus, setRequestStatus ] = useState<{
@@ -12,6 +13,8 @@ const Register = () => {
     message?: string;
     errors?: GenericObjectType[] | string;
   }>({});
+
+  const router = useRouter();
 
 // encryption here can be skipped when using HTTPS to secure the transmission
 
@@ -41,6 +44,8 @@ const Register = () => {
         status: response.status,
         message: response.data.msg
       })
+
+      router.push('/login')
     })
     .catch(error => {
       

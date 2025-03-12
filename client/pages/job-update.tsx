@@ -1,4 +1,4 @@
-// for admin view only
+// for admin only
 
 import withAuth from '@/hoc/withAuth'
 import React from 'react'

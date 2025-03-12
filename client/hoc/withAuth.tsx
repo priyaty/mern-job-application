@@ -13,12 +13,12 @@ const withAuth = <P extends object>( WrapperComponent: React.ComponentType<P>, r
         const { user } = useAuth();
         const router = useRouter();
 
-        useEffect(() => {            
+        useEffect(() => {                        
             if(!user){
                 router.push('/login');
             }else if(roles.length && !roles.includes(user.role)){
                 // show an alert if possible to tell that the user is not authaurized to visit this page
-                alert('You are not visit the page')
+                alert('You are not authorized to visit the page')
                 router.push('/')
             }
         }, [user, roles, router])

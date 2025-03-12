@@ -16,4 +16,4 @@ const UserProfile = () => {
   )
 }
 
-export default withAuth(UserProfile, ['user']);
+export default withAuth(UserProfile, ['user', 'admin']);

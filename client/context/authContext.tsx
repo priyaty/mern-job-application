@@ -17,7 +17,7 @@ export interface User {
 
 type LoginErrorType = {
     message: string;
-    errorType: 'field-type' | 'be-type'
+    errorType: 'field-type' | 'be-type' | 'local-network-error'
 }
 
 interface AuthContextType {
@@ -53,7 +53,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         if (!navigator.onLine) {
             setLoginError({
                 message:'Connection Error. Please check your connection.',
-                errorType: 'be-type'
+                errorType: 'local-network-error'
             })
             return;
         }
@@ -73,12 +73,17 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             setLoginError(null);
             
             // setUser(decode);
-            router.push(`/user-profile/${responseData.userData.id}`);       // take either to home page or profile page for 'user' type user
+            // take either to home page or profile page for 'user' type user
+            // router.push(`/user-profile/${responseData.userData.id}`);
+            router.push(`/home`);
 
         } catch (error: any) {
+            console.log(error);
+            
+
             setLoginError({
-                message: error.response.data.msg,
-                errorType: 'be-type'
+                message: error.response ? error.response.data.msg : error.message,
+                errorType: error.response ? 'be-type' : 'local-network-error'
             })
         }
     }

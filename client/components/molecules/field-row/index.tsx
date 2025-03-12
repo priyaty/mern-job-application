@@ -16,7 +16,6 @@ const FieldRow: React.FC<FieldRowProps> = ({
   errorCopy,
   showError,
   className,
-  cols,
   onChange,
   hideLabel,
   isDisabled,
@@ -38,7 +37,7 @@ const FieldRow: React.FC<FieldRowProps> = ({
   return (
     <div
       className={classNames(
-        `${styles.wrapper} ${styles["col-" + cols]} ${className} ${
+        `${styles.wrapper} ${className} ${
           showError ? styles["is-error"] : ""
         } ${isDisabled ? styles["is-disabled"] : ""} ${
           readonly ? styles["is-readonly"] : ""

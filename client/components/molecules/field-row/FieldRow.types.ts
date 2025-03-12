@@ -10,7 +10,6 @@ interface FieldRowDataProps {
 
 export interface FieldRowProps extends FieldRowDataProps {
     className?: string;
-    cols: "3" | "6" | "12";
     onChange?: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
     hideLabel?: boolean;
     showError?: boolean;

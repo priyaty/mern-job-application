@@ -21,7 +21,7 @@ const FilterDropdownComponent: React.FC<FilterDropdownProps> = ({
   const {
     handleSelection,
     handleDropdownClick,
-    toggleDropdown,
+    isOpen,
     selectedItems
   } = useFilterDropdown(
     dropdownRef,
@@ -38,7 +38,7 @@ const FilterDropdownComponent: React.FC<FilterDropdownProps> = ({
     ref={dropdownRef}
       className={classNames(
         `${styles.wrapper} ${className} ${selectedItems.length > 0 ? styles['has-selections'] : ''} ${
-          toggleDropdown ? styles["is-open"] : ""
+          isOpen ? styles["is-open"] : ""
         }`
       )}
     >
@@ -46,7 +46,7 @@ const FilterDropdownComponent: React.FC<FilterDropdownProps> = ({
         {filterName}
         <span className={styles["dropdown-arrow"]}></span>
       </div>
-      <div className={styles["list-wrapper"]} ref={listWrapperRef}>
+      <div className={styles["list-wrapper"]} ref={listWrapperRef} aria-hidden={!isOpen} aria-expanded={isOpen}>
         <ul className={styles["select-list"]}>
           {Object.keys(data).map((key: string, index) => {
             return (
