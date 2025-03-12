@@ -35,17 +35,21 @@ export const useLoginTemplate = (handleSubmit: Function, response: any) => {
         dispatch({ type: 'set-show-error-status', payload: true });
         dispatch({ type: 'set-login-error-message', payload: fieldErrorMessages })
 
-        if(fieldErrorMessages.fieldErrors.email || fieldErrorMessages.fieldErrors.password){
-            console.log("frontend errors");
-        }else {
-            console.log("no frontend errors and data is valid, send for be validation");
+        if(!fieldErrorMessages.fieldErrors.email && !fieldErrorMessages.fieldErrors.password){
             dispatch({ type: 'set-is-valid-data', payload: true })
         }
     }
 
     useEffect(() => {
+        let timer;
+
         if(isValidData){
+            dispatch({ type: 'set-show-error-status', payload: false });
+            dispatch({ type: 'set-login-error-message', payload: null })
             handleSubmit(loginData);
+            timer = setTimeout(() => {
+                dispatch({ type: 'set-is-valid-data', payload: false })
+            }, 1)
         }
     }, [isValidData])
 
