@@ -6,6 +6,7 @@ import styles from './ProfileTemplate.module.scss';
 import Form from '@/components/organisms/form';
 import FieldRow from '@/components/molecules/field-row';
 import Button from '@/components/molecules/button';
+import StatusMessage from '@/components/molecules/status-message';
 
 interface ProfileTemplateProps {
     id: string;
@@ -15,6 +16,7 @@ const ProfileTemplate: React.FC<ProfileTemplateProps> = ({ id }) => {
     const [ user, setUser ] = useState<GenericObjectType | null>(null);
     const [ newData, setNewData ] = useState<GenericObjectType | null>(null);
     const [ disableSubmit, setDisableSubmit ] = useState(true);
+    const [ successState, setSuccessState ] = useState<string | null>(null);
 
     const onChangeHandler = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const {name, value: inputValue} = e.target;
@@ -24,7 +26,14 @@ const ProfileTemplate: React.FC<ProfileTemplateProps> = ({ id }) => {
     }
 
     const handleSubmit = () => {
-        axios.put(`${baseURL}/api/v1/user/update-user/${id}`, newData, { withCredentials: true })
+        axios.put(`${baseURL}/api/v1/user/update-user/${id}`, newData, { withCredentials: true }).then((response) => {
+            setSuccessState(response.data.msg);
+            setDisableSubmit(true);
+
+            setTimeout(() => {
+                setSuccessState(null)
+            }, 3000)
+        }).catch((error) => console.error(error))
     }
 
     useEffect(() => {
@@ -40,13 +49,14 @@ const ProfileTemplate: React.FC<ProfileTemplateProps> = ({ id }) => {
     }, [id])
 
     useEffect(() => {
-        const handleChanged: boolean | null = (user && newData) && Object.keys(user).some(key => (newData[key] !== user[key] && newData[key].trim() !== ""));
+        const handleChanged: boolean | null = (user && newData) && Object.keys(user).some(key => (newData[key].trim() !== user[key] && newData[key].trim() !== ""));
 
         handleChanged !== null && setDisableSubmit(!handleChanged);
     }, [newData])
 
   return (
     <div className={`content-wrapper`}>
+        { successState && <StatusMessage isSuccess className={styles['status-message']}>{successState}</StatusMessage> }
         {user && <div className={styles.wrapper}>
             <h1 className={styles['title']}>Hello {user.firstName}!</h1>
 

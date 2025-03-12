@@ -3,8 +3,8 @@ import FieldRow from "@/components/molecules/field-row";
 import LoginSignupCard from "@/components/organisms/login-signup-card";
 import { useLoginTemplate } from "./LoginTemplate";
 import { GenericObjectType } from "@/types/generic.types";
-import { classNames } from "@/utils/class-names";
 import styles from './LoginTemplate.module.scss';
+import StatusMessage from "@/components/molecules/status-message";
 
 interface LoginTemplateProps {
   handleSubmit: (data: GenericObjectType) => void;
@@ -18,12 +18,10 @@ const LoginTemplate: React.FC<LoginTemplateProps> = ({ handleSubmit, response })
     <div className={`content-wrapper`}>
 
       {loginError?.beError &&
-      <div className={classNames(`${styles["status-message-wrapper"]}`)}>
-        <p className={classNames(`${styles['status-message']} ${styles["is-error"]}`)}>
+        <StatusMessage className={styles['status-message-wrapper']} isError>
           { loginError.beError }
-        </p>
-      </div>}
-
+        </StatusMessage>
+      }
       <LoginSignupCard
         title="Login to Jobsy"
         secondaryCopy="Not registered?"

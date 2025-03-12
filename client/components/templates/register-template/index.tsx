@@ -4,7 +4,7 @@ import React from "react";
 import styles from "./RegisterTemplate.module.scss";
 import { useRegisterTemplate } from "./RegisterTemplate";
 import { RegisterTemplateProps } from "./RegisterTemplate.types";
-import { classNames } from "@/utils/class-names";
+import StatusMessage from "@/components/molecules/status-message";
 
 const RegisterTemplate: React.FC<RegisterTemplateProps> = ({
   handleSubmit,
@@ -26,18 +26,12 @@ const RegisterTemplate: React.FC<RegisterTemplateProps> = ({
   return (
     <div className={`content-wrapper ${styles.wrapper}`}>
       {status && (
-        <div className={classNames(`${styles["status-message-wrapper"]}`)}>
-          <p
-            className={classNames(
-              `${styles["status-message"]} ${
-                status === 200 ? styles["is-success"] : ""
-              } ${errors ? styles["is-error"] : ""}`
-            )}
-          >
+        <StatusMessage isSuccess={status === 200} isError={errors} className={styles["status-message-wrapper"]}>
+          <>
             {message && message}
             {errors && !message && "Validation Error. Please check the fields."}
-          </p>
-        </div>
+          </>
+        </StatusMessage>
       )}
       <LoginSignupCard
         title="Welcome to Jobsy"

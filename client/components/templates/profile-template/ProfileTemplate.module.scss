@@ -1,5 +1,10 @@
+.status-message{
+    grid-column: 1/-1;
+}
+
 .wrapper{
     grid-column: 1/-1;
+    padding-bottom: 60px;
 
     .title {
         @include h2-heading;
