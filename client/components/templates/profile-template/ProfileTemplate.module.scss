@@ -4,7 +4,7 @@
 
 .wrapper{
     grid-column: 1/-1;
-    padding-bottom: 60px;
+    // padding-bottom: 60px;
 
     .title {
         @include h2-heading;
@@ -32,4 +32,10 @@
         width: auto;
         min-width: auto;
     }
+}
+
+.advanced-options-wrapper{
+    grid-column: 1/-1;
+    margin-top: 40px;
+    padding-bottom: 60px;
 }

@@ -18,7 +18,10 @@ const corsOptions = {
 const app = express();
 app.use(cors(corsOptions));
 app.use(cookieParser());
-
+app.use((req, res, next) => {
+    console.log('Cookies:', req.headers.cookie);
+    next();
+  });
 app.use(express.json())
 
 export let jobs = [

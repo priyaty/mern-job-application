@@ -3,7 +3,6 @@ import User from "../models/UserModel.js"
 
 export const getCurrentUser = async (req, res) => {
     const user = await User.findOne({ _id: req.params.id });
-    console.log("token", req.cookies)
 
     if(user){
         const userWithoutPassword = user.toJSON();
@@ -25,12 +24,12 @@ export const getCurrentUser = async (req, res) => {
 export const updateUser = async (req, res) => {
     const userData = req.body;
     const userId = req.params.id;
-    // const token = req.cookies.token;
     const user = await User.findOne({ _id: req.params.id });
 
     // TODO: Cookie verification pending
+    // TODO: If cookie is valid, allow the update else send a error response and logout the user on the client side
 
-    // console.log("token", req.cookies)
+    console.log("token", req.cookies)
 
     if(user){
         const dataToUpdate = userData;
@@ -41,4 +40,12 @@ export const updateUser = async (req, res) => {
     }else {
         res.status(StatusCodes.BAD_REQUEST).json({ msg: 'user not found' });
     }
+}
+
+export const deleteUser = async (req, res) => {
+    // TODO: cookie verification is mandatory here
+
+    await User.findOneAndDelete({ _id: req.params.id });
+
+    res.status(StatusCodes.OK).json({ msg: 'Account has been deleted successfully' })
 }
