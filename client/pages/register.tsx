@@ -49,7 +49,7 @@ const Register = () => {
       router.push('/login')
     })
     .catch(error => {
-      
+      // console.log(error.response)
       // user already exists
       setRequestStatus({
         status: error.response.status,

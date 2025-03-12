@@ -3,6 +3,8 @@ import { fetchData } from "@/utils/fetch-data";
 import { kebabToCamelCase, normalizeSpaces } from "@/utils/functions";
 import { RefObject, useCallback, useEffect, useReducer } from "react";
 import { jobListingInitialState, jobListingReducer } from "./JobListingTemplate.state";
+import { baseURL } from "@/utils/constant";
+import axios from "axios";
 
 export const useJobListingTemplate = (mainFilterRef: RefObject<HTMLDivElement>) => {
   const [state, dispatch] = useReducer(jobListingReducer, jobListingInitialState);
@@ -179,19 +181,19 @@ export const useJobListingTemplate = (mainFilterRef: RefObject<HTMLDivElement>) 
   }
 
   useEffect(() => {
-    fetchData("/api/jobs-mock")
-      .then((jobData) => {
-        dispatch({ type: 'set-data', payload: jobData })
-        dispatch({ type: 'set-filtered-data', payload: jobData })
-      })
-      .catch((error) => {
-        // TODO: if an error is thrown, do something. or show an error message
-        // console.log("error in setting");
-        
-      })
-      .finally(() => {
-        dispatch({ type: 'set-is-loading', payload: false })
-      });
+    axios.get(`${baseURL}/api/v1/jobs/`)
+    .then(response => {
+      const jobsDataReceived = response.data.jobs;
+
+      dispatch({ type: 'set-data', payload: jobsDataReceived })
+      dispatch({ type: 'set-filtered-data', payload: jobsDataReceived })
+    })
+    .catch(error => {
+      console.log('fetch error', error)
+    })
+    .finally(() => {
+      dispatch({ type: 'set-is-loading', payload: false })
+    });
 
       if(mainFilterRef.current){
         dispatch({ type: 'set-default-filter-height', payload: mainFilterRef.current.scrollHeight })

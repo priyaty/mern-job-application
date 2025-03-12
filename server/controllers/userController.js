@@ -4,6 +4,8 @@ import User from "../models/UserModel.js"
 export const getCurrentUser = async (req, res) => {
     const user = await User.findOne({ _id: req.params.id });
 
+    console.log('USER COOKIE',req.cookies)
+
     if(user){
         const userWithoutPassword = user.toJSON();
 
@@ -29,7 +31,7 @@ export const updateUser = async (req, res) => {
     // TODO: Cookie verification pending
     // TODO: If cookie is valid, allow the update else send a error response and logout the user on the client side
 
-    console.log("token", req.cookies)
+    // console.log("token", req.cookies)
 
     if(user){
         const dataToUpdate = userData;

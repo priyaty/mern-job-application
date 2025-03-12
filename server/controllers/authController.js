@@ -12,6 +12,8 @@ export const register = async (req, res) => {
     const receivedData = req.body;
     const checkUser = await User.findOne({ email: receivedData.email});
 
+    const totalUsers = await User.countDocuments();
+
     if(checkUser){
         return res.status(StatusCodes.CONFLICT).json({ msg: 'This email already exists' })
     }
@@ -19,7 +21,13 @@ export const register = async (req, res) => {
     const hashedPassword = await hashPassword(receivedData.password);
     receivedData.password = hashedPassword;
 
-    const user = await User.create({...receivedData, aboutMe: ""});
+    let userData = {...receivedData, aboutMe: ""};
+
+    if(totalUsers === 0) {
+        userData = {...receivedData, userType: 'admin', aboutMe: ""}
+    }
+
+    const user = await User.create(userData);
     res.status(StatusCodes.OK).json({ msg: 'Thank you for registering with us!!!', user })
 }
 
@@ -51,9 +59,12 @@ export const login = async (req, res) => {
         secure: false, // Set to false for localhost
         sameSite: 'Lax',
         path: '/',
+        // maxAge: 24 * 60 * 60 * 1000
         expires: new Date(Date.now() + oneDay)
     });
 
+    console.log("🚀 Cookie Set:", res.getHeaders()["set-cookie"]);
+    
     res.status(StatusCodes.OK).json({ msg: 'user logged in successfully', userData: {
         id: user._id,
         role: user.userType

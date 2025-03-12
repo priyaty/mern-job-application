@@ -44,7 +44,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             
         //     // setUser(decode);
         // }
-        console.log('app mounted')
+        // console.log('app mounted')
     }, []);
 
     // const login = async (email: string, password: string) => {
@@ -78,9 +78,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             router.push(`/home`);
 
         } catch (error: any) {
-            console.log(error);
+            // console.log(error);
             
-
             setLoginError({
                 message: error.response ? error.response.data.msg : error.message,
                 errorType: error.response ? 'be-type' : 'local-network-error'

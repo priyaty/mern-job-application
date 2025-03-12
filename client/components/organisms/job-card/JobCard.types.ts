@@ -1,5 +1,8 @@
+// NOTE: Please remove 'id' propperty from here
+
 export interface JobCardDataProps {
-    id: string;
+    id?: string;
+    _id?: string;
     // companyLogo: string;
     companyName: string;
     role: string;

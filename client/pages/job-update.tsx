@@ -1,3 +1,5 @@
+// THIS PAGE IS NOT REQUIRED. DELETE IT
+
 // for admin only
 
 import withAuth from '@/hoc/withAuth'
@@ -9,4 +11,5 @@ const JobUpdate = () => {
   )
 }
 
-export default withAuth(JobUpdate, ['admin']);
+// export default withAuth(JobUpdate, ['admin']);
+export default JobUpdate;

@@ -15,6 +15,8 @@ interface MultiSelectDropdownProps {
   errorCopy?: string;
   showError?: boolean;
   handleSelectedItem: (itemsArr: string[]) => void;
+  clearSelection?: boolean;
+  preSelectedValues?: string[];
 }
 
 const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
@@ -23,7 +25,9 @@ const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
   className,
   errorCopy,
   showError,
-  handleSelectedItem
+  handleSelectedItem,
+  clearSelection,
+  preSelectedValues
 }) => {
   const listRef = useRef<HTMLDivElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -72,6 +76,7 @@ const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
 
     if(wrapperRef.current){
         if(isOpen){
+            listRef.current!.scrollTo(0, 0);
             wrapperRef.current.style.zIndex = "2";
         }else {
             if (timer.current) clearTimeout(timer.current);
@@ -84,6 +89,16 @@ const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
     }
 
   }, [isOpen]);
+
+  useEffect(() => {
+    setSelectedValues([]);
+  }, [clearSelection])
+
+  useEffect(() => {
+    if(preSelectedValues && preSelectedValues?.length > 0){
+      setSelectedValues(preSelectedValues)
+    }
+  }, [preSelectedValues])
 
   useEffect(() => {
     // NOTE: These values should also be updated on resize. Add the dependency for the same in the dependency array of this useEffect

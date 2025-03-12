@@ -16,8 +16,7 @@ const JobAdd = () => {
     }>({});
 
   const handleSubmitJob = (data: any) => {
-    console.log('data to be submitted to the server', data);
-
+    
     // if there is no internet connection
     if (!navigator.onLine) {
       setRequestStatus({
@@ -28,16 +27,15 @@ const JobAdd = () => {
       return;
     }
 
+    const dataToBeSent = JSON.stringify(data);
+
     // if connection is available
-    axios.post(`${baseURL}/api/v1/jobs`, {
-      data
-    }, {
+    axios.post(`${baseURL}/api/v1/jobs`, dataToBeSent, {
       headers: {
         'Content-Type': 'application/json'
       }
     })
     .then(response => {
-      console.log('response', response)
 
       // show success message
       setRequestStatus({
@@ -48,11 +46,10 @@ const JobAdd = () => {
       // router.push('/login')
     })
     .catch(error => {
-      console.log('error', error)
-      // setRequestStatus({
-      //   status: error.response.status,
-      //   errors: error.response.data.errors,
-      // })
+      setRequestStatus({
+        status: error.response.status,
+        errors: error.response.data.errors,
+      })
 
     })
   }

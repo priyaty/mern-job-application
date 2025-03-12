@@ -1,10 +1,13 @@
 import { body, validationResult } from 'express-validator';
 import { StatusCodes } from "http-status-codes";
-import User from '../models/UserModel.js'
+import User from '../models/UserModel.js';
+
+const salaryRegEx = /^\d+\$\/hr$/;
 
 const withValidationErrors = (validateValues) => {
     return [validateValues, (req, res, next) => {
         const errors = validationResult(req);
+
         if(!errors.isEmpty()){
             return res.status(StatusCodes.BAD_REQUEST).json({ errors: errors.array() })
         }
@@ -32,4 +35,20 @@ export const validateRegisterInput = withValidationErrors([
 export const validateUpdateUser = withValidationErrors([
     body('role').trim().notEmpty().withMessage('Role is required'),
     body('location').trim().notEmpty().withMessage('Location is required')
+]);
+
+export const validateNewJobInput = withValidationErrors([
+    body('companyName').trim().notEmpty().withMessage('Company name is required'),
+    body('role').trim().notEmpty().withMessage('Role is required'),
+    body('location').trim().notEmpty().withMessage('Location is required'),
+    body('salary').trim().notEmpty().withMessage('Salary is required').bail().matches(salaryRegEx).withMessage('Please provide a valid salary'),
+    body('locationType').trim().notEmpty().withMessage('Location Type is required'),
+    body('topSkills').isArray().withMessage('Top skills must be an array').custom(skills => {
+        if(skills.length === 0) {
+            throw new Error('Please select at least 1 skill')
+        }
+        return true;
+    }),
+    body('seniorityLevel').trim().notEmpty().withMessage('Seniority is required'),
+    body('employmentType').trim().notEmpty().withMessage('Employment Type is required'),
 ])
