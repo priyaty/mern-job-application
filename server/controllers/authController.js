@@ -31,7 +31,7 @@ export const login = async (req, res) => {
 
     if(!isMatch){
         // throw new Error('Invalid user')
-        return res.status(404).json({ msg: 'Invalid user id' })
+        return res.status(404).json({ msg: 'Invalid User. Please try again.' })
     }
 
     // create token

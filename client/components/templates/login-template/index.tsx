@@ -3,16 +3,27 @@ import FieldRow from "@/components/molecules/field-row";
 import LoginSignupCard from "@/components/organisms/login-signup-card";
 import { useLoginTemplate } from "./LoginTemplate";
 import { GenericObjectType } from "@/types/generic.types";
+import { classNames } from "@/utils/class-names";
+import styles from './LoginTemplate.module.scss';
 
 interface LoginTemplateProps {
   handleSubmit: (data: GenericObjectType) => void;
+  response: any;
 }
 
-const LoginTemplate: React.FC<LoginTemplateProps> = ({ handleSubmit }) => {
-  const { onChangeHandler, handleFormSubmit, showErrorStatus } = useLoginTemplate(handleSubmit);
-
+const LoginTemplate: React.FC<LoginTemplateProps> = ({ handleSubmit, response }) => {
+  const { onChangeHandler, handleFormSubmit, showErrorStatus, loginError, loginData } = useLoginTemplate(handleSubmit, response);  
+  
   return (
     <div className={`content-wrapper`}>
+
+      {loginError?.beError &&
+      <div className={classNames(`${styles["status-message-wrapper"]}`)}>
+        <p className={classNames(`${styles['status-message']} ${styles["is-error"]}`)}>
+          { loginError.beError }
+        </p>
+      </div>}
+
       <LoginSignupCard
         title="Login to Jobsy"
         secondaryCopy="Not registered?"
@@ -27,7 +38,8 @@ const LoginTemplate: React.FC<LoginTemplateProps> = ({ handleSubmit }) => {
           labelCopy="Email address"
           cols="12"
           onChange={onChangeHandler}
-          showError={showErrorStatus}
+          showError={(loginError !== null) && showErrorStatus}
+          errorCopy={loginError?.fieldErrors ? loginError?.fieldErrors.email : undefined}
         />
 
         <FieldRow
@@ -37,7 +49,8 @@ const LoginTemplate: React.FC<LoginTemplateProps> = ({ handleSubmit }) => {
           labelCopy="Password"
           cols="12"
           onChange={onChangeHandler}
-          showError={showErrorStatus}
+          showError={loginError?.beError ? true : ((loginError?.fieldErrors && loginError?.fieldErrors?.password?.length > 0) && showErrorStatus)}
+          errorCopy={loginError?.fieldErrors?.password?.length ? loginError?.fieldErrors?.password : undefined}
         />
       </LoginSignupCard>
     </div>

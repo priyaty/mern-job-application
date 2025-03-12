@@ -1,14 +1,21 @@
 import { GenericObjectType } from "@/types/generic.types"
 
+type LoginErrorType = {
+    beError?: string;
+    fieldErrors?: GenericObjectType;
+}
+
 type LoginTemplateStates = {
     loginData: GenericObjectType;
     showErrorStatus: boolean;
     isValidData: boolean;
+    loginError: LoginErrorType | null;
 }
 
 type Action = { type: 'set-login-data', payload: GenericObjectType }
 | { type: 'set-show-error-status', payload: boolean }
 | { type: 'set-is-valid-data', payload: boolean }
+| { type: 'set-login-error-message', payload: LoginErrorType | null }
 
 export const loginTemplateReducer = ( state: LoginTemplateStates, action: Action ): LoginTemplateStates => {
     switch(action.type){
@@ -18,6 +25,8 @@ export const loginTemplateReducer = ( state: LoginTemplateStates, action: Action
             return { ...state, showErrorStatus: action.payload }
         case 'set-is-valid-data':
             return { ...state, isValidData: action.payload }
+        case 'set-login-error-message':
+            return { ...state, loginError: action.payload }
         default:
             throw new Error('Uncaught action type')
     }
@@ -29,5 +38,6 @@ export const loginTemplateInitalState: LoginTemplateStates = {
         password: ""
     },
     showErrorStatus: false,
-    isValidData: false
+    isValidData: false,
+    loginError: null 
 }

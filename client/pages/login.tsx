@@ -5,14 +5,14 @@ import React from 'react'
 
 const Login = () => {
 
-  const { login } = useAuth();
+  const { login, loginErrorStatus } = useAuth();
 
   return (
     <>
       <Head>
         <title>Login page</title>
       </Head>
-      <LoginTemplate handleSubmit={login} />
+      <LoginTemplate handleSubmit={login} response={loginErrorStatus} />
     </>
   )
 }
