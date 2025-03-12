@@ -32,6 +32,7 @@ const JobDetails = () => {
       await axios.delete(`${baseURL}/api/v1/jobs/${id}`);
 
       // Redirect to the listing page after deleting the job
+      router.push('/job-listing')
 
     } catch (error) {
       // console.log('there is some error', error)

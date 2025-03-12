@@ -47,4 +47,14 @@
             border-radius: 30px;
         }
     }
+
+    &.is-bordered {
+        background: $white;
+        color: $black-1;
+
+        &:hover{
+            background: $black-1;
+            color: $white;
+        }
+    }
 }

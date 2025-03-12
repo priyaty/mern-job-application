@@ -15,6 +15,10 @@ import {
 import MultiSelectDropdown from "@/components/molecules/multi-select-dropdown";
 import StatusMessage from "@/components/molecules/status-message";
 import { useJobDetailTemplate } from "./JobDetailTemplate";
+import { Modal } from "@/components/organisms/modal";
+import { useModal } from "@/hook/useModal";
+
+// NOTE: Please render the user name as well here. In the commented code.
 
 interface JobDetailTemplateProps {
   id: string;
@@ -31,138 +35,158 @@ export const JobDetailTemplate: React.FC<JobDetailTemplateProps> = ({
   id,
   handleUpdatedJob,
   response,
-  handleDeleteJob
+  handleDeleteJob,
 }) => {
-
   const { successMessage, errorMessage } = response;
 
-  const { jobData, fieldErrorMessages, disableSubmit, onChangeHandler, handleSelectedRadioValue, handleSubmit, handleDeleteJobButton } = useJobDetailTemplate(id, response, handleUpdatedJob, handleDeleteJob)
+  const {
+    openModalId,
+    handleOpenModal,
+    handleCloseModal
+  } = useModal();
+
+  const {
+    jobData,
+    fieldErrorMessages,
+    disableSubmit,
+    onChangeHandler,
+    handleSelectedRadioValue,
+    handleSubmit,
+    handleDeleteJobButton,
+  } = useJobDetailTemplate(id, response, handleUpdatedJob, handleDeleteJob);
 
   if (!jobData) return <p>Loading...</p>;
 
   return (
-    <div className={`content-wrapper`}>
-      {(successMessage || errorMessage) && (
-        <StatusMessage isSuccess={successMessage} isError={errorMessage} className={styles["status-message"]}>
-          {successMessage || errorMessage}
-        </StatusMessage>
-      )}
-      <div className={styles.wrapper}>
-        {/* <h1 className={styles["title"]}>Hello {user.firstName}!</h1> */}
-        <Form className={styles.form}>
-          <FieldCol cols="12" className={styles["field-row"]}>
-            <FieldRow
-              type="text"
-              id="companyName"
-              labelCopy="Company Name"
-              value={jobData.companyName as string}
-              onChange={onChangeHandler}
-              errorCopy={fieldErrorMessages['companyName']}
-              showError={fieldErrorMessages?.companyName !== undefined}
+    <>
+      {openModalId === 'delete-job-modal' && <Modal message="Are you sure you want to delete this job?" primaryCtaCopy="Yes, Delete this Job" primaryCtaHandler={handleDeleteJobButton} secondaryCtaCopy="No, Keep this Job" secondaryCtaHandler={handleCloseModal} handleClose={handleCloseModal} />}
+      <div className={`content-wrapper`}>
+        {(successMessage || errorMessage) && (
+          <StatusMessage
+            isSuccess={successMessage}
+            isError={errorMessage}
+            className={styles["status-message"]}
+          >
+            {successMessage || errorMessage}
+          </StatusMessage>
+        )}
+        <div className={styles.wrapper}>
+          {/* <h1 className={styles["title"]}>Hello {user.firstName}!</h1> */}
+          <Form className={styles.form}>
+            <FieldCol cols="12" className={styles["field-row"]}>
+              <FieldRow
+                type="text"
+                id="companyName"
+                labelCopy="Company Name"
+                value={jobData.companyName as string}
+                onChange={onChangeHandler}
+                errorCopy={fieldErrorMessages["companyName"]}
+                showError={fieldErrorMessages?.companyName !== undefined}
+              />
+            </FieldCol>
+            <FieldCol cols="12" className={styles["field-row"]}>
+              <FieldRow
+                type="text"
+                id="role"
+                labelCopy="Role"
+                value={jobData.role as string}
+                onChange={onChangeHandler}
+                errorCopy={fieldErrorMessages["role"]}
+                showError={fieldErrorMessages?.role !== undefined}
+              />
+            </FieldCol>
+            <FieldCol cols="12" className={styles["field-row"]}>
+              <FieldRow
+                type="text"
+                id="location"
+                labelCopy="Location"
+                value={jobData.location as string}
+                onChange={onChangeHandler}
+                errorCopy={fieldErrorMessages["location"]}
+                showError={fieldErrorMessages?.location !== undefined}
+              />
+            </FieldCol>
+            <FieldCol cols="12" className={styles["field-row"]}>
+              <FieldRow
+                type="text"
+                id="salary"
+                labelCopy="Salary"
+                value={jobData.salary as string}
+                onChange={onChangeHandler}
+                errorCopy={fieldErrorMessages["salary"]}
+                showError={fieldErrorMessages?.salary !== undefined}
+              />
+            </FieldCol>
+            <FieldCol cols="12">
+              <MultiSelectDropdown
+                options={topSkillsOptions}
+                title="Skills"
+                name="topSkills"
+                handleSelectedItem={(items) =>
+                  handleSelectedRadioValue("topSkills", items)
+                }
+                preSelectedValues={jobData.topSkills as string[]}
+                errorCopy={fieldErrorMessages["topSkills"]}
+                showError={fieldErrorMessages?.topSkills !== undefined}
+              />
+            </FieldCol>
+            <FieldCol cols="12">
+              <RadioSelectDropdown
+                options={seniorityLevelOptions}
+                title="Seniority"
+                name="seniorityLevel"
+                handleSelectedItem={(value) =>
+                  handleSelectedRadioValue("seniorityLevel", value)
+                }
+                preSelectedValue={jobData.seniorityLevel as string}
+                errorCopy={fieldErrorMessages["seniorityLevel"]}
+                showError={fieldErrorMessages?.seniorityLevel !== undefined}
+              />
+            </FieldCol>
+            <FieldCol cols="12">
+              <RadioSelectDropdown
+                options={locationTypeOptions}
+                title="Location Type"
+                name="locationType"
+                handleSelectedItem={(value) =>
+                  handleSelectedRadioValue("locationType", value)
+                }
+                preSelectedValue={jobData.locationType as string}
+                errorCopy={fieldErrorMessages["locationType"]}
+                showError={fieldErrorMessages?.locationType !== undefined}
+              />
+            </FieldCol>
+            <FieldCol cols="12">
+              <RadioSelectDropdown
+                options={employmentTypeOptions}
+                title="Employment Type"
+                name="employmentType"
+                handleSelectedItem={(value) =>
+                  handleSelectedRadioValue("employmentType", value)
+                }
+                preSelectedValue={jobData.employmentType as string}
+                errorCopy={fieldErrorMessages["employmentType"]}
+                showError={fieldErrorMessages?.employmentType !== undefined}
+              />
+            </FieldCol>
+            <Button
+              type="submit"
+              onClick={handleSubmit}
+              buttonCopy="Save Changes"
+              disabled={disableSubmit}
+              className={styles["submit-button̉"]}
             />
-          </FieldCol>
-          <FieldCol cols="12" className={styles["field-row"]}>
-            <FieldRow
-              type="text"
-              id="role"
-              labelCopy="Role"
-              value={jobData.role as string}
-              onChange={onChangeHandler}
-              errorCopy={fieldErrorMessages['role']}
-              showError={fieldErrorMessages?.role !== undefined}
-            />
-          </FieldCol>
-          <FieldCol cols="12" className={styles["field-row"]}>
-            <FieldRow
-              type="text"
-              id="location"
-              labelCopy="Location"
-              value={jobData.location as string}
-              onChange={onChangeHandler}
-              errorCopy={fieldErrorMessages['location']}
-              showError={fieldErrorMessages?.location !== undefined}
-          />
-          </FieldCol>
-          <FieldCol cols="12" className={styles["field-row"]}>
-            <FieldRow
-              type="text"
-              id="salary"
-              labelCopy="Salary"
-              value={jobData.salary as string}
-              onChange={onChangeHandler}
-              errorCopy={fieldErrorMessages['salary']}
-              showError={fieldErrorMessages?.salary !== undefined}
-            />
-          </FieldCol>
-          <FieldCol cols="12">
-            <MultiSelectDropdown
-              options={topSkillsOptions}
-              title="Skills"
-              name="topSkills"
-              handleSelectedItem={(items) =>
-                handleSelectedRadioValue("topSkills", items)
-              }
-              preSelectedValues={jobData.topSkills as string[]}
-              errorCopy={fieldErrorMessages['topSkills']}
-              showError={fieldErrorMessages?.topSkills !== undefined}
-            />
-          </FieldCol>
-          <FieldCol cols="12">
-            <RadioSelectDropdown
-              options={seniorityLevelOptions}
-              title="Seniority"
-              name="seniorityLevel"
-              handleSelectedItem={(value) =>
-                handleSelectedRadioValue("seniorityLevel", value)
-              }
-              preSelectedValue={jobData.seniorityLevel as string}
-              errorCopy={fieldErrorMessages['seniorityLevel']}
-              showError={fieldErrorMessages?.seniorityLevel !== undefined}
-            />
-          </FieldCol>
-          <FieldCol cols="12">
-            <RadioSelectDropdown
-              options={locationTypeOptions}
-              title="Location Type"
-              name="locationType"
-              handleSelectedItem={(value) =>
-                handleSelectedRadioValue("locationType", value)
-              }
-              preSelectedValue={jobData.locationType as string}
-              errorCopy={fieldErrorMessages['locationType']}
-              showError={fieldErrorMessages?.locationType !== undefined}
-            />
-          </FieldCol>
-          <FieldCol cols="12">
-            <RadioSelectDropdown
-              options={employmentTypeOptions}
-              title="Employment Type"
-              name="employmentType"
-              handleSelectedItem={(value) =>
-                handleSelectedRadioValue("employmentType", value)
-              }
-              preSelectedValue={jobData.employmentType as string}
-              errorCopy={fieldErrorMessages['employmentType']}
-              showError={fieldErrorMessages?.employmentType !== undefined}
-            />
-          </FieldCol>
-          <Button
-            type="submit"
-            onClick={handleSubmit}
-            buttonCopy="Save Changes"
-            disabled={disableSubmit}
-            className={styles["submit-button̉"]}
-          />
-        </Form>
-      </div>
+          </Form>
+        </div>
 
-      <div className={styles["advanced-options-wrapper"]}>
-        <Button
-          onClick={handleDeleteJobButton}
-          buttonCopy="Delete Job"
-          className={styles["delete-job-button̉"]}
-        />
+        <div className={styles["advanced-options-wrapper"]}>
+          <Button
+            onClick={() => handleOpenModal('delete-job-modal')}
+            buttonCopy="Delete Job"
+            className={styles["delete-job-button̉"]}
+          />
+        </div>
       </div>
-    </div>
+    </>
   );
 };

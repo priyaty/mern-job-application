@@ -19,7 +19,7 @@ export const getCurrentUser = async (req, res) => {
         }
         res.status(StatusCodes.OK).json({ msg: 'successful', data: dataToSend })
     }else {
-        res.status(StatusCodes.BAD_REQUEST).json({ msg: 'invalid user credentails' })
+        res.status(StatusCodes.NOT_FOUND).json({ msg: 'invalid user credentails' })
     }
 }
 
@@ -40,7 +40,7 @@ export const updateUser = async (req, res) => {
         
         res.status(StatusCodes.OK).json({ user: userUpdate, msg: 'User data successfully updated!!!' });
     }else {
-        res.status(StatusCodes.BAD_REQUEST).json({ msg: 'user not found' });
+        res.status(StatusCodes.NOT_FOUND).json({ msg: 'user not found' });
     }
 }
 
@@ -54,7 +54,7 @@ export const deleteUser = async (req, res) => {
         await User.findOneAndDelete({ _id: userId });
         res.status(StatusCodes.OK).json({ msg: 'Account has been deleted successfully' })
     }else {
-        res.status(StatusCodes.BAD_REQUEST).json({ msg: 'user not found' });
+        res.status(StatusCodes.NOT_FOUND).json({ msg: 'user not found' });
     }
 
 }

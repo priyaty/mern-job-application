@@ -51,7 +51,7 @@ export const useJobDetailTemplate = (id: string, response: any, handleUpdatedJob
   
     const handleDeleteJobButton = useCallback(() => {
       handleDeleteJob(id)
-    }, []);
+    }, [id]);
   
     useEffect(() => {
       if(jobData !== null){

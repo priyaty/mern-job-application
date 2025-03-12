@@ -6,12 +6,21 @@ import Button from "@/components/molecules/button";
 import StatusMessage from "@/components/molecules/status-message";
 import FieldCol from "@/components/molecules/field-col";
 import { useProfileTemplate } from "./ProfileTemplate";
+import { useModal } from "@/hook/useModal";
+import { Modal } from "@/components/organisms/modal";
 
 interface ProfileTemplateProps {
   id: string;
 }
 
 const ProfileTemplate: React.FC<ProfileTemplateProps> = ({ id }) => {
+
+    const {
+      openModalId,
+      handleOpenModal,
+      handleCloseModal
+    } = useModal();
+
   const {
     onChangeHandler,
     handleSubmit,
@@ -22,88 +31,91 @@ const ProfileTemplate: React.FC<ProfileTemplateProps> = ({ id }) => {
   } = useProfileTemplate(id);
 
   return (
-    <div className={`content-wrapper`}>
-      {successState && (
-        <StatusMessage isSuccess className={styles["status-message"]}>
-          {successState}
-        </StatusMessage>
-      )}
-      {user && (
-        <div className={styles.wrapper}>
-          <h1 className={styles["title"]}>Hello {user.firstName}!</h1>
+    <>
+      {openModalId === 'delete-profile-modal' && <Modal message="Are you sure you want to delete your profile?" primaryCtaCopy="Yes, Delete My Profile" primaryCtaHandler={handleDeleteAccount} secondaryCtaCopy="No, Keep My Profile" secondaryCtaHandler={handleCloseModal} handleClose={handleCloseModal} />}
+      <div className={`content-wrapper`}>
+        {successState && (
+          <StatusMessage isSuccess className={styles["status-message"]}>
+            {successState}
+          </StatusMessage>
+        )}
+        {user && (
+          <div className={styles.wrapper}>
+            <h1 className={styles["title"]}>Hello {user.firstName}!</h1>
 
-          <Form className={styles.form}>
-          <FieldCol cols="12" className={styles["field-row"]}>
-            <FieldRow
-            type="text"
-            id="firstName"
-            labelCopy="Profile Name"
-            readonly
-            value={user.firstName + " " + user.lastName}
-            />
-          </FieldCol>
-
-          <FieldCol cols="12" className={styles["field-row"]}>
-            <FieldRow
-            type="text"
-            id="role"
-            labelCopy="Role"
-            value={user.role}
-            onChange={onChangeHandler}
-            />
-          </FieldCol>
-
-          <FieldCol cols="12" className={styles["field-row"]}>
-            <FieldRow
+            <Form className={styles.form}>
+            <FieldCol cols="12" className={styles["field-row"]}>
+              <FieldRow
               type="text"
-              id="location"
-              labelCopy="Location"
-              value={user.location}
-              onChange={onChangeHandler}
-            />
-          </FieldCol>
-
-          <FieldCol cols="12" className={`${styles["field-row"]} ${styles["is-default"]}`}>
-            <FieldRow
-              type="email"
-              id="email"
-              labelCopy="Email Address"
+              id="firstName"
+              labelCopy="Profile Name"
               readonly
-              value={user.email}
-              className={`${styles["field-row"]} ${styles["is-default"]}`}
-            />
-          </FieldCol>
+              value={user.firstName + " " + user.lastName}
+              />
+            </FieldCol>
 
-          <FieldCol cols="12" className={`${styles["field-row"]} ${styles["is-default"]}`}>
-            <FieldRow
-              textArea
-              labelCopy="About Me"
-              id="aboutMe"
-              textAreaRows={6}
-              placeholder="Write about yourself"
+            <FieldCol cols="12" className={styles["field-row"]}>
+              <FieldRow
+              type="text"
+              id="role"
+              labelCopy="Role"
+              value={user.role}
               onChange={onChangeHandler}
-              value={user.aboutMe}
-            />
-          </FieldCol>
+              />
+            </FieldCol>
 
-            <Button
-              type="submit"
-              onClick={handleSubmit}
-              buttonCopy="Save Changes"
-              disabled={disableSubmit}
-              className={styles["submit-button̉"]}
-            />
-          </Form>
+            <FieldCol cols="12" className={styles["field-row"]}>
+              <FieldRow
+                type="text"
+                id="location"
+                labelCopy="Location"
+                value={user.location}
+                onChange={onChangeHandler}
+              />
+            </FieldCol>
+
+            <FieldCol cols="12" className={`${styles["field-row"]} ${styles["is-default"]}`}>
+              <FieldRow
+                type="email"
+                id="email"
+                labelCopy="Email Address"
+                readonly
+                value={user.email}
+                className={`${styles["field-row"]} ${styles["is-default"]}`}
+              />
+            </FieldCol>
+
+            <FieldCol cols="12" className={`${styles["field-row"]} ${styles["is-default"]}`}>
+              <FieldRow
+                textArea
+                labelCopy="About Me"
+                id="aboutMe"
+                textAreaRows={6}
+                placeholder="Write about yourself"
+                onChange={onChangeHandler}
+                value={user.aboutMe}
+              />
+            </FieldCol>
+
+              <Button
+                type="submit"
+                onClick={handleSubmit}
+                buttonCopy="Save Changes"
+                disabled={disableSubmit}
+                className={styles["submit-button̉"]}
+              />
+            </Form>
+          </div>
+        )}
+        <div className={styles["advanced-options-wrapper"]}>
+          <Button
+            onClick={() => handleOpenModal('delete-profile-modal')}
+            buttonCopy="Delete Account"
+            className={styles["delete-account-button̉"]}
+          />
         </div>
-      )}
-      <div className={styles["advanced-options-wrapper"]}>
-        <Button
-          onClick={handleDeleteAccount}
-          buttonCopy="Delete Account"
-          className={styles["delete-account-button̉"]}
-        />
       </div>
-    </div>
+    </>
   );
 };
 

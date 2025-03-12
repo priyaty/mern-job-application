@@ -11,13 +11,14 @@ interface ButtonDataProps {
     className?: string;
     onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
     shape?: 'rounded';
+    theme?: 'bordered'
 }
 
-const Button: React.FC<ButtonDataProps> = ({ buttonCopy, disabled, type, className, onClick, href, shape }) => {
+const Button: React.FC<ButtonDataProps> = ({ buttonCopy, disabled, type, className, onClick, href, shape, theme }) => {
   return (
     <>
-      {href && <Link href={href} className={classNames(`${styles.wrapper} ${styles['is-'+shape]} ${className}`)} >{buttonCopy}</Link>}
-      {(!href && onClick) && <button className={classNames(`${styles.wrapper} ${styles['is-'+shape]} ${className}`)} disabled={disabled} type={type ? type : "button"} onClick={onClick}>
+      {href && <Link href={href} className={classNames(`${styles.wrapper} ${styles['is-'+shape]} ${styles['is-'+theme]} ${className}`)} >{buttonCopy}</Link>}
+      {(!href && onClick) && <button className={classNames(`${styles.wrapper} ${styles['is-'+shape]} ${styles['is-'+theme]} ${className}`)} disabled={disabled} type={type ? type : "button"} onClick={onClick}>
         {buttonCopy}
     </button>}
     </>
