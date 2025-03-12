@@ -33,9 +33,7 @@
         }
     }
 
-    &.is-open {
-        z-index: 2;
-        
+    &.is-open {        
         .list-wrapper {
             visibility: visible;
         }
