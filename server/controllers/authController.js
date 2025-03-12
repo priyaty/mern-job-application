@@ -48,7 +48,7 @@ export const login = async (req, res) => {
     // })
     res.cookie('token', token, {
         httpOnly: true,
-        secure: false, // Set to false for localhost
+        secure: true, // Set to false for localhost
         sameSite: 'Strict',
         // path: '/'
         expires: new Date(Date.now() + oneDay)

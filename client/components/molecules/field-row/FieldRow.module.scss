@@ -27,6 +27,10 @@
         }
     }
 
+    &.is-readonly{
+        pointer-events: none;
+    }
+
     &.is-disabled {
         opacity: 0.6;
 

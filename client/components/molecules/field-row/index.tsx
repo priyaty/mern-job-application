@@ -20,14 +20,15 @@ const FieldRow: React.FC<FieldRowProps> = ({
   onChange,
   hideLabel,
   isDisabled,
-  clearField
+  clearField,
+  readonly
 }) => {
   const inputFieldRef = useRef<HTMLInputElement>(null);
 
   const { isFocused, isPasswordHidden, setIsFocused, togglePasswordVisibility } = useFieldRow(inputFieldRef, clearField, isDisabled);
 
   return (
-    <div className={classNames(`${styles.wrapper} ${styles['col-'+cols]} ${className} ${showError ? styles['is-error'] : ""} ${isDisabled ? styles['is-disabled'] : ""}`)} aria-label={labelCopy}>
+    <div className={classNames(`${styles.wrapper} ${styles['col-'+cols]} ${className} ${showError ? styles['is-error'] : ""} ${isDisabled ? styles['is-disabled'] : ""} ${readonly ? styles['is-readonly'] : ""}`)} aria-label={labelCopy}>
       {!hideLabel && <label htmlFor={id}>{labelCopy}</label>}
       <div className={classNames(`${styles['input-wrapper']} ${type === "password" ? styles['is-passowrd-field'] : ""} ${isFocused ? styles['is-focused'] : ''}`)}>
         <input
@@ -37,10 +38,11 @@ const FieldRow: React.FC<FieldRowProps> = ({
           name={name ? name : id}
           placeholder={placeholder}
           defaultValue={value}
-          onChange={(e) => onChange(id, e)}
+          onChange={(e) => {onChange && onChange(id, e)}}
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
           disabled={isDisabled}
+          readOnly={readonly}
         />
         {type === 'password' && <button className={classNames(`${styles['show-hide-button']}`)} type="button" onClick={togglePasswordVisibility}>
           <SvgIcon name={isPasswordHidden ? "password-hidden" : "password"} />
