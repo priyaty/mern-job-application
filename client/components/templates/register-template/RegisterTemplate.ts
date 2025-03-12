@@ -1,6 +1,6 @@
 import { useEffect, useReducer } from "react";
 import { registerTemplateInitialState, registerTemplateReducer } from "./RegisterTemplate.state";
-import { GenericBooleanObjectType, GenericObjectType } from "@/types/generic.types";
+import { GenericObjectType } from "@/types/generic.types";
 import validator from 'validator';
 
 export const useRegisterTemplate = (handleSubmit: Function, response?: any) => {
@@ -34,34 +34,33 @@ useEffect(() => {
 
   const handleFormSubmit = () => {    
     let isError: boolean = false;
-    const validFieldsObject: GenericBooleanObjectType = {};
+    const validFieldsObject: GenericObjectType = {};
 
     for(const key in registerData){            
       if(registerData[key].trim().length === 0){
         isError = isError || true;
-        validFieldsObject[key] = false;
+        validFieldsObject[key] = "This is required";
       }else{
 
         if(key === "email"){
           if(!validator.isEmail(registerData["email"])){
             isError = isError || true;
-            validFieldsObject[key] = false;
+            validFieldsObject[key] = "Please enter a valid email address";
           }else{
             isError = isError || false;
-            validFieldsObject[key] = true;
+            validFieldsObject[key] = "";
           }
         } else if(key !== "password"){
           if(!validator.isAlpha(registerData[key])){
             isError = isError || true;
-            validFieldsObject[key] = false;
+            validFieldsObject[key] = "Please enter a valid value";
           }else{
             isError = isError || false;
-            validFieldsObject[key] = true;
           }
        }else {
         if(registerData["password"].length < 9){
           isError = isError || true;
-          validFieldsObject[key] = false;
+          validFieldsObject[key] = "Password should be at least 8 characters long";
         }
        }
       }
