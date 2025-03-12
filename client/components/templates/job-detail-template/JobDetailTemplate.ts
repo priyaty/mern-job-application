@@ -28,7 +28,6 @@ export const useJobDetailTemplate = (id: string, response: any, handleUpdatedJob
 
     const { singleJobData, handleUserJobData, handleDeleteUserJobData } = useAuth();
       
-    // NOTE: Please make sure to not re-fetch the same job. if new job detail is opended only then should there be a fetch. so every job should be stored globally, and only if a new request for a new job is there, fetch, not othwrwise
     // NOTE: Please ensure that input component's don't re-render unnecessarily. i.e the handleChange fn should not render for all. only the one the user is typing in should be allowed to re-render.
   
     const handleSubmit = useCallback(() => {
@@ -95,12 +94,24 @@ export const useJobDetailTemplate = (id: string, response: any, handleUpdatedJob
           .then((data) => {
             setJobData(data.job);
             setUpdatedJobData(data.job);
-            handleUserJobData(data.job)
+            handleUserJobData({...data.job, id})
           })
           .catch(console.error);
       }else {
-        setJobData(singleJobData);
-        setUpdatedJobData(singleJobData);
+
+        if(singleJobData.id !== id){
+          getDataSingleJobData(id)
+          .then((data) => {
+            setJobData(data.job);
+            setUpdatedJobData(data.job);
+            handleUserJobData({...data.job, id})
+          })
+          .catch(console.error);
+        }else {
+          setJobData(singleJobData);
+          setUpdatedJobData(singleJobData);
+        }
+
       }
     }, [id, singleJobData]); // Re-fetch data if `id` changes
   
