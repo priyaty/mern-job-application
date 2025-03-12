@@ -11,12 +11,35 @@ export default function Home() {
   const router = useRouter();
 
   const handleApiCall = async () => {
-    fetchData("/api/jobs-mock")
-      .then((data) => {
-        console.log("fetched data", data);
+    // fetchData("/api/jobs-mock")
+    //   .then((data) => {
+    //     console.log("fetched data", data);
+    //   })
+    //   .catch((error) => {
+    //     console.log("error", error);
+    //   });
+    
+    // axios.post(`${baseURL}/api/v1/jobs`, {
+    //     companyName: 'Google',
+    //     location: 'USA',
+    //     locationType: 'remote',
+    //     employmentType: 'full-time',
+    //     topSkills: ['React', 'Next', 'TypeScript', 'JavaScript', 'SCSS'],
+    //     salary: '$40/hr',
+    //     role: 'Senior Frontend Developer',
+    //     seniorityLevel: 'senior'
+    // }).then((response) => {
+    //     console.log("success", response.data);
+    //   })
+    //   .catch((error) => {
+    //     console.error("Error:", error);
+    //   });
+
+    axios.get(`${baseURL}/api/v1/jobs`).then((response) => {
+        console.log("success", response.data);
       })
       .catch((error) => {
-        console.log("error", error);
+        console.error("Error:", error);
       });
   };
 
@@ -24,10 +47,10 @@ export default function Home() {
     const API_URL = process.env.BACKEND_PUBLIC_API_URL;
 
     // GET
-    fetch(`${baseURL}/api/v1/jobs`)
-      .then((response) => response.json())
-      .then((data) => console.log(data))
-      .catch((error) => console.error("Error:", error));
+    // fetch(`${baseURL}/api/v1/jobs`)
+    //   .then((response) => response.json())
+    //   .then((data) => cons(ole.log(data))
+    //   .catch((error) => console.error("Error:", error));
   };
 
   const handleLoginRequest = () => {

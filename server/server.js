@@ -8,6 +8,8 @@ import mongoose from 'mongoose';
 import * as dotenv from "dotenv";
 dotenv.config();
 
+// Implement security practices
+
 const corsOptions = {
     // origin: 'http://localhost:3000', // Replace with your frontend URL
     // origin: process.env.NODE_ENV === 'production' ? 'some_url.com' : 'http://localhost:3000', // Replace with your frontend URL

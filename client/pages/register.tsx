@@ -20,6 +20,7 @@ const Register = () => {
 
   const handleRegisterData = (data: GenericObjectType) => {
 
+    // if there is no internet connection
     if (!navigator.onLine) {
       setRequestStatus({
         status: 100,

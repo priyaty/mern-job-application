@@ -13,9 +13,27 @@
         transition: 0.2s ease;
     }
 
-    &.is-open {
-        z-index: 2;
-        
+    &:focus {
+        outline: none;
+
+        .external-wrapper {
+            border-color: $black-1;
+        }
+    }
+
+    &.is-error{
+        .external-wrapper{
+            border-color: $red;
+        }
+
+        &:focus {
+            .external-wrapper {
+                border-color: $black-1;
+            }
+        }
+    }
+
+    &.is-open {        
         .list-wrapper {
             visibility: visible;
         }
@@ -67,4 +85,10 @@
         padding: 10px;
         border-top: 1px solid $border-color;
     }
+}
+
+.error-copy{
+    @include copy-2;
+    color: $red;
+    margin-top: 6px;
 }

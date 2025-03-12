@@ -32,7 +32,7 @@ useEffect(() => {
     }
   };
 
-  const handleFormSubmit = () => {    
+  const handleFormSubmit = () => {
     let isError: boolean = false;
     const validFieldsObject: GenericObjectType = {};
     const data: GenericObjectType = {...registerData};
@@ -56,7 +56,7 @@ useEffect(() => {
             validFieldsObject[key] = "";
           }
         } else if(key !== "password"){
-          if(!validator.isAlpha(registerData[key])){
+          if(validator.isEmpty(registerData[key]) && !validator.isNumeric(registerData[key])){
             isError = isError || true;
             validFieldsObject[key] = "Please enter a valid value";
             data[key] = "";
