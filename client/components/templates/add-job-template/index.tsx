@@ -47,8 +47,10 @@ const AddJobTemplate: React.FC<AddJobTemplateProps> = ({
   const { status, message } = response;
 
   //form states
-  const [isFormValid, setIsFormValid] = useState<boolean | null>(null);
   const [invalidFields, setInvalidFields] = useState<string[]>([]);
+  const [ resetFields, setResetFields ] = useState<boolean>(false);
+
+  let clearFieldTimeout:  NodeJS.Timeout;
 
   const onChangeHandler = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -63,29 +65,11 @@ const AddJobTemplate: React.FC<AddJobTemplateProps> = ({
 
   const addJobHandler = () => {
     validateJobDetails(formDataRef.current);
-
-    // axios.post(`${baseURL}/api/v1/jobs`, {
-    //     companyName: 'Google',
-    //     location: 'USA',
-    //     locationType: 'remote',
-    //     employmentType: 'full-time',
-    //     topSkills: ['React', 'Next', 'TypeScript', 'JavaScript', 'SCSS'],
-    //     salary: '$40/hr',
-    //     role: 'Senior Frontend Developer',
-    //     seniorityLevel: 'senior'
-    // }).then((response) => {
-    //     console.log("success", response.data);
-    //   })
-    //   .catch((error) => {
-    //     console.error("Error:", error);
-    //   });
   };
 
   const validateJobDetails = (jobData: FormDataProps) => {
     let isError: boolean = false;
     let invalidFieldsArr = [...invalidFields];
-
-    console.log("%cBEFORE", "color:red;", invalidFieldsArr);
 
     for (const key in jobData) {
       const keyIndex = invalidFieldsArr.indexOf(key);
@@ -112,7 +96,6 @@ const AddJobTemplate: React.FC<AddJobTemplateProps> = ({
               }
             }
           } else {
-            key === 'employmentType' && console.log(key, jobData[key])
             if (alphebetsRegEx.test(jobData[key] as string)) {
               isError = isError || false;
 
@@ -143,11 +126,16 @@ const AddJobTemplate: React.FC<AddJobTemplateProps> = ({
       }
     }
 
-    setIsFormValid(isError);
     setInvalidFields(invalidFieldsArr);
 
     if (!isError) {
-      handleSubmit(jobData)
+      handleSubmit(jobData);
+      setResetFields(true);
+
+      clearFieldTimeout = setTimeout(() => {
+        setResetFields(false);
+        clearTimeout(clearFieldTimeout);
+      }, 10);
     }
   };
 
@@ -174,6 +162,7 @@ const AddJobTemplate: React.FC<AddJobTemplateProps> = ({
                 onChange={onChangeHandler}
                 errorCopy="Please enter the company name"
                 showError={invalidFields.includes("companyName")}
+                clearField={resetFields}
               />
             </FieldCol>
             <FieldCol cols="12">
@@ -185,6 +174,7 @@ const AddJobTemplate: React.FC<AddJobTemplateProps> = ({
                 onChange={onChangeHandler}
                 errorCopy="Please enter the role"
                 showError={invalidFields.includes("role")}
+                clearField={resetFields}
               />
             </FieldCol>
             <FieldCol cols="12">
@@ -196,6 +186,7 @@ const AddJobTemplate: React.FC<AddJobTemplateProps> = ({
                 onChange={onChangeHandler}
                 errorCopy="Please enter the job location"
                 showError={invalidFields.includes("location")}
+                clearField={resetFields}
               />
             </FieldCol>
             <FieldCol cols="12">
@@ -207,6 +198,7 @@ const AddJobTemplate: React.FC<AddJobTemplateProps> = ({
                 onChange={onChangeHandler}
                 errorCopy="Please enter the salary for the job"
                 showError={invalidFields.includes("salary")}
+                clearField={resetFields}
               />
             </FieldCol>
             <FieldCol cols="12">
@@ -230,6 +222,7 @@ const AddJobTemplate: React.FC<AddJobTemplateProps> = ({
                   handleSelectedRadioValue("topSkills", items)
                 }
                 showError={invalidFields.includes("topSkills")}
+                clearSelection={resetFields}
               />
             </FieldCol>
             <FieldCol cols="12">
@@ -242,6 +235,7 @@ const AddJobTemplate: React.FC<AddJobTemplateProps> = ({
                   handleSelectedRadioValue("seniorityLevel", value)
                 }
                 showError={invalidFields.includes("seniorityLevel")}
+                clearSelection={resetFields}
               />
             </FieldCol>
             <FieldCol cols="12">
@@ -254,6 +248,7 @@ const AddJobTemplate: React.FC<AddJobTemplateProps> = ({
                   handleSelectedRadioValue("locationType", value)
                 }
                 showError={invalidFields.includes("locationType")}
+                clearSelection={resetFields}
               />
             </FieldCol>
             <FieldCol cols="12">
@@ -266,6 +261,7 @@ const AddJobTemplate: React.FC<AddJobTemplateProps> = ({
                   handleSelectedRadioValue("employmentType", value)
                 }
                 showError={invalidFields.includes("employmentType")}
+                clearSelection={resetFields}
               />
             </FieldCol>
             <Button
