@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef } from "react";
 import styles from "./SearchField.module.scss";
 import { classNames } from "@/utils/class-names";
 import SvgIcon from "@/components/atoms/svg-icon";
@@ -17,6 +17,8 @@ const SearchField: React.FC<SearchFieldProps> = ({
   handleResetFilteredData,
   showResetButton,
 }) => {
+  const inputRef = useRef<HTMLInputElement>(null);
+
   const {
     handleOnInput,
     resetButtonHidden,
@@ -24,7 +26,8 @@ const SearchField: React.FC<SearchFieldProps> = ({
     searchButtonHidden,
     searchButtonHiddenCss,
     isSearchDisabled,
-  } = useSearchField(showResetButton, showSearchButton, handleOnChange);
+    OnEnterKeyDownHandler
+  } = useSearchField(showResetButton, showSearchButton, handleOnChange, inputRef, handleOnKeyDown);
 
   return (
     <div
@@ -33,12 +36,13 @@ const SearchField: React.FC<SearchFieldProps> = ({
     >
       <SvgIcon name="search" className={styles.icon} />
       <input
+        ref={inputRef}
         className={styles["input-field"]}
         type="text"
         placeholder={ariaLabel}
         onChange={handleOnInput}
         value={value}
-        onKeyDown={handleOnKeyDown}
+        onKeyDown={OnEnterKeyDownHandler}
       />
 
       {!resetButtonHidden && handleResetFilteredData && (

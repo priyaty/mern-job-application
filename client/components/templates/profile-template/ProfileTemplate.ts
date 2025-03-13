@@ -32,6 +32,8 @@ export const useProfileTemplate = (id: string) => {
         setDisableSubmit(true);
 
         setUser(newData);
+        console.log('data received', newData)
+        handleUserProfileData({...newData});
         setTimeout(() => {
           setSuccessState(null);
         }, 3000);
@@ -56,16 +58,7 @@ export const useProfileTemplate = (id: string) => {
   };
 
   useEffect(() => {
-    if (userProfileData === null) {
-      getDataSingleUserData(id)
-        .then((response) => {
-          handleUserProfileData(response.data);
-          setUser(response.data);
-        })
-        .catch(console.error);
-    }else {
-      setUser(userProfileData)
-    }
+    setUser(userProfileData);
   }, [id, userProfileData]); // Re-fetch data if `id` changes
 
   useEffect(() => {

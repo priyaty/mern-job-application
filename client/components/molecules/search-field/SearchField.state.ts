@@ -33,7 +33,7 @@ export const searchFieldReducer = (state: SearchFieldReducerState, action: Actio
 export const searchFieldInitialState: SearchFieldReducerState = {
     searchButtonHidden: false,
     searchButtonHiddenCss: false,
-    isSearchDisabled: true,
+    isSearchDisabled: false,
     resetButtonHidden: false,
     resetButtonHiddenCss: false
 }

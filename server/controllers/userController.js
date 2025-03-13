@@ -65,7 +65,7 @@ export const changePassword = async (req, res) => {
     try {
         const hashedPassword = await hashPassword(req.body.confirmPassword);
 
-        const user = await User.findOneAndUpdate({ _id: userId }, {
+        await User.findOneAndUpdate({ _id: userId }, {
             password: hashedPassword
         }, { new: true });
         

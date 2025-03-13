@@ -6,7 +6,7 @@ export interface FilterDropdownProps {
   className?: string;
   handleSelectedSet: (selectedFilterItems: string[], id: string) => void;
   data: GenericObjectType;
-  handleSetFilters: (id: string) => void;
+  // handleSetFilters: (id: string) => void;
   isClearAll?: boolean;
   isDropdownClosed?: boolean;
 }

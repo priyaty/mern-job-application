@@ -4,9 +4,52 @@ import Job from "../models/JobModel.js";
 // import { nanoid } from 'nanoid';
 
 export const getJobs = async (req, res) => {
-    // res.status(200).json({ msg: 'here are all the jobs', jobs })
-    const jobs = await Job.find({});
-    res.status(200).json({ msg: 'all the jobs', jobs })
+    try {
+        const { searchQuery, locationType, employmentType, seniorityLevel, topSkills, page, limit } = req.query;
+        const skip = (page - 1) * limit;
+
+        console.log('req.query', req.query)
+
+        console.log("searchQuery", searchQuery)
+
+        const filters = {};
+        if(locationType) filters.locationType = { $in: locationType.split(",") };
+        if(employmentType) filters.employmentType = { $in: employmentType.split(",") };
+        if(seniorityLevel) filters.seniorityLevel = { $in: seniorityLevel.split(",") };
+        if(topSkills) filters.topSkills = { $in: topSkills.split(",").map(item => item.charAt(0).toUpperCase() + item.slice(1)) };
+        
+        if (searchQuery && searchQuery.trim()) {
+            // filters.$text = { $search: `"${searchQuery}` };
+            const searchTerms = searchQuery.split(" ").map(term => new RegExp(term, "i"));
+            filters.$and = searchTerms.map(term => ({
+                $or: [
+                  { locationType: term },
+                  { employmentType: term },
+                  { seniorityLevel: term },
+                  { topSkills: term },
+                  { role: term },
+                  { companyName: term },
+                  { location: term }
+                ],
+              }));
+          }
+
+        const items = await Job.find(filters)
+        .skip(skip)
+        .limit(parseInt(limit))
+
+        const total = await Job.countDocuments(filters);
+        const hasMore = (page * limit) < total;
+
+        // const items = await Job.find().skip(skip).limit(limit);
+        // const nextItems = await Job.find().skip(skip + limit).limit(1);
+
+        // const hasMore = nextItems.length > 0;
+        
+        res.status(StatusCodes.OK).json({ msg: 'here are the jobs requested', jobs: items, hasMore })
+    } catch (error) {
+        res.status(StatusCodes.BAD_REQUEST).json({ msg: 'Server Error!!!' })
+    }
 }
 
 export const createJob = async (req, res) => {
