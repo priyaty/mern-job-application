@@ -1,7 +1,7 @@
-import { useEffect, useReducer } from "react";
+import { RefObject, useEffect, useReducer } from "react";
 import { searchFieldInitialState, searchFieldReducer } from "./SearchField.state";
 
-export const useSearchField = (showResetButton?: boolean, showSearchButton?: boolean, handleOnChange?: Function) => {
+export const useSearchField = (showResetButton?: boolean, showSearchButton?: boolean, handleOnChange?: Function, inputRef?: RefObject<HTMLInputElement>, handleOnKeyDown?: (e: React.KeyboardEvent<HTMLInputElement>) => void) => {
 
     const [ state, dispatch ] = useReducer(searchFieldReducer, searchFieldInitialState);
     const { searchButtonHidden, searchButtonHiddenCss, isSearchDisabled, resetButtonHidden, resetButtonHiddenCss } = state;
@@ -9,7 +9,19 @@ export const useSearchField = (showResetButton?: boolean, showSearchButton?: boo
     const handleOnInput = (e: React.ChangeEvent<HTMLInputElement>) => {
       handleOnChange && handleOnChange(e);
   
-      dispatch({ type: 'set-search-button-disabled', payload: e.target.value.trim().length < 1 })
+      // dispatch({ type: 'set-search-button-disabled', payload: e.target.value.trim().length < 1 })
+    }
+    
+    const OnEnterKeyDownHandler = (e: React.KeyboardEvent<HTMLInputElement>) => {
+      console.log(e.key);
+      if(e.key === 'Enter') {
+        handleOnKeyDown && handleOnKeyDown(e);
+        if(inputRef){
+          if(inputRef.current){
+            inputRef.current.blur();
+          }
+        }
+      }
     }
   
     useEffect(() => {
@@ -54,6 +66,7 @@ export const useSearchField = (showResetButton?: boolean, showSearchButton?: boo
         resetButtonHiddenCss,
         searchButtonHidden,
         searchButtonHiddenCss,
-        isSearchDisabled
+        isSearchDisabled,
+        OnEnterKeyDownHandler
     }
 }

@@ -2,7 +2,7 @@ import { RefObject, useEffect, useReducer, useRef, useState } from "react";
 import { filterDropdownInitialState, filterDropdownReducer } from "./FilterDropdown.state";
 import useOutsideClick from "@/hook/useOutsideClick";
 
-export const useFilterDropdown = (dropdownRef: RefObject<HTMLDivElement>, listWrapperRef: RefObject<HTMLDivElement>, handleSelectedSet: Function, handleSetFilters: Function, id: string, isClearAll?: boolean, isDropdownClosed?: boolean) => {
+export const useFilterDropdown = (dropdownRef: RefObject<HTMLDivElement>, listWrapperRef: RefObject<HTMLDivElement>, handleSelectedSet: Function, id: string, isClearAll?: boolean, isDropdownClosed?: boolean) => {
     const hasMounted = useRef(false);
     
     const [ state, dispatch ] = useReducer(filterDropdownReducer, filterDropdownInitialState);
@@ -50,7 +50,7 @@ export const useFilterDropdown = (dropdownRef: RefObject<HTMLDivElement>, listWr
 
     useEffect(() => {
       if (!hasMounted.current) {
-        handleSetFilters(id)
+        // handleSetFilters(id)
         hasMounted.current = true;
       }
 

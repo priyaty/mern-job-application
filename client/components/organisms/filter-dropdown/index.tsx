@@ -10,7 +10,7 @@ const FilterDropdownComponent: React.FC<FilterDropdownProps> = ({
   data,
   filterName,
   handleSelectedSet,
-  handleSetFilters,
+  // handleSetFilters,
   isClearAll,
   isDropdownClosed,
   id,
@@ -27,7 +27,6 @@ const FilterDropdownComponent: React.FC<FilterDropdownProps> = ({
     dropdownRef,
     listWrapperRef,
     handleSelectedSet,
-    handleSetFilters,
     id,
     isClearAll,
     isDropdownClosed

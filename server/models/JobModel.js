@@ -33,4 +33,24 @@ const JobSchema = new mongoose.Schema({
     }
 }, { timestamps: true });
 
+JobSchema.index({ companyName: 1 });
+JobSchema.index({ role: 1 });
+JobSchema.index({ location: 1 });
+JobSchema.index({ locationType: 1 });
+JobSchema.index({ employmentType: 1 });
+JobSchema.index({ topSkills: 1 });
+JobSchema.index({ seniorityLevel: 1 });
+JobSchema.index({ salary: 1 });
+
+JobSchema.index({
+  companyName: "text",
+  role: "text",
+  location: "text",
+  locationType: "text",
+  employmentType: "text",
+  topSkills: "text",
+  seniorityLevel: "text",
+  salary: "text",
+});
+
 export default mongoose.model('Job', JobSchema)

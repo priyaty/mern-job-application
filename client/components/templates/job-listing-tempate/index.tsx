@@ -28,21 +28,24 @@ const JobListingTemplate = () => {
 
   const {
     isLoading,
-    filteredData,
+    data,
+    // filteredData,
     handleOnKeyStroke,
     handleFilteredItems,
-    setFiltersObject,
+    // setFiltersObject,
     isResultsFound,
     clearSearch,
     handleSearch,
-    searchQueryValue,
+    // searchQueryValue,
     resetFilters,
-    disableSearch,
+    // disableSearch,
     handleSearchOnEnterPress,
     handleMoreFilterToggle,
     toggleMoreFilters,
     hasMore,
-    loadMoreCards
+    loadMoreCards,
+    showClearSearchField,
+    jobFilters
   } = useJobListingTemplate(loader, mainFiltersRef);
 
   return (
@@ -53,15 +56,16 @@ const JobListingTemplate = () => {
           <div className={classNames(`${styles["filters-group"]} ${toggleMoreFilters ? styles['is-open'] : ""}`)}>
             <div className={styles['primary-filter']}>
               <SearchField
-                ariaLabel="Search for keyword"
+                ariaLabel="Search for company name / job title"
                 handleOnChange={handleOnKeyStroke}
-                value={searchQueryValue}
+                value={jobFilters.searchQuery as string}
                 handleOnKeyDown={handleSearchOnEnterPress}
                 showSearchButton={!toggleMoreFilters}
                 handleSearchClick={handleSearch}
                 className={styles['search-field']}
                 handleResetFilteredData={clearSearch}
-                showResetButton={filteredData.length === 0 && !toggleMoreFilters}
+                // showResetButton={(filteredData.length === 0 && !toggleMoreFilters) || showClearSearchField}
+                showResetButton={(data.length === 0 && !toggleMoreFilters) || showClearSearchField}
               />
               <IconButton className={styles['more-filters-button']} icon="filters" handleClick={handleMoreFilterToggle} ariaLabel={`Click to ${toggleMoreFilters ? 'close' : 'open'} more Filters`} />
             </div>
@@ -69,55 +73,55 @@ const JobListingTemplate = () => {
             <div className={styles['main-filters-area']} ref={mainFiltersRef}>
               <div className={styles["filters"]}>
                 <FilterDropdown
-                  id="employment-type"
+                  id="employmentType"
                   data={employementType}
                   filterName={"Employement Type"}
                   handleSelectedSet={handleFilteredItems}
-                  handleSetFilters={setFiltersObject}
+                  // handleSetFilters={setFiltersObject}
                   isClearAll={resetFilters}
                   isDropdownClosed={!toggleMoreFilters}
                 />
                 <FilterDropdown
-                  id="location-type"
+                  id="locationType"
                   data={jobLocationType}
                   filterName={"Location Type"}
                   handleSelectedSet={handleFilteredItems}
-                  handleSetFilters={setFiltersObject}
+                  // handleSetFilters={setFiltersObject}
                   isClearAll={resetFilters}
                   isDropdownClosed={!toggleMoreFilters}
                 />
                 <FilterDropdown
-                  id="seniority-level"
+                  id="seniorityLevel"
                   data={jobSeniorityLevel}
                   filterName={"Seniority"}
                   handleSelectedSet={handleFilteredItems}
-                  handleSetFilters={setFiltersObject}
+                  // handleSetFilters={setFiltersObject}
                   isClearAll={resetFilters}
                   isDropdownClosed={!toggleMoreFilters}
                 />
                 <FilterDropdown
-                  id="top-skills"
+                  id="topSkills"
                   data={topSkills}
                   filterName={"Skills"}
                   handleSelectedSet={handleFilteredItems}
-                  handleSetFilters={setFiltersObject}
+                  // handleSetFilters={setFiltersObject}
                   isClearAll={resetFilters}
                   isDropdownClosed={!toggleMoreFilters}
                 />
               </div>
               <div className={styles['filter-cta-group']}>
-                <Button className={styles['filter-cta']} buttonCopy="Search" onClick={handleSearch} disabled={disableSearch} />
-                <Button className={styles['filter-cta']} buttonCopy="Clear Search" onClick={clearSearch} disabled={disableSearch} />
+                <Button className={styles['filter-cta']} buttonCopy="Search" onClick={handleSearch} />
+                <Button className={styles['filter-cta']} buttonCopy="Clear Search" onClick={clearSearch} />
               </div>
             </div>
           </div>
 
-          <p className={styles['results-copy']}>Results Displayed: <b>{filteredData.length}</b></p>
+          <p className={styles['results-copy']}>Results Displayed: <b>{data.length}</b></p>
 
           {isResultsFound && (
             <ul className={styles.list}>
               {!isLoading &&
-                filteredData.map((item, index) => (
+                data.map((item, index) => (
                   <li key={item._id} className={styles["list-item"]}>
                     <JobCard
                       className={styles["card"]}
