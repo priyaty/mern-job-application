@@ -19,4 +19,5 @@ export interface JobCardProps {
     className?: string;
     data: JobCardDataProps;
     index?: number;
+    handleJobApply?: () => void;
 }

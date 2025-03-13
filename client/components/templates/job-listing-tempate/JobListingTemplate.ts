@@ -5,9 +5,9 @@ import { jobListingInitialState, jobListingReducer } from "./JobListingTemplate.
 import { baseURL } from "@/utils/constant";
 import axios from "axios";
 
-export const useJobListingTemplate = (mainFilterRef: RefObject<HTMLDivElement>) => {
+export const useJobListingTemplate = (loader: RefObject<HTMLDivElement>, mainFilterRef: RefObject<HTMLDivElement>) => {
   const [state, dispatch] = useReducer(jobListingReducer, jobListingInitialState);
-  const { data, filteredData, isLoading, jobFilters, isResultsFound, searchQueryValue, resetFilters, disableSearch, toggleMoreFilters, defaultHeight } = state;
+  const { data, filteredData, isLoading, jobFilters, isResultsFound, searchQueryValue, resetFilters, disableSearch, toggleMoreFilters, defaultHeight, page, hasMore } = state;
 
   const clearSearch = useCallback(() => {
     // reset the filters
@@ -176,25 +176,35 @@ export const useJobListingTemplate = (mainFilterRef: RefObject<HTMLDivElement>) 
     dispatch({ type: 'toggle-more-filters', payload: !toggleMoreFilters })
   }
 
+  const loadMoreCards = () => {
+    dispatch({ type: 'set-page', payload: page + 1 })
+  }
+
   useEffect(() => {
-    axios.get(`${baseURL}/api/v1/jobs/`)
-    .then(response => {
-      const jobsDataReceived = response.data.jobs;
+    if(hasMore) {
+      axios.get(`${baseURL}/api/v1/jobs?page=${page}`)
+      .then(response => {
+        const jobsDataReceived = response.data.jobs;
+        const isMore = response.data.hasMore;
+  
+        dispatch({ type: 'set-data', payload: [...data, ...jobsDataReceived] })
+        dispatch({ type: 'set-filtered-data', payload: [...filteredData, ...jobsDataReceived] });
+        dispatch({ type: 'set-has-more', payload: isMore });
 
-      dispatch({ type: 'set-data', payload: jobsDataReceived })
-      dispatch({ type: 'set-filtered-data', payload: jobsDataReceived })
-    })
-    .catch(error => {
-      console.log('fetch error', error)
-    })
-    .finally(() => {
-      dispatch({ type: 'set-is-loading', payload: false })
-    });
+        console.log(isMore)
+      })
+      .catch(error => {
+        console.log('fetch error', error)
+      })
+      .finally(() => {
+        dispatch({ type: 'set-is-loading', payload: false })
+      });
+    }
 
-      if(mainFilterRef.current){
-        dispatch({ type: 'set-default-filter-height', payload: mainFilterRef.current.scrollHeight })
-      }
-  }, []);
+    if(mainFilterRef.current){
+      dispatch({ type: 'set-default-filter-height', payload: mainFilterRef.current.scrollHeight })
+    }
+  }, [page]);
 
   useEffect(() => {
     if(searchQueryValue.length > 0){
@@ -218,7 +228,19 @@ export const useJobListingTemplate = (mainFilterRef: RefObject<HTMLDivElement>) 
         mainFilterRef.current.style.height = 0+'px';
       }
     } 
-  }, [toggleMoreFilters])
+  }, [toggleMoreFilters]);
+
+  // useEffect(() => {
+  //   const observer = new IntersectionObserver(enteries => {
+  //     if(enteries[0].isIntersecting && hasMore) {
+  //       dispatch({ type: 'set-page', payload: page + 1 })
+  //     }
+  //   }, { threshold: 1 });
+
+  //   if(loader.current) observer.observe(loader.current);
+
+  //   return () => observer.disconnect();
+  // }, [hasMore])
 
   return {
     isLoading,
@@ -234,6 +256,8 @@ export const useJobListingTemplate = (mainFilterRef: RefObject<HTMLDivElement>) 
     disableSearch,
     handleSearchOnEnterPress,
     handleMoreFilterToggle,
-    toggleMoreFilters
+    toggleMoreFilters,
+    hasMore,
+    loadMoreCards
   };
 };

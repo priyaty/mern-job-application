@@ -1,13 +1,13 @@
 import { GenericObjectType } from "@/types/generic.types";
-import { MutableRefObject, useEffect, useState } from "react";
-import { FormDataProps } from ".";
+import { MutableRefObject, useEffect, useRef, useState } from "react";
+import { FormDataProps, formDataStructure } from ".";
 import { alphebetsRegEx, salaryRegEx } from "@/utils/regex";
 
 export const useAddJobTemplate = (
-  formDataRef: MutableRefObject<FormDataProps>,
   handleSubmit: (data: FormDataProps) => void,
   errors?: GenericObjectType[]
 ) => {
+  const formDataRef = useRef<FormDataProps>(formDataStructure);
 
   //form states
   const [invalidFields, setInvalidFields] = useState<string[]>([]);
@@ -47,56 +47,64 @@ export const useAddJobTemplate = (
     let isError: boolean = false;
     let invalidFieldsArr = [...invalidFields];
 
-    for (const key in jobData) {
-      const keyIndex = invalidFieldsArr.indexOf(key);
-      if (key !== "topSkills") {
-        if (jobData[key] === null) {
-          isError = isError || true;
+    if(Object.keys(jobData).length === 0) {
+      isError = true;
 
-          if (!invalidFields.includes(key)) {
-            invalidFieldsArr.push(key);
-          }
-        } else {
-          if (key === "salary") {
-            if (salaryRegEx.test(jobData["salary"] as string)) {
-              isError = isError || false;
+      for(const key in formDataStructure) {
+        invalidFieldsArr.push(key);
+      }
+    }else {
+      for (const key in jobData) {
+        const keyIndex = invalidFieldsArr.indexOf(key);
+        if (key !== "topSkills") {
+          if (jobData[key] === null) {
+            isError = isError || true;
 
-              if (keyIndex > -1) {
-                invalidFieldsArr.splice(keyIndex, 1);
-              }
-            } else {
-              isError = isError || true;
-
-              if (!invalidFields.includes(key)) {
-                invalidFieldsArr.push(key);
-              }
+            if (!invalidFields.includes(key)) {
+              invalidFieldsArr.push(key);
             }
           } else {
-            if (alphebetsRegEx.test(jobData[key] as string)) {
-              isError = isError || false;
+            if (key === "salary") {
+              if (salaryRegEx.test(jobData["salary"] as string)) {
+                isError = isError || false;
 
-              if (keyIndex > -1) {
-                invalidFieldsArr.splice(keyIndex, 1);
+                if (keyIndex > -1) {
+                  invalidFieldsArr.splice(keyIndex, 1);
+                }
+              } else {
+                isError = isError || true;
+
+                if (!invalidFields.includes(key)) {
+                  invalidFieldsArr.push(key);
+                }
               }
             } else {
-              isError = isError || true;
+              if (alphebetsRegEx.test(jobData[key] as string)) {
+                isError = isError || false;
 
-              if (!invalidFields.includes(key)) {
-                invalidFieldsArr.push(key);
+                if (keyIndex > -1) {
+                  invalidFieldsArr.splice(keyIndex, 1);
+                }
+              } else {
+                isError = isError || true;
+
+                if (!invalidFields.includes(key)) {
+                  invalidFieldsArr.push(key);
+                }
               }
             }
           }
-        }
-      } else {
-        if (jobData["topSkills"]!.length === 0) {
-          isError = isError || true;
-          if (!invalidFields.includes(key)) {
-            invalidFieldsArr.push(key);
-          }
         } else {
-          isError = isError || false;
-          if (keyIndex > -1) {
-            invalidFieldsArr.splice(keyIndex, 1);
+          if (jobData["topSkills"]!.length === 0) {
+            isError = isError || true;
+            if (!invalidFields.includes(key)) {
+              invalidFieldsArr.push(key);
+            }
+          } else {
+            isError = isError || false;
+            if (keyIndex > -1) {
+              invalidFieldsArr.splice(keyIndex, 1);
+            }
           }
         }
       }
@@ -111,6 +119,8 @@ export const useAddJobTemplate = (
       clearFieldTimeout = setTimeout(() => {
         setResetFields(false);
         clearTimeout(clearFieldTimeout);
+        formDataRef.current = {};
+        formDataRef.current = {...formDataStructure};
       }, 10);
     }
   };
@@ -132,6 +142,12 @@ export const useAddJobTemplate = (
       setFieldErrorMessages(errorMessagesObject);
     }
   }, [errors]);
+
+  useEffect(() => {
+    return () => {
+      formDataRef.current = {}
+    }
+  }, [])
 
   return {
     invalidFields,

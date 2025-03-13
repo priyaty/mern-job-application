@@ -8,14 +8,14 @@ const seniorityLevelOptions: GenericObjectType = {
 }
 
 const locationTypeOptions: GenericObjectType = {
-    'remote': 'Remote',
+    'on-site': 'On Site',
     'hybrid': 'Hybrid',
-    'on-site': 'On Site'
+    'remote': 'Remote'
 }
 
 const employmentTypeOptions: GenericObjectType = {
-    'part-time': 'Part Time',
     'full-time': 'Full time',
+    'part-time': 'Part Time',
     'contract': 'Contract',
     'freelance': 'Freelance'
 }

@@ -11,7 +11,7 @@ import { useJobCard } from './JobCard';
 import { employementType, jobLocationType, jobSeniorityLevel } from '@/components/templates/job-listing-tempate/JobListingTemplate.data';
 import { useAuth } from '@/context/authContext';
 
-const JobCard: React.FC<JobCardProps> = ({ className, data, index }) => {
+const JobCard: React.FC<JobCardProps> = ({ className, data, index, handleJobApply }) => {
 
     const { _id, companyName, role, datePosted, location, locationType, employmentType, topSkills, seniorityLevel, salary } = data;
 
@@ -19,9 +19,9 @@ const JobCard: React.FC<JobCardProps> = ({ className, data, index }) => {
 
     const { user } = useAuth();
 
-    const handleJobApply = () => {
-        alert('Thank you for applying for the job')
-    }
+    // const handleJobApply = () => {
+    //     alert('Thank you for applying for the job')
+    // }
 
   return (
     <>

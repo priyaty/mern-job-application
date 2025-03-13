@@ -25,7 +25,7 @@ interface AddJobTemplateProps {
   response: any;
 }
 
-const formDataStructure: FormDataProps = {
+export const formDataStructure: FormDataProps = {
   companyName: null,
   employmentType: null,
   locationType: null,
@@ -40,7 +40,6 @@ const AddJobTemplate: React.FC<AddJobTemplateProps> = ({
   handleSubmit,
   response,
 }) => {
-  const formDataRef = useRef<FormDataProps>(formDataStructure);
   const { status, message, errors } = response;
 
   const {
@@ -50,7 +49,7 @@ const AddJobTemplate: React.FC<AddJobTemplateProps> = ({
     onChangeHandler,
     handleSelectedRadioValue,
     addJobHandler
-  } = useAddJobTemplate(formDataRef, handleSubmit, errors);
+  } = useAddJobTemplate(handleSubmit, errors);
 
   return (
     <div className={`content-wrapper`}>

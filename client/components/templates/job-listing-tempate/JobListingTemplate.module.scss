@@ -53,6 +53,12 @@
     }
 }
 
+.load-more-cta-wrapper {
+    text-align: center;
+    grid-column: 1/-1;
+    margin-top: 40px;
+}
+
 .filters{
     display: flex;
     align-items: baseline;

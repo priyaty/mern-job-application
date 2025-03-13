@@ -4,9 +4,23 @@ import Job from "../models/JobModel.js";
 // import { nanoid } from 'nanoid';
 
 export const getJobs = async (req, res) => {
-    // res.status(200).json({ msg: 'here are all the jobs', jobs })
-    const jobs = await Job.find({});
-    res.status(200).json({ msg: 'all the jobs', jobs })
+    // const jobs = await Job.find({});
+    // res.status(200).json({ msg: 'all the jobs', jobs })
+
+    try {
+        const page = parseInt(req.query.page) || 1;
+        const limit = 4;
+        const skip = (page - 1) * limit;
+
+        const items = await Job.find().skip(skip).limit(limit);
+        const nextItems = await Job.find().skip(skip + limit).limit(1);
+
+        const hasMore = nextItems.length > 0;
+        
+        res.status(StatusCodes.OK).json({ msg: 'here are the jobs requested', jobs: items, hasMore })
+    } catch (error) {
+        res.status(StatusCodes.BAD_REQUEST).json({ msg: 'Server Error!!!' })
+    }
 }
 
 export const createJob = async (req, res) => {
