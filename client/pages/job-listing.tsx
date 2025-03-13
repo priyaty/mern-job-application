@@ -1,15 +1,21 @@
-import { PageTransition } from '@/components/layouts/page-transition'
-import JobListingTemplate from '@/components/templates/job-listing-tempate'
-import React from 'react'
+import { PageTransition } from "@/components/layouts/page-transition";
+import JobListingTemplate from "@/components/templates/job-listing-tempate";
+import Head from "next/head";
+import React from "react";
 
 // TODO: Filter for the skills as well
 
 const JobListing = () => {
   return (
-    <PageTransition>
-      <JobListingTemplate />
-    </PageTransition>
-  )
-}
+    <>
+      <Head>
+        <title>Job Listing page</title>
+      </Head>
+      <PageTransition>
+        <JobListingTemplate />
+      </PageTransition>
+    </>
+  );
+};
 
-export default JobListing
+export default JobListing;

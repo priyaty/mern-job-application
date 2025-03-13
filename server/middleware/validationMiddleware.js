@@ -52,3 +52,21 @@ export const validateJobInput = withValidationErrors([
     body('seniorityLevel').trim().notEmpty().withMessage('Seniority is required'),
     body('employmentType').trim().notEmpty().withMessage('Employment Type is required'),
 ])
+
+export const validatePasswordChangeInput = withValidationErrors([
+    body('currentPassword').notEmpty().withMessage('Please provide your current password'),
+    body('newPassword').custom((newPasswordValue, { req }) => {
+
+        const request = req.body;
+
+        if(newPasswordValue.length === 0) {
+            throw new Error('Please provide your new password')
+        }else if(newPasswordValue === request.currentPassword){
+            throw new Error('New password cannot be the same current password')
+        }else if(newPasswordValue.length < 8){
+            throw new Error('Password should be at least 8 characters long.')
+        }
+        return true;
+    }),
+    body('confirmPassword').notEmpty().withMessage('Please confirm your new password')
+])

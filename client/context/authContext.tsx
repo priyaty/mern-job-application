@@ -71,7 +71,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             const response = await axios.post(`${baseURL}/api/v1/user/login`, loginData);
             const responseData = response.data;
 
-            setUser(responseData.userData);
+            setUser(responseData.data.userData);
+            setUserProfileData(responseData.data.profileData)
             
             setLoginError(null);
             
