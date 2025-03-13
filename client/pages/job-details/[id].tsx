@@ -6,6 +6,7 @@ import { JobDetailTemplate } from "@/components/templates/job-detail-template";
 import axios, { AxiosError } from "axios";
 import { baseURL } from "@/utils/constant";
 import { GenericObjectType } from "@/types/generic.types";
+import { PageTransition } from "@/components/layouts/page-transition";
 
 const JobDetails = () => {
   const router = useRouter();
@@ -78,7 +79,11 @@ const JobDetails = () => {
     }
   }
 
-  return <JobDetailTemplate id={jobId} handleUpdatedJob={handleJobData} response={requestStatus} handleDeleteJob={handleJobDelete}/>;
+  return (
+    <PageTransition>
+      <JobDetailTemplate id={jobId} handleUpdatedJob={handleJobData} response={requestStatus} handleDeleteJob={handleJobDelete}/>;
+    </PageTransition>
+  )
 };
 
 // export default withAuth(JobDetails, ['admin']);

@@ -1,5 +1,4 @@
 import { JobCardDataProps } from "@/components/organisms/job-card/JobCard.types";
-import { fetchData } from "@/utils/fetch-data";
 import { kebabToCamelCase, normalizeSpaces } from "@/utils/functions";
 import { RefObject, useCallback, useEffect, useReducer } from "react";
 import { jobListingInitialState, jobListingReducer } from "./JobListingTemplate.state";
@@ -11,8 +10,6 @@ export const useJobListingTemplate = (mainFilterRef: RefObject<HTMLDivElement>) 
   const { data, filteredData, isLoading, jobFilters, isResultsFound, searchQueryValue, resetFilters, disableSearch, toggleMoreFilters, defaultHeight } = state;
 
   const clearSearch = useCallback(() => {
-    let timeout;
-
     // reset the filters
     const jobFilterArr = {...jobFilters};
     for(let key in jobFilterArr){
@@ -27,8 +24,7 @@ export const useJobListingTemplate = (mainFilterRef: RefObject<HTMLDivElement>) 
     dispatch({ type: 'set-results-found', payload: true })
     dispatch({ type: 'reset-filters', payload: true })
 
-    clearTimeout(timeout)
-    timeout = setTimeout(() => {
+    setTimeout(() => {
       dispatch({ type: 'reset-filters', payload: false })
     }, 10)
 

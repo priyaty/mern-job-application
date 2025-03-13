@@ -2,8 +2,10 @@ import React from 'react';
 import { useRouter } from 'next/router';
 import withAuth from '../../hoc/withAuth'
 import ProfileTemplate from '@/components/templates/profile-template'
+import { PageTransition } from '@/components/layouts/page-transition';
 
 // display only for logged in users
+// NOTE: Please add a loader
 
 const UserProfile = () => {
   const router = useRouter();
@@ -11,7 +13,11 @@ const UserProfile = () => {
 
   return (
     <>
-      {id && <ProfileTemplate id={id} />}
+      {id && 
+      <PageTransition>
+        <ProfileTemplate id={id} />
+      </PageTransition>
+      }
     </>
   )
 }

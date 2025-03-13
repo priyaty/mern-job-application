@@ -1,5 +1,6 @@
 // for admin only
 
+import { PageTransition } from '@/components/layouts/page-transition';
 import AddJobTemplate from '@/components/templates/add-job-template';
 import { GenericObjectType } from '@/types/generic.types';
 import { baseURL } from '@/utils/constant';
@@ -59,7 +60,9 @@ const JobAdd = () => {
         <Head>
             <title>Add job</title>
         </Head>
-        <AddJobTemplate handleSubmit={handleSubmitJob} response={requestStatus} />
+        <PageTransition>
+          <AddJobTemplate handleSubmit={handleSubmitJob} response={requestStatus} />
+        </PageTransition>
     </>
   )
 }

@@ -1,3 +1,4 @@
+import { PageTransition } from '@/components/layouts/page-transition';
 import LoginTemplate from '@/components/templates/login-template'
 import { useAuth } from '@/context/authContext';
 import Head from 'next/head'
@@ -18,7 +19,9 @@ const Login = () => {
       <Head>
         <title>Login page</title>
       </Head>
-      <LoginTemplate handleSubmit={login} response={loginErrorStatus} />
+      <PageTransition>
+        <LoginTemplate handleSubmit={login} response={loginErrorStatus} />
+      </PageTransition>
     </>
   )
 }

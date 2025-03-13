@@ -1,3 +1,4 @@
+import { PageTransition } from '@/components/layouts/page-transition'
 import JobListingTemplate from '@/components/templates/job-listing-tempate'
 import React from 'react'
 
@@ -5,9 +6,9 @@ import React from 'react'
 
 const JobListing = () => {
   return (
-    <div>
+    <PageTransition>
       <JobListingTemplate />
-    </div>
+    </PageTransition>
   )
 }
 
