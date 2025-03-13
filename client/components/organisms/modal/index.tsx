@@ -24,12 +24,11 @@ export const Modal: React.FC<ModalProps> = ({
     const [ isVisible, setIsVisible ] = useState(false);
     
     useEffect(() => {
-        let timer: NodeJS.Timeout;
+        const timer = setTimeout(() => {
+          setIsVisible(true);
+        }, 1);
 
-        timer = setTimeout(() => {
-            setIsVisible(true);
-            clearTimeout(timer);
-        }, 1)
+        return () => clearTimeout(timer);
 
     }, [])
 

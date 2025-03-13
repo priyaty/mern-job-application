@@ -6,6 +6,7 @@ import React, { useState } from 'react'
 import CryptoJS from 'crypto-js';
 import { GenericObjectType } from '@/types/generic.types'
 import { useRouter } from 'next/router'
+import { PageTransition } from '@/components/layouts/page-transition'
 
 const Register = () => {
   const [ requestStatus, setRequestStatus ] = useState<{
@@ -64,7 +65,9 @@ const Register = () => {
       <Head>
         <title>Register page</title>
       </Head>
-      <RegisterTemplate handleSubmit={handleRegisterData} response={requestStatus} />
+      <PageTransition>
+        <RegisterTemplate handleSubmit={handleRegisterData} response={requestStatus} />
+      </PageTransition>
     </>
   )
 }

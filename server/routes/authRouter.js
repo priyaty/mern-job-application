@@ -1,8 +1,8 @@
 import { Router } from "express";
 import { register, login, logout } from "../controllers/authController.js";
-import { validateRegisterInput, validateUpdateUser } from "../middleware/validationMiddleware.js";
+import { validatePasswordChangeInput, validateRegisterInput, validateUpdateUser } from "../middleware/validationMiddleware.js";
 import { decryptRequestBody } from "../middleware/decryptionMiddleware.js";
-import { deleteUser, getCurrentUser, updateUser } from "../controllers/userController.js";
+import { changePassword, deleteUser, getCurrentUser, updateUser } from "../controllers/userController.js";
 
 const router = Router();
 
@@ -13,5 +13,7 @@ router.route('/logout').post(logout);
 router.route('/user-profile/:id').get(getCurrentUser);
 router.route('/update-user/:id').put(validateUpdateUser, updateUser);
 router.route('/delete-user/:id').delete(deleteUser);
+router.route('/change-password/:id').put(decryptRequestBody, validatePasswordChangeInput, changePassword)
+// router.route('/change-password/:id').put(decryptRequestBody, changePassword)
 
 export default router;

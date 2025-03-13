@@ -64,11 +64,26 @@ export const login = async (req, res) => {
     });
 
     console.log("🚀 Cookie Set:", res.getHeaders()["set-cookie"]);
+
+    const userWithoutPassword = user.toJSON();
+
+    const profileDataToSend = {
+        id: userWithoutPassword._id,
+        firstName: userWithoutPassword.firstName,
+        lastName: userWithoutPassword.lastName,
+        email: userWithoutPassword.email,
+        location: userWithoutPassword.location,
+        role: userWithoutPassword.role,
+        aboutMe: userWithoutPassword.aboutMe
+    }
     
-    res.status(StatusCodes.OK).json({ msg: 'user logged in successfully', userData: {
-        id: user._id,
-        userType: user.userType,
-    } })
+    res.status(StatusCodes.OK).json({ msg: 'user logged in successfully', data: {
+        userData: {
+            id: user._id,
+            userType: user.userType,
+        },
+        profileData: profileDataToSend
+    }})
 }
 
 export const logout = (req, res) => {

@@ -1,10 +1,9 @@
 import { StatusCodes } from "http-status-codes";
 import User from "../models/UserModel.js"
+import { hashPassword } from "../utils/passwordUtils.js";
 
 export const getCurrentUser = async (req, res) => {
     const user = await User.findOne({ _id: req.params.id });
-
-    console.log('USER COOKIE',req.cookies)
 
     if(user){
         const userWithoutPassword = user.toJSON();
@@ -57,4 +56,21 @@ export const deleteUser = async (req, res) => {
         res.status(StatusCodes.NOT_FOUND).json({ msg: 'user not found' });
     }
 
+}
+
+export const changePassword = async (req, res) => {
+
+    const userId = req.params.id;
+    
+    try {
+        const hashedPassword = await hashPassword(req.body.confirmPassword);
+
+        const user = await User.findOneAndUpdate({ _id: userId }, {
+            password: hashedPassword
+        }, { new: true });
+        
+        res.status(StatusCodes.OK).json({ msg: 'New Password Updated Successfully!!!' })
+    }catch (error) {
+        res.status(StatusCodes.BAD_GATEWAY).json({ msg: 'User Not found' });
+    }
 }
