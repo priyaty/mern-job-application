@@ -8,4 +8,5 @@ export interface SearchFieldProps {
   handleSearchClick?: () => void;
   handleResetFilteredData?: () => void;
   showResetButton?: boolean;
+  disableSearchButton?: boolean
 }

@@ -41,8 +41,8 @@ const JobListingTemplate = () => {
     toggleMoreFilters,
     hasMore,
     loadMoreCards,
-    showClearSearchField,
-    jobFilters
+    jobFilters,
+    disableSearch
   } = useJobListingTemplate(loader, mainFiltersRef);
 
   return (
@@ -61,7 +61,8 @@ const JobListingTemplate = () => {
                 handleSearchClick={handleSearch}
                 className={styles['search-field']}
                 handleResetFilteredData={clearSearch}
-                showResetButton={(data.length === 0 && !toggleMoreFilters) || showClearSearchField}
+                showResetButton={jobFilters.searchQuery.length > 0 && !toggleMoreFilters && !disableSearch}
+                disableSearchButton={disableSearch}
               />
               <IconButton className={styles['more-filters-button']} icon="filters" handleClick={handleMoreFilterToggle} ariaLabel={`Click to ${toggleMoreFilters ? 'close' : 'open'} more Filters`} />
             </div>
@@ -102,8 +103,8 @@ const JobListingTemplate = () => {
                 />
               </div>
               <div className={styles['filter-cta-group']}>
-                <Button className={styles['filter-cta']} buttonCopy="Search" onClick={handleSearch} />
-                <Button className={styles['filter-cta']} buttonCopy="Clear Search" onClick={clearSearch} />
+                <Button className={styles['filter-cta']} buttonCopy="Search" onClick={handleSearch} disabled={disableSearch} />
+                <Button className={styles['filter-cta']} buttonCopy="Clear Search" onClick={clearSearch} disabled={disableSearch} />
               </div>
             </div>
           </div>

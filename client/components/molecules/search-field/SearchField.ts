@@ -4,12 +4,10 @@ import { searchFieldInitialState, searchFieldReducer } from "./SearchField.state
 export const useSearchField = (showResetButton?: boolean, showSearchButton?: boolean, handleOnChange?: Function, inputRef?: RefObject<HTMLInputElement>, handleOnKeyDown?: (e: React.KeyboardEvent<HTMLInputElement>) => void) => {
 
     const [ state, dispatch ] = useReducer(searchFieldReducer, searchFieldInitialState);
-    const { searchButtonHidden, searchButtonHiddenCss, isSearchDisabled, resetButtonHidden, resetButtonHiddenCss } = state;
+    const { searchButtonHidden, searchButtonHiddenCss, resetButtonHidden, resetButtonHiddenCss } = state;
   
     const handleOnInput = (e: React.ChangeEvent<HTMLInputElement>) => {
       handleOnChange && handleOnChange(e);
-  
-      // dispatch({ type: 'set-search-button-disabled', payload: e.target.value.trim().length < 1 })
     }
     
     const OnEnterKeyDownHandler = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -65,7 +63,6 @@ export const useSearchField = (showResetButton?: boolean, showSearchButton?: boo
         resetButtonHiddenCss,
         searchButtonHidden,
         searchButtonHiddenCss,
-        isSearchDisabled,
         OnEnterKeyDownHandler
     }
 }

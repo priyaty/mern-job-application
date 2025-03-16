@@ -16,6 +16,7 @@ const SearchField: React.FC<SearchFieldProps> = ({
   handleSearchClick,
   handleResetFilteredData,
   showResetButton,
+  disableSearchButton
 }) => {
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -25,7 +26,6 @@ const SearchField: React.FC<SearchFieldProps> = ({
     resetButtonHiddenCss,
     searchButtonHidden,
     searchButtonHiddenCss,
-    isSearchDisabled,
     OnEnterKeyDownHandler
   } = useSearchField(showResetButton, showSearchButton, handleOnChange, inputRef, handleOnKeyDown);
 
@@ -69,7 +69,7 @@ const SearchField: React.FC<SearchFieldProps> = ({
               searchButtonHiddenCss ? styles["is-hidden"] : ""
             }`
           )}
-          disabled={isSearchDisabled}
+          disabled={disableSearchButton}
         />
       )}
     </div>
