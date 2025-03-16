@@ -1,5 +1,4 @@
 import { GetServerSidePropsContext } from 'next';
-import { parse } from 'cookie';
 
 type TokenResponse = {
   isTokenValid: boolean;

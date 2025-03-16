@@ -16,7 +16,6 @@ const JobListing: React.FC<JobListingProps> = ({ isTokenValid } ) => {
 
   const { setTokenValidity } = useAuth();
 
-  
   useEffect(() => {
     setTokenValidity(isTokenValid)
   }, [])

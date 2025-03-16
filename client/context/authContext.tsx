@@ -4,7 +4,7 @@
 // this does no protect the routes from access
 // it only provides the contexts mentioned
 // for protecting the route, use the hoc
-import React, { createContext, ReactNode, useCallback, useContext, useEffect, useState } from 'react';
+import React, { createContext, ReactNode, useContext, useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { baseURL } from '@/utils/constant';
 import { GenericObjectType } from '@/types/generic.types';
