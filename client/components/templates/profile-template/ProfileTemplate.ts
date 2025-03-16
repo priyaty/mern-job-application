@@ -3,7 +3,6 @@ import { GenericObjectType } from "@/types/generic.types";
 import { baseURL } from "@/utils/constant";
 import axios from "axios";
 import { useEffect, useState } from "react";
-// import { getDataSingleUserData } from "./ProfileTemplate.server";
 
 export const useProfileTemplate = (id: string) => {
   const [user, setUser] = useState<GenericObjectType | null>(null);
@@ -27,34 +26,21 @@ export const useProfileTemplate = (id: string) => {
   // }
 
   const handleSubmit = async () => {
-    // axios
-    //   .put(`${baseURL}/api/v1/user/update-user/${id}`, newData, {
-    //     withCredentials: true,
-    //   })
-    // .then((response) => {
-    //   setSuccessState(response.data.msg);
-    //   setDisableSubmit(true);
-
-    //   setUser(newData);
-    //   console.log('data received', newData)
-    //   handleUserProfileData({...newData});
-    //   setTimeout(() => {
-    //     setSuccessState(null);
-    //   }, 3000);
-    // })
-    // .catch((error) => console.error(error));
-
     try {
-      const response = await fetch(`${baseURL}/api/v1/user/update-user/${id}`, {
+      const response = await fetch(`${baseURL}/api/v1/user/update-user`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
         body: JSON.stringify(newData)
       });
+
+      if(!response.ok) {
+        throw new Error();
+      }
   
       const responseData = await response.json();
 
-      setSuccessState(responseData.data.msg);
+      setSuccessState(responseData.msg);
       setDisableSubmit(true);
       setUser(newData);
       handleUserProfileData({...newData});
@@ -63,7 +49,7 @@ export const useProfileTemplate = (id: string) => {
       }, 3000);
   
     } catch (error) {
-      console.error(error)
+      logout();
     }
       
   };
