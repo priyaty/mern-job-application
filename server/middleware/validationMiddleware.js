@@ -16,6 +16,8 @@ const withValidationErrors = (validateValues) => {
     }]
 }
 
+// export const validationLoginInput = 
+
 export const validateRegisterInput = withValidationErrors([
     body('firstName').trim().notEmpty().withMessage('First name is required'),
     body('lastName').trim().notEmpty().withMessage('Last name is required'),

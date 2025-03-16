@@ -1,55 +1,73 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { PageTransition } from '@/components/layouts/page-transition';
 import withAuth from '@/hoc/withAuth';
 import { ChangePasswordTemplate } from '@/components/templates/change-password-template';
 import Head from 'next/head';
 import { GenericObjectType } from '@/types/generic.types';
-import axios, { AxiosError } from 'axios';
+import { AxiosError } from 'axios';
 import CryptoJS from 'crypto-js';
 import { baseURL, secretKey } from '@/utils/constant';
-import { useAuth } from '@/context/authContext';
+import { useOnlineStatus } from '@/utils/useOnlineStatus';
 
 // display only for logged in users
 // NOTE: Please add a loader
 
 const ChangePassword = () => {
-    const { userProfileData } = useAuth();
-
     const [requestStatus, setRequestStatus] = useState<{
       successMessage?: string;
       errorMessage?: string;
+      infoMessage?: string;
       errors?: GenericObjectType[] | string;
     }>({});
 
+    const { isOnline, onlineMessageStatus } = useOnlineStatus();
+
     const handlePasswordChange = async (data: GenericObjectType) => {
-      if (!navigator.onLine) {
+
+      if(!isOnline){
         setRequestStatus({
-          errorMessage: "Connection Error. Please check your connection.",
+          errorMessage: 'Connection Error. Could not update. Please try after some time.'
         });
         return;
-      }else {
+      }
+      
+      const encryptedData = CryptoJS.AES.encrypt(JSON.stringify(data), secretKey).toString();
 
-        const encryptedData = CryptoJS.AES.encrypt(JSON.stringify(data), secretKey).toString();
+      try {
+        const response = await fetch(`${baseURL}/api/v1/user/change-password`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          credentials: 'include',
+          body: JSON.stringify({ data: encryptedData })
+        })
 
-        try {
-          const response = await axios.put(`${baseURL}/api/v1/user/change-password/${userProfileData?.id}`, {data: encryptedData}, {
-            headers: {
-              'Content-Type': 'application/json'
-            }
-          })
+        const responseData = await response.json();
 
-          setRequestStatus({
-            successMessage: response.data.msg
-          });
+        setRequestStatus({
+          successMessage: responseData.msg
+        });
 
-        } catch(error) {
-          const axiosError = error as AxiosError<{ msg: any }>;
-          setRequestStatus({
-            errorMessage: axiosError.response?.data?.msg
-          });
-        }
+      } catch(error) {
+        const axiosError = error as AxiosError<{ msg: any }>;
+        setRequestStatus({
+          errorMessage: axiosError.response?.data?.msg
+        });
       }
     }
+
+      useEffect(() => {
+        if(onlineMessageStatus){
+          setRequestStatus({
+            infoMessage: 'Internet restored. You can now retry.'
+          })
+    
+          setTimeout(() => {
+            setRequestStatus({})
+          }, 3000);
+        }
+      }, [onlineMessageStatus])
 
   return (
     <>

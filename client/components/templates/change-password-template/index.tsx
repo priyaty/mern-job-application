@@ -27,19 +27,22 @@ export const ChangePasswordTemplate: React.FC<ChangePasswordTemplateProps> = ({ 
         formData,
         closeModal,
         handleFormSubmit,
-        onChangeHandler
+        onChangeHandler,
+        infoMessage
     } = useChangePasswordTemplate(response, handleSubmit)
 
   return (
     <>
-        {openModalId === 'password-update-modal' && <Modal message={successMessage ? 'Your password changed successfully' : 'Password update dailed'} primaryCtaCopy="Okay" primaryCtaHandler={closeModal} handleClose={closeModal} />}
+        {openModalId === 'password-update-modal' && <Modal message={successMessage ? 'Your password changed successfully' : 'Password update failed'} primaryCtaCopy="Okay" primaryCtaHandler={closeModal} handleClose={closeModal} />}
+
         <div className={`content-wrapper`}>
-            {errorMessage && (
+            {(errorMessage || infoMessage) && (
             <StatusMessage
                 isError={errorMessage}
+                isSuccess={infoMessage}
                 className={styles["status-message"]}
             >
-                {errorMessage}
+                {errorMessage || infoMessage}
             </StatusMessage>
             )}
             <LoginSignupCard

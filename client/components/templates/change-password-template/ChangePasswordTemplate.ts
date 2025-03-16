@@ -8,7 +8,7 @@ export const useChangePasswordTemplate = (response: any, handleSubmit: (data: Ge
 
     const router = useRouter();
 
-    const { successMessage, errorMessage } = response;
+    const { successMessage, errorMessage, infoMessage } = response;
 
     const [ formData, setFormData ] = useState<GenericObjectType>({
         currentPassword: '',
@@ -107,7 +107,7 @@ export const useChangePasswordTemplate = (response: any, handleSubmit: (data: Ge
 
     const closeModal = () => {
         handleCloseModal();
-        router.push('/job-listing');
+        router.push('/home');
     }
 
     useEffect(() => {
@@ -124,6 +124,7 @@ export const useChangePasswordTemplate = (response: any, handleSubmit: (data: Ge
         formData,
         closeModal,
         handleFormSubmit,
-        onChangeHandler
+        onChangeHandler,
+        infoMessage
     }
 }

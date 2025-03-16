@@ -7,14 +7,12 @@ import { verifyToken } from "../middleware/verifyToken.js";
 
 const router = Router();
 
-// router.route('/register').post(validateRegisterInput, register);
 router.route('/register').post(decryptRequestBody, validateRegisterInput, register);
 router.route('/login').post(login);
 router.route('/logout').post(logout);
-// router.route('/user-profile/:id').get(getCurrentUser);
 router.route('/user-profile').get(verifyToken, getCurrentUser);
 router.route('/update-user').put(verifyToken, validateUpdateUser, updateUser);
-router.route('/delete-user/:id').delete(deleteUser);
-router.route('/change-password/:id').put(decryptRequestBody, validatePasswordChangeInput, changePassword);
+router.route('/delete-user').delete(verifyToken, deleteUser);
+router.route('/change-password').put(verifyToken, decryptRequestBody, validatePasswordChangeInput, changePassword);
 
 export default router;

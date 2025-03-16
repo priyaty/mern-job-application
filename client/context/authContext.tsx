@@ -44,8 +44,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     const [ loginError, setLoginError ] = useState<LoginErrorType | null>(null);
     const router = useRouter();
 
-    const login = async (loginData: GenericObjectType) => {
-
+    const checkConnection = () => {
         if (!navigator.onLine) {
             setLoginError({
                 message:'Connection Error. Please check your connection.',
@@ -53,6 +52,11 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             })
             return;
         }
+    }
+
+    const login = async (loginData: GenericObjectType) => {
+
+        checkConnection();
         
         try {
             await fetch(`${baseURL}/api/v1/user/login`, {
@@ -92,6 +96,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
     const logout = async () => {
 
+        checkConnection();
+
         try {
             await fetch(`${baseURL}/api/v1/user/logout`, {
                 method: 'POST',
@@ -107,6 +113,9 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
 
     const profileInfo = async () => {
+
+        checkConnection();
+
         try {
             const response = await fetch(`${baseURL}/api/v1/user/user-profile`, {
                 method: 'GET',
