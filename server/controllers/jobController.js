@@ -1,16 +1,10 @@
 import { StatusCodes } from "http-status-codes";
 import Job from "../models/JobModel.js";
-// import { jobs } from "../server.js";
-// import { nanoid } from 'nanoid';
 
 export const getJobs = async (req, res) => {
     try {
         const { searchQuery, locationType, employmentType, seniorityLevel, topSkills, page, limit } = req.query;
         const skip = (page - 1) * limit;
-
-        console.log('req.query', req.query)
-
-        console.log("searchQuery", searchQuery)
 
         const filters = {};
         if(locationType) filters.locationType = { $in: locationType.split(",") };
@@ -40,11 +34,6 @@ export const getJobs = async (req, res) => {
 
         const total = await Job.countDocuments(filters);
         const hasMore = (page * limit) < total;
-
-        // const items = await Job.find().skip(skip).limit(limit);
-        // const nextItems = await Job.find().skip(skip + limit).limit(1);
-
-        // const hasMore = nextItems.length > 0;
         
         res.status(StatusCodes.OK).json({ msg: 'here are the jobs requested', jobs: items, hasMore })
     } catch (error) {

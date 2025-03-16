@@ -18,7 +18,7 @@ import { useModal } from "@/hook/useModal";
 import { Modal } from "@/components/organisms/modal";
 
 const JobListingTemplate = () => {
-  const cardLoaders: number = 3;
+  const cardLoaders: number = 2;    // TODO: make this different for different screens
   const loaderArray = new Array(cardLoaders).fill(0);
 
   const mainFiltersRef = useRef(null);
@@ -29,16 +29,12 @@ const JobListingTemplate = () => {
   const {
     isLoading,
     data,
-    // filteredData,
     handleOnKeyStroke,
     handleFilteredItems,
-    // setFiltersObject,
     isResultsFound,
     clearSearch,
     handleSearch,
-    // searchQueryValue,
     resetFilters,
-    // disableSearch,
     handleSearchOnEnterPress,
     handleMoreFilterToggle,
     toggleMoreFilters,
@@ -64,7 +60,6 @@ const JobListingTemplate = () => {
                 handleSearchClick={handleSearch}
                 className={styles['search-field']}
                 handleResetFilteredData={clearSearch}
-                // showResetButton={(filteredData.length === 0 && !toggleMoreFilters) || showClearSearchField}
                 showResetButton={(data.length === 0 && !toggleMoreFilters) || showClearSearchField}
               />
               <IconButton className={styles['more-filters-button']} icon="filters" handleClick={handleMoreFilterToggle} ariaLabel={`Click to ${toggleMoreFilters ? 'close' : 'open'} more Filters`} />
@@ -77,7 +72,6 @@ const JobListingTemplate = () => {
                   data={employementType}
                   filterName={"Employement Type"}
                   handleSelectedSet={handleFilteredItems}
-                  // handleSetFilters={setFiltersObject}
                   isClearAll={resetFilters}
                   isDropdownClosed={!toggleMoreFilters}
                 />
@@ -86,7 +80,6 @@ const JobListingTemplate = () => {
                   data={jobLocationType}
                   filterName={"Location Type"}
                   handleSelectedSet={handleFilteredItems}
-                  // handleSetFilters={setFiltersObject}
                   isClearAll={resetFilters}
                   isDropdownClosed={!toggleMoreFilters}
                 />
@@ -95,7 +88,6 @@ const JobListingTemplate = () => {
                   data={jobSeniorityLevel}
                   filterName={"Seniority"}
                   handleSelectedSet={handleFilteredItems}
-                  // handleSetFilters={setFiltersObject}
                   isClearAll={resetFilters}
                   isDropdownClosed={!toggleMoreFilters}
                 />
@@ -104,7 +96,6 @@ const JobListingTemplate = () => {
                   data={topSkills}
                   filterName={"Skills"}
                   handleSelectedSet={handleFilteredItems}
-                  // handleSetFilters={setFiltersObject}
                   isClearAll={resetFilters}
                   isDropdownClosed={!toggleMoreFilters}
                 />
@@ -120,8 +111,7 @@ const JobListingTemplate = () => {
 
           {isResultsFound && (
             <ul className={styles.list}>
-              {!isLoading &&
-                data.map((item, index) => (
+              {data.map((item, index) => (
                   <li key={item._id} className={styles["list-item"]}>
                     <JobCard
                       className={styles["card"]}
@@ -130,7 +120,8 @@ const JobListingTemplate = () => {
                       handleJobApply={() => handleOpenModal('job-apply-modal')}
                     />
                   </li>
-                ))}
+                ))
+              }
               {isLoading &&
                 loaderArray.map((_, index) => (
                   <li className={styles["list-item"]} key={index}>
@@ -140,7 +131,7 @@ const JobListingTemplate = () => {
             </ul>
           )}
           {!isResultsFound && <p>No results found</p>}
-          {hasMore && <div className={styles['load-more-cta-wrapper']}>
+          {hasMore && !isLoading && <div className={styles['load-more-cta-wrapper']}>
             <Button onClick={loadMoreCards} buttonCopy="Load more cards" shape="rounded" />
           </div>}
         </div>
