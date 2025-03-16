@@ -72,7 +72,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             const loginResponseData = await loginResponse.json();
 
             if(!loginResponse.ok){
-                console.log('loginResponseData', loginResponseData);
                 setLoginError({
                     message: loginResponseData.msg || 'Email or password is invalid',
                     errorType: 'be-type'
@@ -149,6 +148,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
                 },
                 credentials: 'include'
             });
+
+            console.log('response', response)
             
             if(!response.ok){
                 throw new Error();
@@ -159,7 +160,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             setUser(responseData.data.userData);
             setUserProfileData(responseData.data.profileData);
             setLoginError(null);
-
             // console.log('singleJobId', singleJobId)
         } catch (error) {
             logout();

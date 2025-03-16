@@ -8,6 +8,7 @@ import { baseURL } from "@/utils/constant";
 import { GenericObjectType } from "@/types/generic.types";
 import { PageTransition } from "@/components/layouts/page-transition";
 import Head from "next/head";
+import withAuth from "@/hoc/withAuth";
 
 const JobDetails = () => {
   const router = useRouter();
@@ -32,7 +33,6 @@ const JobDetails = () => {
     }
 
     try {
-      // await axios.delete(`${baseURL}/api/v1/jobs/${id}`);
       const response = await fetch(`${baseURL}/api/v1/jobs/${id}`, {
         method: 'DELETE',
         headers: { 'Content-type': 'application/json' },
@@ -43,11 +43,8 @@ const JobDetails = () => {
         throw new Error('Job could not be deleted.')
       }
 
-      // Redirect to the listing page after deleting the job
-      // router.push("/job-listing");
       setIsJobDeleted(true)
     } catch (error) {
-      // console.log('there is some error', error)
       if (error) {
         const axiosError = error as AxiosError<{ msg: any }>; // ✅ Define response type
 
@@ -55,7 +52,6 @@ const JobDetails = () => {
           errorMessage: axiosError?.response?.data?.msg,
         });
       }
-      // console.error('update failed', error);
     }
   };
 
@@ -88,17 +84,9 @@ const JobDetails = () => {
         successMessage: responseData.msg,
       });
     } catch (error) {
-      // console.log('there is some error', error)
-      if (error) {
-        const axiosError = error as AxiosError<{ errors: any }>; // ✅ Define response type
-
-        setRequestStatus({
-          errorMessage:
-            "Failed to Update the Job. Please check the fields again.",
-          errors: axiosError.response?.data?.errors,
-        });
-      }
-      // console.error('update failed', error);
+      setRequestStatus({
+        errorMessage: error as string
+      });
     }
   };
 
@@ -123,5 +111,4 @@ const JobDetails = () => {
   );
 };
 
-// export default withAuth(JobDetails, ['admin']);
-export default JobDetails;
+export default withAuth(JobDetails, ['admin']);

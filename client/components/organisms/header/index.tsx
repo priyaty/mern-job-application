@@ -10,6 +10,7 @@ const Header = () => {
 
   return (
     <header className={styles.wrapper}>
+      <Link href="/login">Login</Link>
         {
             user ? <button onClick={logout}>Logout</button> :
             <>

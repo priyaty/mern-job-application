@@ -1,18 +1,18 @@
 import { PageTransition } from '@/components/layouts/page-transition';
 import LoginTemplate from '@/components/templates/login-template'
 import { useAuth } from '@/context/authContext';
+import withNoAuth from '@/hoc/withNoAuth';
 import Head from 'next/head'
 import React, { useEffect } from 'react'
 
 const Login = () => {
-
   const { login, loginErrorStatus, resetLoginError } = useAuth();
 
   useEffect(() => {
     return () => {
       resetLoginError();
     }
-  }, [])
+  }, []);
 
   return (
     <>
@@ -26,4 +26,10 @@ const Login = () => {
   )
 }
 
-export default Login
+export const getServerSideProps = withNoAuth(async () => {
+  return {
+    props: {}, // Pass any props if needed
+  };
+});
+
+export default Login;
