@@ -23,6 +23,7 @@ const JobListingTemplate = () => {
 
   const mainFiltersRef = useRef(null);
   const loader = useRef<HTMLDivElement | null>(null);
+  const noResultsFoundCopy = `No results found.\nTry adjusting your filters or search query.`;
 
   const { handleCloseModal, handleOpenModal, openModalId } = useModal();
 
@@ -52,7 +53,7 @@ const JobListingTemplate = () => {
           <div className={classNames(`${styles["filters-group"]} ${toggleMoreFilters ? styles['is-open'] : ""}`)}>
             <div className={styles['primary-filter']}>
               <SearchField
-                ariaLabel="Search for company name / job title"
+                ariaLabel="Search for a keyword"
                 handleOnChange={handleOnKeyStroke}
                 value={jobFilters.searchQuery as string}
                 handleOnKeyDown={handleSearchOnEnterPress}
@@ -107,7 +108,7 @@ const JobListingTemplate = () => {
             </div>
           </div>
 
-          <p className={styles['results-copy']}>Results Displayed: <b>{data.length}</b></p>
+          {isResultsFound && <p className={styles['results-copy']}>Results Displayed: <b>{data.length}</b></p>}
 
           {isResultsFound && (
             <ul className={styles.list}>
@@ -130,7 +131,7 @@ const JobListingTemplate = () => {
                 ))}
             </ul>
           )}
-          {!isResultsFound && <p>No results found</p>}
+          {!isResultsFound && <div className={styles['no-results-wrapper']}>{noResultsFoundCopy}</div>}
           {hasMore && !isLoading && <div className={styles['load-more-cta-wrapper']}>
             <Button onClick={loadMoreCards} buttonCopy="Load more cards" shape="rounded" />
           </div>}

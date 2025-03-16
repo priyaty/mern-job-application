@@ -13,7 +13,6 @@ export const useSearchField = (showResetButton?: boolean, showSearchButton?: boo
     }
     
     const OnEnterKeyDownHandler = (e: React.KeyboardEvent<HTMLInputElement>) => {
-      console.log(e.key);
       if(e.key === 'Enter') {
         handleOnKeyDown && handleOnKeyDown(e);
         if(inputRef){

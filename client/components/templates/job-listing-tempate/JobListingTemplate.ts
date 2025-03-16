@@ -61,6 +61,12 @@ export const useJobListingTemplate = (loader: RefObject<HTMLDivElement>, mainFil
 
       dispatch({ type: 'set-data', payload: [...data, ...jobsDataReceived] })
       dispatch({ type: 'set-has-more', payload: isMore });
+
+      if(jobsDataReceived.length === 0){
+        dispatch({ type: 'set-results-found', payload: false })
+      }else {
+        dispatch({ type: 'set-results-found', payload: true })
+      }
     })
     .catch(error => {
       console.log('fetch error', error)
