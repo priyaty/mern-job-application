@@ -7,4 +7,5 @@ import { GenericObjectType } from "@/types/generic.types";
 export interface RegisterTemplateProps {
     handleSubmit: (data: GenericObjectType) => void;
     response: any;
+    registrationStatus: boolean;
   }

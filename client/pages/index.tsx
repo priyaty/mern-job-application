@@ -108,6 +108,7 @@ export default function Home() {
       <br />
       <br />
       <Link href="/job-update">{"Go to Job update page"}</Link>
+      <Link href="/job-listing">{"Go to Job Listing page"}</Link>
     </>
   );
 }

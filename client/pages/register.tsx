@@ -18,6 +18,8 @@ const Register = () => {
 
   const router = useRouter();
 
+  const [ userRegistered, setUserRegistered ] = useState<boolean>(false);
+
 // encryption here can be skipped when using HTTPS to secure the transmission
 
   const handleRegisterData = (data: GenericObjectType) => {
@@ -48,7 +50,8 @@ const Register = () => {
         message: response.data.msg
       })
 
-      router.push('/login')
+      // router.push('/login')
+      setUserRegistered(true)
     })
     .catch(error => {
       // console.log(error.response)
@@ -67,7 +70,7 @@ const Register = () => {
         <title>Register page</title>
       </Head>
       <PageTransition>
-        <RegisterTemplate handleSubmit={handleRegisterData} response={requestStatus} />
+        <RegisterTemplate handleSubmit={handleRegisterData} response={requestStatus} registrationStatus={userRegistered} />
       </PageTransition>
     </>
   )

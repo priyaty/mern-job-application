@@ -6,11 +6,20 @@ import { useRegisterTemplate } from "./RegisterTemplate";
 import { RegisterTemplateProps } from "./RegisterTemplate.types";
 import StatusMessage from "@/components/molecules/status-message";
 import FieldCol from "@/components/molecules/field-col";
+import { useModal } from "@/hook/useModal";
+import { Modal } from "@/components/organisms/modal";
 
 const RegisterTemplate: React.FC<RegisterTemplateProps> = ({
   handleSubmit,
-  response
+  response,
+  registrationStatus
 }) => {
+  const {
+    openModalId,
+    handleOpenModal,
+    handleCloseModal
+  } = useModal();
+  
   const {
     handleFormSubmit,
     onChangeHandler,
@@ -19,12 +28,16 @@ const RegisterTemplate: React.FC<RegisterTemplateProps> = ({
     resetFields,
     confirmPassword,
     errors,
-    validFields
-  } = useRegisterTemplate(handleSubmit, response);
+    validFields,
+    handleRedirectToLoginPage
+  } = useRegisterTemplate(handleSubmit, registrationStatus, handleOpenModal, response);
 
   const { status, message } = response;
 
   return (
+    <>
+    {openModalId === 'success-user-registered-modal' && <Modal message="Thank you for registering." primaryCtaCopy="Okay" primaryCtaHandler={handleRedirectToLoginPage} handleClose={handleCloseModal} />}
+
     <div className={`content-wrapper ${styles.wrapper}`}>
       {status && (
         <StatusMessage isSuccess={status === 200} isError={errors} className={styles["status-message-wrapper"]}>
@@ -139,6 +152,7 @@ const RegisterTemplate: React.FC<RegisterTemplateProps> = ({
         </FieldCol>
       </LoginSignupCard>
     </div>
+    </>
   );
 };
 
