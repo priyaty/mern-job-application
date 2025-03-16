@@ -73,6 +73,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             });
             
             const responseData = await response.json();
+            // console.log(responseData)
 
             setUser(responseData.data.userData);
             setUserProfileData(responseData.data.profileData)

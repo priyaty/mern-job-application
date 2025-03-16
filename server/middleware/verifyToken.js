@@ -1,21 +1,20 @@
+import { StatusCodes } from "http-status-codes";
 import jwt from 'jsonwebtoken';
 
-// Middleware to verify JWT token
 export const verifyToken = (req, res, next) => {
-  const token = req.cookies.token; // Assuming the token is stored in a cookie
+    const token = req.cookies.token;
+    
+    if(!token) return res.status(StatusCodes.UNAUTHORIZED).json(
+        { msg: 'Unauthorized user :(' }
+    )
 
-  if (!token) {
-    return res.status(401).json({ message: 'Unauthorized: No token provided' });
-  }
+    try {
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-  // Verify the token using your secret key
-  jwt.verify(token, process.env.JWT_SECRET, (err, decoded) => {
-    if (err) {
-      return res.status(403).json({ message: 'Forbidden: Invalid token' });
+        req.decoded = decoded
+
+        next();
+    } catch (error) {
+        return res.status(StatusCodes.UNAUTHORIZED).json({ msg: 'Unauthorized, invalid token' });
     }
-
-    // If the token is valid, attach the decoded user info to the request
-    req.user = decoded;
-    next(); // Proceed to the next middleware or route handler
-  });
-};
+}
