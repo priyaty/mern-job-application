@@ -71,10 +71,17 @@ export const deleteUser = async (req, res) => {
 }
 
 export const changePassword = async (req, res) => {
-
-    const userId = req.params.id;
+    console.log('verifytoken change password');
+    // const userId = req.params.id;
+    // console.log('user', req.decoded.userId)
     
     try {
+        const userId = req.decoded.userId;
+
+        const user = await User.findOne({ _id: userId });
+
+        if(!user) return res.status(StatusCodes.NOT_FOUND).json({ msg: 'user not found' });
+
         const hashedPassword = await hashPassword(req.body.confirmPassword);
 
         await User.findOneAndUpdate({ _id: userId }, {
