@@ -1,11 +1,26 @@
 import { PageTransition } from "@/components/layouts/page-transition";
 import JobListingTemplate from "@/components/templates/job-listing-tempate";
+import { useAuth } from "@/context/authContext";
+import { checkToken } from "@/hoc/checkToken";
+import { GetServerSideProps } from "next";
 import Head from "next/head";
-import React from "react";
+import React, { useEffect } from "react";
 
 // TODO: Filter for the skills as well
 
-const JobListing = () => {
+interface JobListingProps {
+  isTokenValid: boolean;
+}
+
+const JobListing: React.FC<JobListingProps> = ({ isTokenValid } ) => {
+
+  const { setTokenValidity } = useAuth();
+
+  
+  useEffect(() => {
+    setTokenValidity(isTokenValid)
+  }, [])
+
   return (
     <>
       <Head>
@@ -16,6 +31,10 @@ const JobListing = () => {
       </PageTransition>
     </>
   );
+};
+
+export const getServerSideProps: GetServerSideProps = async (context) => {
+  return checkToken(context);
 };
 
 export default JobListing;

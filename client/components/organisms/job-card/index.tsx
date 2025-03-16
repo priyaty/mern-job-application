@@ -17,7 +17,7 @@ const JobCard: React.FC<JobCardProps> = ({ className, data, index, handleJobAppl
 
     const { loaded, showCard } = useJobCard(index ? index : null);
 
-    const { user } = useAuth();
+    const { user, isTokenValid } = useAuth();
 
     // const handleJobApply = () => {
     //     alert('Thank you for applying for the job')
@@ -52,12 +52,15 @@ const JobCard: React.FC<JobCardProps> = ({ className, data, index, handleJobAppl
             <div className={classNames(`${styles.footer}`)}>
                 <div className={styles.salary}>{salary}</div>
 
-                {user === null && <Button shape='rounded' className={styles['details-link']} href={'/login'} buttonCopy='Apply' />}
-                
-                {user?.userType === "admin" && <Button shape='rounded' className={styles['details-link']} href={'/job-details/'+_id} buttonCopy='Edit' />}
-                
-                {user?.userType === "user" && <Button shape='rounded' className={styles['details-link']} onClick={handleJobApply} buttonCopy='Apply' />}
+                {!isTokenValid && <>
+                    {user === null && <Button shape='rounded' className={styles['details-link']} href={'/login'} buttonCopy='Apply' />}
+                </>}
 
+                {isTokenValid && <>
+                    {user?.userType === "admin" && <Button shape='rounded' className={styles['details-link']} href={'/job-details/'+_id} buttonCopy='Edit' />}
+                
+                    {user?.userType === "user" && <Button shape='rounded' className={styles['details-link']} onClick={handleJobApply} buttonCopy='Apply' />}
+                </>}
             </div>
         </div>}
     </>

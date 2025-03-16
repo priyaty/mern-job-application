@@ -31,12 +31,15 @@ interface AuthContextType {
     handleUserProfileData: (data: GenericObjectType) => void;
     handleUserJobData: (data: JobDataProps) => void;
     handleDeleteUserJobData: () => void;
-    loginErrorStatus: LoginErrorType | null
+    loginErrorStatus: LoginErrorType | null;
+    isTokenValid: boolean;
+    setTokenValidity: (status: boolean) => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+    const [ isTokenValid, setIsTokenValid ] = useState<boolean>(false);
     const [ user, setUser ] = useState<User | null>(null);
     const [loading, setLoading] = useState<boolean>(true);
     const [ userProfileData, setUserProfileData ] = useState<GenericObjectType | null>(null);
@@ -118,7 +121,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
          }
     }
 
-    const logout = async () => {
+    const logout = async (enableLoginRedirect: boolean = true) => {
 
         checkConnection();
 
@@ -130,15 +133,15 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             setUser(null);
             setUserProfileData(null);
             setSingleJobData(null);
-            router.push('/login')
+            enableLoginRedirect && router.push('/login')
         } catch (error) {
             console.log('something went wrong', error)
         }
     }
 
     const profileInfo = async () => {
-
         checkConnection();
+        // token verification needs to happen here
 
         try {
             const response = await fetch(`${baseURL}/api/v1/user/user-profile`, {
@@ -149,7 +152,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
                 credentials: 'include'
             });
 
-            console.log('response', response)
+            // console.log('response', response)
             
             if(!response.ok){
                 throw new Error();
@@ -162,11 +165,15 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             setLoginError(null);
             // console.log('singleJobId', singleJobId)
         } catch (error) {
-            logout();
+            logout(false);
             // console.log('profile error', error);
         } finally {
             setLoading(false);
         }
+    }
+
+    const setTokenValidity = (status: boolean) => {
+        setIsTokenValid(status)
     }
 
     const resetLoginError = () => {
@@ -190,7 +197,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }, [])
 
     return (
-        <AuthContext.Provider value={{ user, loading, userProfileData, singleJobData, login, logout, handleUserProfileData, handleUserJobData, handleDeleteUserJobData, resetLoginError, loginErrorStatus: loginError }}>
+        <AuthContext.Provider value={{ user, loading, userProfileData, isTokenValid, singleJobData, login, logout, handleUserProfileData, handleUserJobData, handleDeleteUserJobData, resetLoginError, setTokenValidity, loginErrorStatus: loginError }}>
             {children}
         </AuthContext.Provider>
     )
