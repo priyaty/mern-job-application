@@ -54,16 +54,6 @@ export const updateUser = async (req, res) => {
 export const deleteUser = async (req, res) => {
     // TODO: cookie verification is mandatory here
 
-    // const userId = req.params.id;
-    // const user = await User.findOne({ _id: userId });
-
-    // if(user){
-    //     await User.findOneAndDelete({ _id: userId });
-    //     res.status(StatusCodes.OK).json({ msg: 'Account has been deleted successfully' })
-    // }else {
-    //     res.status(StatusCodes.NOT_FOUND).json({ msg: 'user not found' });
-    // }
-
     try {
         const userId = req.decoded.userId;
 

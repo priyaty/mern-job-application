@@ -62,19 +62,13 @@ export const useProfileTemplate = (id: string) => {
   };
 
   const handleDeleteAccount = async () => {
-    console.log("delete account");
+    // console.log("delete account");
 
     // A popup should appear to confirm the deletion of account
-    // axios
-    //   .delete(`${baseURL}/api/v1/user/delete-user`, {
-    //     withCredentials: true,
-    //   })
-    //   .then(() => {
-    //     logout();
-    //   })
-    //   .catch((error) => {
-    //     console.error("Error deleting account", error);
-    //   });
+    if(!isOnline){
+      setErrorMessage('Connection Error. Could not update. Please try after some time.');
+      return;
+    }
 
     try {
       const response = await fetch(`${baseURL}/api/v1/user/update-user`, {
