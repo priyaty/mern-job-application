@@ -4,7 +4,7 @@
 // this does no protect the routes from access
 // it only provides the contexts mentioned
 // for protecting the route, use the hoc
-import React, { createContext, ReactNode, useContext, useEffect, useState } from 'react';
+import React, { createContext, ReactNode, useCallback, useContext, useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { baseURL } from '@/utils/constant';
 import { GenericObjectType } from '@/types/generic.types';
@@ -69,9 +69,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
                 body: JSON.stringify(loginData)
             });
 
-            
-            // console.log('Login response', loginResponse);
-
             const loginResponseData = await loginResponse.json();
 
             if(!loginResponse.ok){
@@ -82,7 +79,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
                 });
                 return;
             }
-
 
             const response = await fetch(`${baseURL}/api/v1/user/user-profile`, {
                 method: 'GET',
@@ -145,8 +141,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
         checkConnection();
 
-        if(user === null) return;
-
         try {
             const response = await fetch(`${baseURL}/api/v1/user/user-profile`, {
                 method: 'GET',
@@ -155,21 +149,20 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
                 },
                 credentials: 'include'
             });
-
-            const responseData = await response.json();
-
-            if(!responseData.ok){
-                throw new Error()
+            
+            if(!response.ok){
+                throw new Error();
             }
+             
+            const responseData = await response.json();
 
             setUser(responseData.data.userData);
             setUserProfileData(responseData.data.profileData);
             setLoginError(null);
-            // console.log('profile data', responseData);
+
+            // console.log('singleJobId', singleJobId)
         } catch (error) {
-            setUser(null);
-            setUserProfileData(null);
-            setSingleJobData(null);
+            logout();
             // console.log('profile error', error);
         } finally {
             setLoading(false);
@@ -193,7 +186,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
 
     useEffect(() => {
-        profileInfo()
+        profileInfo();
     }, [])
 
     return (

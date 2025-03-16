@@ -5,6 +5,7 @@ import { GenericObjectType } from "@/types/generic.types";
 import { FormDataProps } from "../add-job-template";
 import { salaryRegEx } from "@/utils/regex";
 import { useAuth } from "@/context/authContext";
+import { useRouter } from "next/router";
 
 const formDataStructure: FormDataProps = {
   companyName: null,
@@ -27,6 +28,8 @@ export const useJobDetailTemplate = (id: string, response: any, handleUpdatedJob
     const { successMessage, errors } = response;
 
     const { singleJobData, handleUserJobData, handleDeleteUserJobData } = useAuth();
+
+    const router = useRouter();
       
     // NOTE: Please ensure that input component's don't re-render unnecessarily. i.e the handleChange fn should not render for all. only the one the user is typing in should be allowed to re-render.
   
@@ -96,7 +99,10 @@ export const useJobDetailTemplate = (id: string, response: any, handleUpdatedJob
             setUpdatedJobData(data.job);
             handleUserJobData({...data.job, id})
           })
-          .catch(console.error);
+          .catch(error => {
+            // console.error('error message', error);
+            router.push('/job-listing')
+          });
       }else {
 
         if(singleJobData.id !== id){
@@ -106,7 +112,10 @@ export const useJobDetailTemplate = (id: string, response: any, handleUpdatedJob
             setUpdatedJobData(data.job);
             handleUserJobData({...data.job, id})
           })
-          .catch(console.error);
+          .catch(error => {
+            // console.error('error message', error);
+            router.push('/job-listing')
+          });
         }else {
           setJobData(singleJobData);
           setUpdatedJobData(singleJobData);

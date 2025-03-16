@@ -63,6 +63,7 @@ export const createJob = async (req, res) => {
 
 export const getSingleJob = async (req, res) => {
     // TODO: cookie verification is mandatory here. Check if the token is valid when this request is made.
+
     const singleJob = await Job.findOne({ _id: req.params.id });
 
     // NOTE: Make sure that only an admin can get these jobs since these will be modified

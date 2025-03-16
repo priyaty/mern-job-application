@@ -71,7 +71,7 @@ export const useProfileTemplate = (id: string) => {
     }
 
     try {
-      const response = await fetch(`${baseURL}/api/v1/user/update-user`, {
+      const response = await fetch(`${baseURL}/api/v1/user/delete-user`, {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include'

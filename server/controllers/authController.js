@@ -81,18 +81,3 @@ export const logout = (req, res) => {
 
   res.status(StatusCodes.OK).json({ msg: "user logged out successfully" });
 };
-
-export const verifyUser = (req, res) => {
-  const token = req.cookies.token; // Get token from cookie
-
-  if (!token) {
-    return res.status(401).json({ message: "Unauthorized" });
-  }
-
-  try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    res.status(200).json({ user: decoded }); // Send user data
-  } catch (error) {
-    res.status(401).json({ message: "Unauthorized" });
-  }
-};
