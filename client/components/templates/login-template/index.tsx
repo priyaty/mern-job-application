@@ -13,14 +13,15 @@ interface LoginTemplateProps {
 }
 
 const LoginTemplate: React.FC<LoginTemplateProps> = ({ handleSubmit, response }) => {
-  const { onChangeHandler, handleFormSubmit, showErrorStatus, loginError } = useLoginTemplate(handleSubmit, response);  
+
+  const { onChangeHandler, handleFormSubmit, showErrorStatus, loginError } = useLoginTemplate(handleSubmit, response);
   
   return (
     <div className={`content-wrapper`}>
 
       {loginError?.beError &&
         <StatusMessage className={styles['status-message-wrapper']} isError>
-          { loginError.beError }
+          { loginError?.beError }
         </StatusMessage>
       }
       <LoginSignupCard

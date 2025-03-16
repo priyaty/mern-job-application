@@ -45,7 +45,7 @@ export const login = async (req, res) => {
 
     if (!isMatch) {
       // throw new Error('Invalid user')
-      return res.status(404).json({ msg: "Invalid User. Please try again." });
+      return res.status(StatusCodes.NOT_FOUND).json({ msg: "Invalid User. Please try again." });
     }
 
     // create token
@@ -54,44 +54,18 @@ export const login = async (req, res) => {
 
     const token = createJWT({ userId: user._id, type: user.userType });
     const oneDay = 60 * 60 * 24 * 1000;
-    // res.cookie('token', token, {
-    //     httpOnly: true,
-    //     secure: process.env.NODE_ENV === 'production',
-    //     // sameSite: 'Strict',
-    //     expires: new Date(Date.now() + oneDay)
-    // })
+
     res.cookie("token", token, {
       httpOnly: true,
       secure: false, // Set to false for localhost
+      expires: new Date(Date.now() + oneDay),
       sameSite: "Lax",
       // path: '/',
       // maxAge: 24 * 60 * 60 * 1000
-      expires: new Date(Date.now() + oneDay),
     });
-
-    // console.log("🚀 Cookie Set:", res.getHeaders()["set-cookie"]);
-
-    // const userWithoutPassword = user.toJSON();
-
-    // const profileDataToSend = {
-    //     id: userWithoutPassword._id,
-    //     firstName: userWithoutPassword.firstName,
-    //     lastName: userWithoutPassword.lastName,
-    //     email: userWithoutPassword.email,
-    //     location: userWithoutPassword.location,
-    //     role: userWithoutPassword.role,
-    //     aboutMe: userWithoutPassword.aboutMe
-    // }
 
     res.status(StatusCodes.OK).json({
       msg: "user logged in successfully",
-      //     data: {
-      //     userData: {
-      //         id: user._id,
-      //         userType: user.userType,
-      //     },
-      //     profileData: profileDataToSend
-      // }
     });
   } catch (error) {
     res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({ message: 'Login Error' })

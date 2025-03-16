@@ -16,7 +16,16 @@ const withValidationErrors = (validateValues) => {
     }]
 }
 
-// export const validationLoginInput = 
+export const validateLoginInput = withValidationErrors([
+    body('email').notEmpty().withMessage('Email is required').isEmail().withMessage('').custom(async (email, {req}) => {
+        const user = await User.findOne({email});
+
+        if(!user) {
+            throw new Error('User does not exist');
+        }
+    }),
+    body('password').notEmpty().withMessage('Password is required')
+])
 
 export const validateRegisterInput = withValidationErrors([
     body('firstName').trim().notEmpty().withMessage('First name is required'),

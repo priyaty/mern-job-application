@@ -1,7 +1,7 @@
 import { useAuth } from "@/context/authContext";
 import { GenericObjectType } from "@/types/generic.types";
 import { baseURL } from "@/utils/constant";
-import { useOnlineStatus } from "@/utils/useOnlineStatus";
+import { useOnlineStatus } from "@/hook/useOnlineStatus";
 import { useEffect, useState } from "react";
 
 export const useProfileTemplate = (id: string) => {
