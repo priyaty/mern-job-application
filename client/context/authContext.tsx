@@ -42,6 +42,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     const [ userProfileData, setUserProfileData ] = useState<GenericObjectType | null>(null);
     const [ singleJobData, setSingleJobData ] = useState<GenericObjectType | null>(null);      // This is for the job that was opened to edit / delete
     const [ loginError, setLoginError ] = useState<LoginErrorType | null>(null);
+
     const router = useRouter();
 
     const checkConnection = () => {
@@ -59,7 +60,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         checkConnection();
         
         try {
-            await fetch(`${baseURL}/api/v1/user/login`, {
+            const loginResponse = await fetch(`${baseURL}/api/v1/user/login`, {
                 method: 'POST',
                 headers: {
                     'Content-type': 'application/json'
@@ -67,6 +68,21 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
                 credentials: 'include',
                 body: JSON.stringify(loginData)
             });
+
+            
+            // console.log('Login response', loginResponse);
+
+            const loginResponseData = await loginResponse.json();
+
+            if(!loginResponse.ok){
+                console.log('loginResponseData', loginResponseData);
+                setLoginError({
+                    message: loginResponseData.msg || 'Email or password is invalid',
+                    errorType: 'be-type'
+                });
+                return;
+            }
+
 
             const response = await fetch(`${baseURL}/api/v1/user/user-profile`, {
                 method: 'GET',
@@ -77,7 +93,14 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             });
             
             const responseData = await response.json();
-            // console.log(responseData)
+
+            if(!responseData.ok){
+                // throw new Error('profile data error');
+                setLoginError({
+                    message: loginResponseData.msg || 'Profile does not exist',
+                    errorType: 'be-type'
+                });
+            }
 
             setUser(responseData.data.userData);
             setUserProfileData(responseData.data.profileData)
@@ -86,12 +109,18 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             
             router.push(`/home`);
 
-        } catch (error: any) {            
+        } catch (error: any) {
+
+            // console.log('login error', error)
+
             setLoginError({
                 message: error.response ? error.response.data.msg : error.message,
                 errorType: error.response ? 'be-type' : 'local-network-error'
             })
         }
+         finally {
+            setLoading(false);
+         }
     }
 
     const logout = async () => {
@@ -116,6 +145,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
         checkConnection();
 
+        if(user === null) return;
+
         try {
             const response = await fetch(`${baseURL}/api/v1/user/user-profile`, {
                 method: 'GET',
@@ -126,6 +157,10 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             });
 
             const responseData = await response.json();
+
+            if(!responseData.ok){
+                throw new Error()
+            }
 
             setUser(responseData.data.userData);
             setUserProfileData(responseData.data.profileData);

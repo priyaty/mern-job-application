@@ -60,7 +60,7 @@ export const useLoginTemplate = (handleSubmit: Function, response: any) => {
             } })
             dispatch({ type: 'set-show-error-status', payload: true });
         }
-    }, [response])
+    }, [response]);
 
     return {
         onChangeHandler,

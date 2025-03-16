@@ -7,7 +7,7 @@ import { GenericObjectType } from '@/types/generic.types';
 import { AxiosError } from 'axios';
 import CryptoJS from 'crypto-js';
 import { baseURL, secretKey } from '@/utils/constant';
-import { useOnlineStatus } from '@/utils/useOnlineStatus';
+import { useOnlineStatus } from '@/hook/useOnlineStatus';
 
 // display only for logged in users
 // NOTE: Please add a loader
