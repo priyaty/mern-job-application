@@ -8,6 +8,6 @@ import { verifyAdmin } from "../middleware/verifyAdmin.js";
 const jobRouter = Router();
 
 jobRouter.route('/').get(getJobs).post(validateJobInput, createJob);
-jobRouter.route('/:id').get(verifyToken, verifyUser, verifyAdmin, getSingleJob).put(validateJobInput, updateJob).delete(deleteJob)
+jobRouter.route('/:id').get(verifyToken, verifyUser, verifyAdmin, getSingleJob).put( validateJobInput, updateJob).delete(deleteJob)
 
 export default jobRouter;

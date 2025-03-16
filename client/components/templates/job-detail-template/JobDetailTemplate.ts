@@ -34,7 +34,7 @@ export const useJobDetailTemplate = (id: string, response: any, handleUpdatedJob
     // NOTE: Please ensure that input component's don't re-render unnecessarily. i.e the handleChange fn should not render for all. only the one the user is typing in should be allowed to re-render.
   
     const handleSubmit = useCallback(() => {
-      if(!disableSubmit){
+      if(disableSubmit){
         handleUpdatedJob(updatedJobData);
         handleUserJobData(updatedJobData);
         setDisableSubmit(true);

@@ -8,7 +8,6 @@ import { baseURL } from "@/utils/constant";
 import { GenericObjectType } from "@/types/generic.types";
 import { PageTransition } from "@/components/layouts/page-transition";
 import Head from "next/head";
-import withAuth from "@/hoc/withAuth";
 
 const JobDetails = () => {
   const router = useRouter();
@@ -49,6 +48,8 @@ const JobDetails = () => {
   };
 
   const handleJobData = async (data: any) => {
+
+    console.log('UPDATEJOB')
     // if there is no internet connection
     if (!navigator.onLine) {
       setRequestStatus({
@@ -58,8 +59,23 @@ const JobDetails = () => {
     }
 
     try {
-      const response = await axios.put(`${baseURL}/api/v1/jobs/${id}`, data);
-      const responseData = response.data;
+      // const response = await axios.put(`${baseURL}/api/v1/jobs/${id}`, data);
+      // const responseData = response.data;
+
+      const response = await fetch(`${baseURL}/api/v1/jobs/${id}`, {
+          method: 'PUT',
+          headers: {
+              'Content-type': 'application/json'
+          },
+          credentials: 'include',
+          body: JSON.stringify(data)
+      });
+
+      console.log('response', response)
+
+      const responseData = await response.json();
+
+      console.log('responseData', responseData)
 
       setRequestStatus({
         successMessage: responseData.msg,
@@ -78,6 +94,8 @@ const JobDetails = () => {
       // console.error('update failed', error);
     }
   };
+
+  if(!jobId) return <h1>Loading job details page...</h1>
 
   return (
     <>
