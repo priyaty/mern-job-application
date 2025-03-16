@@ -12,8 +12,7 @@ export type JobListingReducerState = {
     isResultsFound: boolean;
     // searchQueryValue: string;
     resetFilters: boolean;
-    // disableSearch: boolean;
-    showClearSearchField: boolean;
+    disableSearch: boolean;
     toggleMoreFilters: boolean;
     defaultHeight: number;
     page: number;
@@ -30,12 +29,11 @@ export type JobListingReducerState = {
     | { type: 'set-results-found', payload: boolean }
     // | { type: 'set-search-query', payload: string }
     | { type: 'reset-filters', payload: boolean }
-    // | { type: 'disable-search', payload: boolean }
+    | { type: 'set-disable-search', payload: boolean }
     | { type: 'toggle-more-filters', payload: boolean }
     | { type: 'set-default-filter-height', payload: number }
     // | { type: 'setText'; payload: string }
     | { type: 'set-page'; payload: number }
-    | { type: 'set-show-clear-search-field'; payload: boolean }
     | { type: 'set-has-more'; payload: boolean };
 
 export const jobListingReducer = (state: JobListingReducerState, action: Action): JobListingReducerState => {    
@@ -56,8 +54,8 @@ export const jobListingReducer = (state: JobListingReducerState, action: Action)
         //     return { ...state, searchQueryValue: action.payload }
         case 'reset-filters':
             return { ...state, resetFilters: action.payload }
-        // case 'disable-search':
-        //     return { ...state, disableSearch: action.payload }
+        case 'set-disable-search':
+            return { ...state, disableSearch: action.payload }
         case 'toggle-more-filters':
             return { ...state, toggleMoreFilters: action.payload }
         case 'set-default-filter-height':
@@ -66,8 +64,6 @@ export const jobListingReducer = (state: JobListingReducerState, action: Action)
             return { ...state, page: action.payload }
         case 'set-has-more':
             return { ...state, hasMore: action.payload }
-        case 'set-show-clear-search-field':
-            return { ...state, showClearSearchField: action.payload }
         default:
             throw new Error('Unhandled action type');
     }
@@ -88,10 +84,9 @@ export const jobListingInitialState: JobListingReducerState = {
     isResultsFound: true,
     // searchQueryValue: "",
     resetFilters: false,
-    // disableSearch: true,
+    disableSearch: true,
     toggleMoreFilters: false,
     defaultHeight: 0,
     page: 1,
-    hasMore: true,
-    showClearSearchField: false
+    hasMore: true
   };

@@ -4,9 +4,8 @@
 // this does no protect the routes from access
 // it only provides the contexts mentioned
 // for protecting the route, use the hoc
-import React, { createContext, ReactNode, useContext, useState } from 'react';
+import React, { createContext, ReactNode, useContext, useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
-import axios from 'axios';
 import { baseURL } from '@/utils/constant';
 import { GenericObjectType } from '@/types/generic.types';
 import { JobDataProps } from '@/components/templates/job-detail-template';
@@ -23,6 +22,7 @@ type LoginErrorType = {
 
 interface AuthContextType {
     user: User | null;
+    loading: boolean;
     userProfileData: GenericObjectType | null;
     singleJobData: JobDataProps | null;
     login: (loginData: GenericObjectType) => Promise<void>;
@@ -38,23 +38,12 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
     const [ user, setUser ] = useState<User | null>(null);
+    const [loading, setLoading] = useState<boolean>(true);
     const [ userProfileData, setUserProfileData ] = useState<GenericObjectType | null>(null);
     const [ singleJobData, setSingleJobData ] = useState<GenericObjectType | null>(null);      // This is for the job that was opened to edit / delete
     const [ loginError, setLoginError ] = useState<LoginErrorType | null>(null);
     const router = useRouter();
 
-    // useEffect(() => {
-        // const token = localStorage.getItem('token');
-        // if(token){
-        //     const decode = jwtDecode<User>(token);
-        //     console.log('useEffect decode', decode);
-            
-        //     // setUser(decode);
-        // }
-        // console.log('app mounted')
-    // }, []);
-
-    // const login = async (email: string, password: string) => {
     const login = async (loginData: GenericObjectType) => {
 
         if (!navigator.onLine) {
@@ -66,24 +55,33 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         }
         
         try {
-            // const { data } = await axios.post('http://localhost:4000/api/v1/user/login', { email, password });
+            await fetch(`${baseURL}/api/v1/user/login`, {
+                method: 'POST',
+                headers: {
+                    'Content-type': 'application/json'
+                },
+                credentials: 'include',
+                body: JSON.stringify(loginData)
+            });
+
+            const response = await fetch(`${baseURL}/api/v1/user/user-profile`, {
+                method: 'GET',
+                headers: {
+                    'Content-type': 'application/json'
+                },
+                credentials: 'include'
+            });
             
-            const response = await axios.post(`${baseURL}/api/v1/user/login`, loginData);
-            const responseData = response.data;
+            const responseData = await response.json();
 
             setUser(responseData.data.userData);
             setUserProfileData(responseData.data.profileData)
             
             setLoginError(null);
             
-            // setUser(decode);
-            // take either to home page or profile page for 'user' type user
-            // router.push(`/user-profile/${responseData.userData.id}`);
             router.push(`/home`);
 
-        } catch (error: any) {
-            // console.log(error);
-            
+        } catch (error: any) {            
             setLoginError({
                 message: error.response ? error.response.data.msg : error.message,
                 errorType: error.response ? 'be-type' : 'local-network-error'
@@ -94,13 +92,42 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     const logout = async () => {
 
         try {
-            const data = await axios.post(`${baseURL}/api/v1/user/logout`, {}, { withCredentials: true });
+            await fetch(`${baseURL}/api/v1/user/logout`, {
+                method: 'POST',
+                credentials: 'include'
+            })
             setUser(null);
             setUserProfileData(null);
             setSingleJobData(null);
             router.push('/login')
         } catch (error) {
             console.log('something went wrong', error)
+        }
+    }
+
+    const profileInfo = async () => {
+        try {
+            const response = await fetch(`${baseURL}/api/v1/user/user-profile`, {
+                method: 'GET',
+                headers: {
+                    'Content-type': 'application/json'
+                },
+                credentials: 'include'
+            });
+
+            const responseData = await response.json();
+
+            setUser(responseData.data.userData);
+            setUserProfileData(responseData.data.profileData);
+            setLoginError(null);
+            // console.log('profile data', responseData);
+        } catch (error) {
+            setUser(null);
+            setUserProfileData(null);
+            setSingleJobData(null);
+            // console.log('profile error', error);
+        } finally {
+            setLoading(false);
         }
     }
 
@@ -120,8 +147,12 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         setSingleJobData(null)
     }
 
+    useEffect(() => {
+        profileInfo()
+    }, [])
+
     return (
-        <AuthContext.Provider value={{ user, userProfileData, singleJobData, login, logout, handleUserProfileData, handleUserJobData, handleDeleteUserJobData, resetLoginError, loginErrorStatus: loginError }}>
+        <AuthContext.Provider value={{ user, loading, userProfileData, singleJobData, login, logout, handleUserProfileData, handleUserJobData, handleDeleteUserJobData, resetLoginError, loginErrorStatus: loginError }}>
             {children}
         </AuthContext.Provider>
     )

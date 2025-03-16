@@ -6,37 +6,42 @@ import { JobCardDataProps } from "@/components/organisms/job-card/JobCard.types"
 
 export const useJobListingTemplate = (loader: RefObject<HTMLDivElement>, mainFilterRef: RefObject<HTMLDivElement>) => {
   const [state, dispatch] = useReducer(jobListingReducer, jobListingInitialState);
-  const { data, isLoading, jobFilters, queryParam, isResultsFound, resetFilters, toggleMoreFilters, defaultHeight, page, hasMore, showClearSearchField } = state;
+  const { data, isLoading, jobFilters, queryParam, isResultsFound, resetFilters, toggleMoreFilters, defaultHeight, page, hasMore, disableSearch } = state;
 
   const limit = "4";
 
   const clearSearch = useCallback(() => {
     // reset the filters
-    const jobFilterArr = {...jobFilters};
-    for(let key in jobFilterArr){
-      if(key === 'searchQuery'){
-        jobFilterArr[key] = "";
-      }else {
-        if(jobFilterArr[key].length > 0){
-          jobFilterArr[key] = []
+
+    if(!disableSearch){
+      const jobFilterArr = {...jobFilters};
+      for(let key in jobFilterArr){
+        if(key === 'searchQuery'){
+          jobFilterArr[key] = "";
+        }else {
+          if(jobFilterArr[key].length > 0){
+            jobFilterArr[key] = []
+          }
         }
       }
+  
+      dispatch({ type: 'set-data', payload: [] });
+      dispatch({ type: 'set-is-loading', payload: true })
+      dispatch({ type: 'set-job-filters', payload: jobFilterArr })
+      dispatch({ type: 'set-results-found', payload: true })
+      dispatch({ type: 'reset-filters', payload: true });
+      dispatch({ type: 'set-disable-search', payload: true });
+  
+      setTimeout(() => {
+        dispatch({ type: 'reset-filters', payload: false })
+      }, 10);
+  
+      handleFetchData({}, 1);
     }
-
-    dispatch({ type: 'set-show-clear-search-field', payload: false })
-    dispatch({ type: 'set-job-filters', payload: jobFilterArr })
-    dispatch({ type: 'set-results-found', payload: true })
-    dispatch({ type: 'reset-filters', payload: true })
-
-    setTimeout(() => {
-      dispatch({ type: 'reset-filters', payload: false })
-    }, 10);
-
-    handleFetchData({}, 1);
 
     // reset the isResultFound = true
     // reset filteredData = data
-  }, [jobFilters])
+  }, [jobFilters, disableSearch])
 
 
   const handleQueryConversion = () => {
@@ -59,6 +64,12 @@ export const useJobListingTemplate = (loader: RefObject<HTMLDivElement>, mainFil
 
       dispatch({ type: 'set-data', payload: [...data, ...jobsDataReceived] })
       dispatch({ type: 'set-has-more', payload: isMore });
+
+      if(jobsDataReceived.length === 0){
+        dispatch({ type: 'set-results-found', payload: false })
+      }else {
+        dispatch({ type: 'set-results-found', payload: true })
+      }
     })
     .catch(error => {
       console.log('fetch error', error)
@@ -69,37 +80,29 @@ export const useJobListingTemplate = (loader: RefObject<HTMLDivElement>, mainFil
   }, [queryParam])
 
   const handleSearch = useCallback(async () => {
-    console.log('handle search also running');
+    if(!disableSearch){
+      const totalFilterSelected = Object.keys(jobFilters).filter(item => jobFilters[item].length > 0);
+        if(totalFilterSelected.length > 0){  
+          dispatch({ type: 'set-data', payload: [] });
+          dispatch({ type: 'set-is-loading', payload: true });
+          dispatch({ type: 'set-disable-search', payload: true });
+          const resultQuery = handleQueryConversion();
+          handleFetchData(resultQuery, 1)
+          dispatch({ type: 'set-page', payload: 1 })
+        }
+    }
     
-    const totalFilterSelected = Object.keys(jobFilters).filter(item => jobFilters[item].length > 0);
-      if(totalFilterSelected.length > 0){
-        dispatch({ type: 'set-show-clear-search-field', payload: true });
-        const resultQuery = handleQueryConversion();
-        handleFetchData(resultQuery, 1)
-        dispatch({ type: 'set-page', payload: 1 })
-      }else{
-        dispatch({ type: 'set-show-clear-search-field', payload: false })
-      }
-    
-  }, [jobFilters, hasMore])
+  }, [jobFilters, hasMore, disableSearch])
 
   const handleOnKeyStroke = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     let inputValue = e.target.value;
-    
-    // if(searchQueryValue.length < 1){
-    //   inputValue = inputValue.trim();
-    // }
 
     if(inputValue.trim().length > 0) {
-      !showClearSearchField && dispatch({ type: 'set-show-clear-search-field', payload: true });
       dispatch({ type: 'set-job-filters', payload: {...jobFilters, searchQuery: inputValue} });
     }else {
-      showClearSearchField && dispatch({ type: 'set-show-clear-search-field', payload: false });
       dispatch({ type: 'set-job-filters', payload: {...jobFilters, searchQuery: ""} })
     }
-
-    // dispatch({ type: 'set-search-query', payload: inputValue })
-  }, [showClearSearchField])
+  }, [jobFilters])
 
   const handleFilteredItems = (filterItems: string[], filterId: string) => {
     dispatch({ type: 'set-job-filters', payload: {...jobFilters, [filterId]: filterItems} })
@@ -108,7 +111,7 @@ export const useJobListingTemplate = (loader: RefObject<HTMLDivElement>, mainFil
   const handleSearchOnEnterPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if(e.key === 'Enter'){
       if(jobFilters.searchQuery.length > 0){
-        handleSearch()
+        handleSearch();
       }
     }
   }
@@ -119,10 +122,16 @@ export const useJobListingTemplate = (loader: RefObject<HTMLDivElement>, mainFil
 
   const loadMoreCards = useCallback(() => {
     dispatch({ type: 'set-page', payload: page + 1 });
+    dispatch({ type: 'set-is-loading', payload: true })
   }, [page]);
 
   useEffect(() => {
-    console.log(hasMore)
+    const searchDisabled = Object.keys(jobFilters).every((key) => jobFilters[key].length === 0);
+
+    dispatch({ type: 'set-disable-search', payload: searchDisabled });
+  }, [jobFilters])
+
+  useEffect(() => {
     if(hasMore) {
       const resultQuery = handleQueryConversion();
       handleFetchData(resultQuery, page, data);
@@ -136,14 +145,9 @@ export const useJobListingTemplate = (loader: RefObject<HTMLDivElement>, mainFil
   useEffect(() => {
     if(mainFilterRef.current){
       if(toggleMoreFilters){
-        dispatch({ type: 'set-show-clear-search-field', payload: false })
         mainFilterRef.current.style.height = defaultHeight+'px';
       }else{
         mainFilterRef.current.style.height = 0+'px';
-
-        if(jobFilters.searchQuery.length > 0) {
-          dispatch({ type: 'set-show-clear-search-field', payload: true })
-        }
       }
     } 
   }, [toggleMoreFilters, jobFilters.searchQuery]);
@@ -173,8 +177,8 @@ export const useJobListingTemplate = (loader: RefObject<HTMLDivElement>, mainFil
     toggleMoreFilters,
     hasMore,
     loadMoreCards,
-    showClearSearchField,
     jobFilters,
-    data
+    data,
+    disableSearch
   };
 };

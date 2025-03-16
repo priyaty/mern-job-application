@@ -113,3 +113,11 @@
         height: 100%;
     }
 }
+
+.no-results-wrapper {
+    grid-column: 1/-1;
+    text-align: center;
+    font-weight: 700;
+    white-space: pre-line;
+    line-height: 1.6;
+}

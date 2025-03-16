@@ -36,7 +36,7 @@ export const useLoginTemplate = (handleSubmit: Function, response: any) => {
         dispatch({ type: 'set-login-error-message', payload: fieldErrorMessages })
 
         if(!fieldErrorMessages.fieldErrors.email && !fieldErrorMessages.fieldErrors.password){
-            dispatch({ type: 'set-is-valid-data', payload: true })
+            dispatch({ type: 'set-is-valid-data', payload: true });
         }
     }
 
@@ -51,7 +51,7 @@ export const useLoginTemplate = (handleSubmit: Function, response: any) => {
                 dispatch({ type: 'set-is-valid-data', payload: false })
             }, 1)
         }
-    }, [isValidData])
+    }, [isValidData, loginData])
 
     useEffect(() => {        
         if(response !== null){
