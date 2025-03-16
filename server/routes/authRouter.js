@@ -4,15 +4,16 @@ import { validateLoginInput, validatePasswordChangeInput, validateRegisterInput,
 import { decryptRequestBody } from "../middleware/decryptionMiddleware.js";
 import { changePassword, deleteUser, getCurrentUser, updateUser } from "../controllers/userController.js";
 import { verifyToken } from "../middleware/verifyToken.js";
+import { verifyUser } from "../middleware/verifyUser.js";
 
 const router = Router();
 
 router.route('/register').post(decryptRequestBody, validateRegisterInput, register);
 router.route('/login').post(validateLoginInput, login);
 router.route('/logout').post(logout);
-router.route('/user-profile').get(verifyToken, getCurrentUser);
-router.route('/update-user').put(verifyToken, validateUpdateUser, updateUser);
-router.route('/delete-user').delete(verifyToken, deleteUser);
-router.route('/change-password').put(verifyToken, decryptRequestBody, validatePasswordChangeInput, changePassword);
+router.route('/user-profile').get(verifyToken, verifyUser, getCurrentUser);
+router.route('/update-user').put(verifyToken, verifyUser, validateUpdateUser, updateUser);
+router.route('/delete-user').delete(verifyToken, verifyUser, deleteUser);
+router.route('/change-password').put(verifyToken, verifyUser, decryptRequestBody, validatePasswordChangeInput, changePassword);
 
 export default router;

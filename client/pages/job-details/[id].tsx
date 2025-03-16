@@ -1,6 +1,6 @@
 // for admin only
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import { JobDetailTemplate } from "@/components/templates/job-detail-template";
 import axios, { AxiosError } from "axios";
@@ -8,6 +8,7 @@ import { baseURL } from "@/utils/constant";
 import { GenericObjectType } from "@/types/generic.types";
 import { PageTransition } from "@/components/layouts/page-transition";
 import Head from "next/head";
+import withAuth from "@/hoc/withAuth";
 
 const JobDetails = () => {
   const router = useRouter();

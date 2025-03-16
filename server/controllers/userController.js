@@ -4,8 +4,7 @@ import { hashPassword } from "../utils/passwordUtils.js";
 
 export const getCurrentUser = async (req, res) => {
     try {
-        const user = await User.findOne({ _id: req.decoded.userId });
-        if (!user) return res.status(StatusCodes.NOT_FOUND).json({ message: 'User not found' });
+        const user = req.user;
 
         const dataToSend = {
             userData: {
@@ -31,15 +30,9 @@ export const getCurrentUser = async (req, res) => {
 
 export const updateUser = async (req, res) => {
 
-    // TODO: Cookie verification pending
-    // TODO: If cookie is valid, allow the update else send a error response and logout the user on the client side
-
     try {
-        const userId = req.decoded.userId;
         const userData = req.body;
-
-        const user = await User.findOne({ _id: userId });
-        if(!user) return res.status(StatusCodes.NOT_FOUND).json({ msg: 'user not found' });
+        const userId = req.user._id;
 
         const dataToUpdate = userData;
         const userUpdate = await User.findOneAndUpdate({ _id: userId }, dataToUpdate, { new: true } );
@@ -52,16 +45,11 @@ export const updateUser = async (req, res) => {
 }
 
 export const deleteUser = async (req, res) => {
-    // TODO: cookie verification is mandatory here
-
     try {
-        const userId = req.decoded.userId;
+        const userId = req.user._id;
 
-        const user = await User.findOne({ _id: userId });
-
-        if(!user) return res.status(StatusCodes.NOT_FOUND).json({ msg: 'user not found' });
-
-        await User.findOneAndDelete({ _id: userId });
+        const response = await User.findOneAndDelete({ _id: userId });
+        console.log('delete user', response)
         res.status(StatusCodes.OK).json({ msg: 'Account has been deleted successfully' })
 
     } catch(error) {
@@ -71,16 +59,9 @@ export const deleteUser = async (req, res) => {
 }
 
 export const changePassword = async (req, res) => {
-    console.log('verifytoken change password');
-    // const userId = req.params.id;
-    // console.log('user', req.decoded.userId)
     
     try {
-        const userId = req.decoded.userId;
-
-        const user = await User.findOne({ _id: userId });
-
-        if(!user) return res.status(StatusCodes.NOT_FOUND).json({ msg: 'user not found' });
+        const userId = req.user._id;
 
         const hashedPassword = await hashPassword(req.body.confirmPassword);
 

@@ -1,7 +1,19 @@
 import { baseURL } from "@/utils/constant";
-import axios from "axios";
 
 export async function getDataSingleJobData(id: string) {
-    const res = await axios.get(`${baseURL}/api/v1/jobs/${id}`);
-    return res.data;
+  const response = await fetch(`${baseURL}/api/v1/jobs/${id}`, {
+    method: "GET",
+    headers: {
+      "Content-type": "application/json",
+    },
+    credentials: "include",
+  });
+
+  const responseData = await response.json();
+
+  if(!response.ok) {
+    throw new Error('Forbidden!!!')
   }
+
+  return responseData;
+}
