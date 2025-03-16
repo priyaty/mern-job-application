@@ -13,7 +13,10 @@ import { verifyAdmin } from "../middleware/verifyAdmin.js";
 
 const jobRouter = Router();
 
-jobRouter.route("/").get(getJobs).post(validateJobInput, createJob);
+jobRouter
+  .route("/")
+  .get(getJobs)
+  .post(verifyToken, verifyUser, verifyAdmin, validateJobInput, createJob);
 jobRouter
   .route("/:id")
   .get(verifyToken, verifyUser, verifyAdmin, getSingleJob)

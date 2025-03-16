@@ -32,7 +32,6 @@ const JobDetails = () => {
     }
 
     try {
-      // await axios.delete(`${baseURL}/api/v1/jobs/${id}`);
       const response = await fetch(`${baseURL}/api/v1/jobs/${id}`, {
         method: 'DELETE',
         headers: { 'Content-type': 'application/json' },
@@ -43,11 +42,8 @@ const JobDetails = () => {
         throw new Error('Job could not be deleted.')
       }
 
-      // Redirect to the listing page after deleting the job
-      // router.push("/job-listing");
       setIsJobDeleted(true)
     } catch (error) {
-      // console.log('there is some error', error)
       if (error) {
         const axiosError = error as AxiosError<{ msg: any }>; // ✅ Define response type
 
@@ -55,7 +51,6 @@ const JobDetails = () => {
           errorMessage: axiosError?.response?.data?.msg,
         });
       }
-      // console.error('update failed', error);
     }
   };
 
