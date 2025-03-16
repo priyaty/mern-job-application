@@ -10,6 +10,7 @@ const Home = () => {
 
   return (
     <div>
+      home page
         <Button buttonCopy='Profile page' href={`/user-profile/${user?.id}`} />
         {user?.userType === "admin" && <Button buttonCopy='Add Job' href={`/job-add`} />}
         {<Button buttonCopy='Change Password' href={`/change-password`} />}

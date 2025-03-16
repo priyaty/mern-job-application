@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@auth/core": "^0.34.2",
     "@types/crypto-js": "^4.2.2",
     "axios": "^1.7.2",
     "crypto-js": "^4.2.0",
