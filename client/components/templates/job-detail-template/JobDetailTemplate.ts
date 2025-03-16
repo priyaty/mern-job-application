@@ -18,7 +18,7 @@ const formDataStructure: FormDataProps = {
   topSkills: [],
 };
 
-export const useJobDetailTemplate = (id: string, response: any, handleUpdatedJob: (data: FormDataProps) => void, handleDeleteJob: (id: string) => void) => {
+export const useJobDetailTemplate = (id: string, response: any, handleUpdatedJob: (data: FormDataProps) => void, handleDeleteJob: (id: string) => void, jobDeleted: boolean, handleOpenModal: (id: string) => void, handleCloseModal: () => void) => {
     const [jobData, setJobData] = useState<JobDataProps | null>(null);
     const [ updatedJobData, setUpdatedJobData ] = useState<JobDataProps>(formDataStructure);
     const [disableSubmit, setDisableSubmit] = useState(true);
@@ -34,12 +34,12 @@ export const useJobDetailTemplate = (id: string, response: any, handleUpdatedJob
     // NOTE: Please ensure that input component's don't re-render unnecessarily. i.e the handleChange fn should not render for all. only the one the user is typing in should be allowed to re-render.
   
     const handleSubmit = useCallback(() => {
-      if(disableSubmit){
+      if(!disableSubmit){
         handleUpdatedJob(updatedJobData);
         handleUserJobData(updatedJobData);
         setDisableSubmit(true);
       }
-    }, [updatedJobData]);
+    }, [updatedJobData, disableSubmit]);
   
     const onChangeHandler = useCallback((
       e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -47,7 +47,7 @@ export const useJobDetailTemplate = (id: string, response: any, handleUpdatedJob
       let jobItem = {...updatedJobData};
       jobItem[e.target.name as string] = e.target.value.trim().length === 0 ? null : e.target.value.trim();
       setUpdatedJobData(jobItem);
-    }, [updatedJobData])
+    }, [updatedJobData]);
   
     const handleSelectedRadioValue = useCallback((name: string, value: string | string[]) => {
       let jobItem = {...updatedJobData};
@@ -59,6 +59,11 @@ export const useJobDetailTemplate = (id: string, response: any, handleUpdatedJob
       handleDeleteJob(id);
       handleDeleteUserJobData();
     }, [id]);
+
+    const handleRedirectToListPage = () => {
+      handleCloseModal();
+      router.push('/job-listing');
+    }
   
     useEffect(() => {
       if(jobData !== null){
@@ -144,7 +149,13 @@ export const useJobDetailTemplate = (id: string, response: any, handleUpdatedJob
   
     useEffect(() => {
       successMessage && setFieldErrorMessages({});
-    }, [successMessage])
+    }, [successMessage]);
+
+    useEffect(() => {
+      if(jobDeleted) {
+        handleOpenModal('success-job-delete-modal')
+      }
+    }, [jobDeleted])
 
     return {
         jobData,
@@ -153,6 +164,7 @@ export const useJobDetailTemplate = (id: string, response: any, handleUpdatedJob
         onChangeHandler,
         handleSelectedRadioValue,
         handleSubmit,
-        handleDeleteJobButton
+        handleDeleteJobButton,
+        handleRedirectToListPage
     }
 }

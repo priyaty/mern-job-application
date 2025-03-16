@@ -1,9 +1,9 @@
 // for admin only
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { useRouter } from "next/router";
 import { JobDetailTemplate } from "@/components/templates/job-detail-template";
-import axios, { AxiosError } from "axios";
+import { AxiosError } from "axios";
 import { baseURL } from "@/utils/constant";
 import { GenericObjectType } from "@/types/generic.types";
 import { PageTransition } from "@/components/layouts/page-transition";
@@ -20,6 +20,8 @@ const JobDetails = () => {
     errors?: GenericObjectType[] | string;
   }>({});
 
+  const [ isJobDeleted, setIsJobDeleted ] = useState<boolean>(false);
+
   const handleJobDelete = async (id: string) => {
     // if there is no internet connection
     if (!navigator.onLine) {
@@ -30,10 +32,20 @@ const JobDetails = () => {
     }
 
     try {
-      await axios.delete(`${baseURL}/api/v1/jobs/${id}`);
+      // await axios.delete(`${baseURL}/api/v1/jobs/${id}`);
+      const response = await fetch(`${baseURL}/api/v1/jobs/${id}`, {
+        method: 'DELETE',
+        headers: { 'Content-type': 'application/json' },
+        credentials: 'include'
+      });
+
+      if(!response.ok) {
+        throw new Error('Job could not be deleted.')
+      }
 
       // Redirect to the listing page after deleting the job
-      router.push("/job-listing");
+      // router.push("/job-listing");
+      setIsJobDeleted(true)
     } catch (error) {
       // console.log('there is some error', error)
       if (error) {
@@ -48,8 +60,6 @@ const JobDetails = () => {
   };
 
   const handleJobData = async (data: any) => {
-
-    console.log('UPDATEJOB')
     // if there is no internet connection
     if (!navigator.onLine) {
       setRequestStatus({
@@ -59,9 +69,6 @@ const JobDetails = () => {
     }
 
     try {
-      // const response = await axios.put(`${baseURL}/api/v1/jobs/${id}`, data);
-      // const responseData = response.data;
-
       const response = await fetch(`${baseURL}/api/v1/jobs/${id}`, {
           method: 'PUT',
           headers: {
@@ -71,11 +78,11 @@ const JobDetails = () => {
           body: JSON.stringify(data)
       });
 
-      console.log('response', response)
+      if(!response.ok){
+        throw new Error('Job could not be updated.')
+      }
 
       const responseData = await response.json();
-
-      console.log('responseData', responseData)
 
       setRequestStatus({
         successMessage: responseData.msg,
@@ -108,6 +115,7 @@ const JobDetails = () => {
           handleUpdatedJob={handleJobData}
           response={requestStatus}
           handleDeleteJob={handleJobDelete}
+          jobDeleted={isJobDeleted}
         />
         ;
       </PageTransition>
