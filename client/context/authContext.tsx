@@ -70,7 +70,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             });
 
             
-            console.log('Login response', loginResponse);
+            // console.log('Login response', loginResponse);
 
             const loginResponseData = await loginResponse.json();
 
@@ -118,6 +118,9 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
                 errorType: error.response ? 'be-type' : 'local-network-error'
             })
         }
+         finally {
+            setLoading(false);
+         }
     }
 
     const logout = async () => {
