@@ -27,16 +27,18 @@ const ProfileTemplate: React.FC<ProfileTemplateProps> = ({ id }) => {
     handleDeleteAccount,
     user,
     disableSubmit,
-    successState
+    successState,
+    errorMessage
   } = useProfileTemplate(id);
 
   return (
     <>
       {openModalId === 'delete-profile-modal' && <Modal message="Are you sure you want to delete your profile?" primaryCtaCopy="Yes, Delete My Profile" primaryCtaHandler={handleDeleteAccount} secondaryCtaCopy="No, Keep My Profile" secondaryCtaHandler={handleCloseModal} handleClose={handleCloseModal} />}
       <div className={`content-wrapper`}>
-        {successState && (
-          <StatusMessage isSuccess className={styles["status-message"]}>
-            {successState}
+        {(successState.length > 0 || errorMessage.length > 0) && (
+          <StatusMessage isSuccess={successState.length > 0} isError={errorMessage.length > 0} className={styles["status-message"]}>
+            {successState.length > 0 && successState}
+            {errorMessage.length > 0 && errorMessage}
           </StatusMessage>
         )}
         {user && (

@@ -1,16 +1,18 @@
 import { useAuth } from "@/context/authContext";
 import { GenericObjectType } from "@/types/generic.types";
 import { baseURL } from "@/utils/constant";
-import axios from "axios";
+import { useOnlineStatus } from "@/utils/useOnlineStatus";
 import { useEffect, useState } from "react";
 
 export const useProfileTemplate = (id: string) => {
   const [user, setUser] = useState<GenericObjectType | null>(null);
   const [newData, setNewData] = useState<GenericObjectType | null>(null);
   const [disableSubmit, setDisableSubmit] = useState(true);
-  const [successState, setSuccessState] = useState<string | null>(null);
+  const [successState, setSuccessState] = useState<string>("");
+  const [ errorMessage, setErrorMessage ] = useState<string>("");
 
   const { logout, handleUserProfileData, userProfileData } = useAuth();
+  const { isOnline, onlineMessageStatus } = useOnlineStatus();
 
   const onChangeHandler = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -26,6 +28,12 @@ export const useProfileTemplate = (id: string) => {
   // }
 
   const handleSubmit = async () => {
+
+    if(!isOnline){
+      setErrorMessage('Connection Error. Could not update. Please try after some time.');
+      return;
+    }
+
     try {
       const response = await fetch(`${baseURL}/api/v1/user/update-user`, {
         method: 'PUT',
@@ -45,30 +53,57 @@ export const useProfileTemplate = (id: string) => {
       setUser(newData);
       handleUserProfileData({...newData});
       setTimeout(() => {
-        setSuccessState(null);
+        setSuccessState("");
       }, 3000);
   
     } catch (error) {
       logout();
-    }
-      
+    }  
   };
 
-  const handleDeleteAccount = () => {
+  const handleDeleteAccount = async () => {
     console.log("delete account");
 
     // A popup should appear to confirm the deletion of account
-    axios
-      .delete(`${baseURL}/api/v1/user/delete-user/${id}`, {
-        withCredentials: true,
-      })
-      .then(() => {
-        logout();
-      })
-      .catch((error) => {
-        console.error("Error deleting account", error);
+    // axios
+    //   .delete(`${baseURL}/api/v1/user/delete-user`, {
+    //     withCredentials: true,
+    //   })
+    //   .then(() => {
+    //     logout();
+    //   })
+    //   .catch((error) => {
+    //     console.error("Error deleting account", error);
+    //   });
+
+    try {
+      const response = await fetch(`${baseURL}/api/v1/user/update-user`, {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include'
       });
+
+      if(!response.ok) {
+        throw new Error();
+      }
+
+      logout();
+
+    } catch (error) {
+      logout();
+    }
   };
+
+  useEffect(() => {
+    if(onlineMessageStatus){
+      setErrorMessage('');
+      setSuccessState('Internet restored. You can now retry.');
+
+      setTimeout(() => {
+        setSuccessState("");
+      }, 3000);
+    }
+  }, [onlineMessageStatus])
 
   useEffect(() => {
     setUser(userProfileData);
@@ -92,5 +127,6 @@ export const useProfileTemplate = (id: string) => {
     user,
     disableSubmit,
     successState,
+    errorMessage
   };
 };
