@@ -1,5 +1,5 @@
 import { classNames } from "@/utils/class-names";
-import React, { useEffect, useRef } from "react";
+import React, { useRef } from "react";
 import styles from "./FieldRow.module.scss";
 import SvgIcon from "@/components/atoms/svg-icon";
 import { FieldRowProps } from "./FieldRow.types";
@@ -34,9 +34,9 @@ const FieldRow: React.FC<FieldRowProps> = ({
     togglePasswordVisibility,
   } = useFieldRow(inputFieldRef, textareaFieldRef, clearField, isDisabled);
 
-  useEffect(() => {
-    console.log('change handler referende is created again')
-  }, [onChange])
+  // useEffect(() => {
+  //   console.log('change handler referende is created again')
+  // }, [onChange])
 
   return (
     <div

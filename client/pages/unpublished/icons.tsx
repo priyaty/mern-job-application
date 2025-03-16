@@ -43,7 +43,7 @@ export const getStaticProps: GetStaticProps<IconsPageProps> = async () => {
     const filePath = path.join(folderPath, filename);
     const fileContent = fs.readFileSync(filePath, 'utf-8');
 
-    console.log(filePath);
+    // console.log(filePath);
     
     return {
       filename,

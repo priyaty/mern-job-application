@@ -8,6 +8,7 @@ import { baseURL } from "@/utils/constant";
 import { GenericObjectType } from "@/types/generic.types";
 import { PageTransition } from "@/components/layouts/page-transition";
 import Head from "next/head";
+import withAuth from "@/hoc/withAuth";
 
 const JobDetails = () => {
   const router = useRouter();
@@ -83,17 +84,9 @@ const JobDetails = () => {
         successMessage: responseData.msg,
       });
     } catch (error) {
-      // console.log('there is some error', error)
-      if (error) {
-        const axiosError = error as AxiosError<{ errors: any }>; // ✅ Define response type
-
-        setRequestStatus({
-          errorMessage:
-            "Failed to Update the Job. Please check the fields again.",
-          errors: axiosError.response?.data?.errors,
-        });
-      }
-      // console.error('update failed', error);
+      setRequestStatus({
+        errorMessage: error as string
+      });
     }
   };
 
@@ -118,5 +111,4 @@ const JobDetails = () => {
   );
 };
 
-// export default withAuth(JobDetails, ['admin']);
-export default JobDetails;
+export default withAuth(JobDetails, ['admin']);

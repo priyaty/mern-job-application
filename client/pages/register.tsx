@@ -7,6 +7,7 @@ import CryptoJS from 'crypto-js';
 import { GenericObjectType } from '@/types/generic.types'
 import { useRouter } from 'next/router'
 import { PageTransition } from '@/components/layouts/page-transition'
+import withNoAuth from '@/hoc/withNoAuth'
 
 const Register = () => {
   const [ requestStatus, setRequestStatus ] = useState<{
@@ -71,5 +72,11 @@ const Register = () => {
     </>
   )
 }
+
+export const getServerSideProps = withNoAuth(async () => {
+  return {
+    props: {}, // Pass any props if needed
+  };
+});
 
 export default Register

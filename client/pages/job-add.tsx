@@ -5,8 +5,6 @@ import AddJobTemplate from '@/components/templates/add-job-template';
 import withAuth from '@/hoc/withAuth';
 import { GenericObjectType } from '@/types/generic.types';
 import { baseURL } from '@/utils/constant';
-import axios, { AxiosError } from 'axios';
-// import withAuth from '@/hoc/withAuth'
 import Head from 'next/head';
 import React, { useState } from 'react'
 
@@ -30,27 +28,6 @@ const JobAdd = () => {
     }
 
     // if connection is available
-    // axios.post(`${baseURL}/api/v1/jobs`, dataToBeSent, {
-    //   headers: {
-    //     'Content-Type': 'application/json'
-    //   }
-    // })
-    // .then(response => {
-
-    //   // show success message
-    //   setRequestStatus({
-    //     status: response.status,
-    //     message: response.data.msg
-    //   })
-
-    //   // router.push('/login')
-    // })
-    // .catch(error => {
-    //   setRequestStatus({
-    //     status: error.response.status,
-    //     errors: error.response.data.errors,
-    //   })
-    // })
     try {
       const response = await fetch(`${baseURL}/api/v1/jobs`, {
         method: 'POST',
