@@ -24,6 +24,7 @@ interface JobDetailTemplateProps {
   id: string;
   handleUpdatedJob: (data: FormDataProps) => void;
   handleDeleteJob: (id: string) => void;
+  jobDeleted: boolean;
   response: any;
 }
 
@@ -36,6 +37,7 @@ export const JobDetailTemplate: React.FC<JobDetailTemplateProps> = ({
   handleUpdatedJob,
   response,
   handleDeleteJob,
+  jobDeleted
 }) => {
   const { successMessage, errorMessage } = response;
 
@@ -53,13 +55,18 @@ export const JobDetailTemplate: React.FC<JobDetailTemplateProps> = ({
     handleSelectedRadioValue,
     handleSubmit,
     handleDeleteJobButton,
-  } = useJobDetailTemplate(id, response, handleUpdatedJob, handleDeleteJob);
+    handleRedirectToListPage
+  } = useJobDetailTemplate(id, response, handleUpdatedJob, handleDeleteJob, jobDeleted, handleOpenModal, handleCloseModal);
 
   if (!jobData) return <p>Loading...</p>;
 
   return (
     <>
       {openModalId === 'delete-job-modal' && <Modal message="Are you sure you want to delete this job?" primaryCtaCopy="Yes, Delete this Job" primaryCtaHandler={handleDeleteJobButton} secondaryCtaCopy="No, Keep this Job" secondaryCtaHandler={handleCloseModal} handleClose={handleCloseModal} />}
+
+      {openModalId === 'success-job-delete-modal' && <Modal message="The Job is successfully deleted" primaryCtaCopy="Ok" primaryCtaHandler={handleRedirectToListPage} handleClose={handleCloseModal} />}
+
+
       <div className={`content-wrapper`}>
         {(successMessage || errorMessage) && (
           <StatusMessage
