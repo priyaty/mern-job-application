@@ -1,29 +1,19 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useReducer, useState } from "react";
 import { getDataSingleJobData } from "./JobDetailTemplate.server";
-import { JobDataProps } from ".";
-import { GenericObjectType } from "@/types/generic.types";
 import { FormDataProps } from "../add-job-template";
 import { salaryRegEx } from "@/utils/regex";
 import { useAuth } from "@/context/authContext";
 import { useRouter } from "next/router";
-
-const formDataStructure: FormDataProps = {
-  companyName: null,
-  employmentType: null,
-  locationType: null,
-  location: null,
-  role: null,
-  salary: null,
-  seniorityLevel: null,
-  topSkills: [],
-};
+import { jobDetailInitialState, jobDetailReducer } from "./JobDetailTemplate.state";
 
 export const useJobDetailTemplate = (id: string, response: any, handleUpdatedJob: (data: FormDataProps) => void, handleDeleteJob: (id: string) => void, jobDeleted: boolean, handleOpenModal: (id: string) => void, handleCloseModal: () => void) => {
-    const [jobData, setJobData] = useState<JobDataProps | null>(null);
-    const [ updatedJobData, setUpdatedJobData ] = useState<JobDataProps>(formDataStructure);
-    const [disableSubmit, setDisableSubmit] = useState(true);
-    const [fieldErrorMessages, setFieldErrorMessages] =
-        useState<GenericObjectType>({});
+    // const [jobData, setJobData] = useState<JobDataProps | null>(null);
+    // const [ updatedJobData, setUpdatedJobData ] = useState<JobDataProps>(formDataStructure);
+    // const [disableSubmit, setDisableSubmit] = useState<boolean>(true);
+    // const [fieldErrorMessages, setFieldErrorMessages] =
+    //     useState<GenericObjectType>({});
+    const [ state, dispatch ] = useReducer(jobDetailReducer, jobDetailInitialState);
+    const { jobData, updatedJobData, disableSubmit, fieldErrorMessages } = state;
   
     const { successMessage, errors } = response;
 
@@ -37,7 +27,7 @@ export const useJobDetailTemplate = (id: string, response: any, handleUpdatedJob
       if(!disableSubmit){
         handleUpdatedJob(updatedJobData);
         handleUserJobData(updatedJobData);
-        setDisableSubmit(true);
+        dispatch({ type: 'set-disabled-submit', payload: true })
       }
     }, [updatedJobData, disableSubmit]);
   
@@ -46,13 +36,13 @@ export const useJobDetailTemplate = (id: string, response: any, handleUpdatedJob
     ) => {
       let jobItem = {...updatedJobData};
       jobItem[e.target.name as string] = e.target.value.trim().length === 0 ? null : e.target.value.trim();
-      setUpdatedJobData(jobItem);
+      dispatch({ type: 'set-updated-job-data', payload: jobItem })
     }, [updatedJobData]);
   
     const handleSelectedRadioValue = useCallback((name: string, value: string | string[]) => {
       let jobItem = {...updatedJobData};
       jobItem[name as string] = value;
-      setUpdatedJobData(jobItem);
+      dispatch({ type: 'set-updated-job-data', payload: jobItem })
     }, [updatedJobData]);
   
     const handleDeleteJobButton = useCallback(() => {
@@ -91,7 +81,7 @@ export const useJobDetailTemplate = (id: string, response: any, handleUpdatedJob
             isDataChanged = isDataChanged || isChanged;
           }
   
-          setDisableSubmit(!isDataChanged)
+          dispatch({ type: 'set-disabled-submit', payload: !isDataChanged })
         }
       }
     }, [updatedJobData, jobData])
@@ -100,8 +90,8 @@ export const useJobDetailTemplate = (id: string, response: any, handleUpdatedJob
       if(singleJobData === null) {
         getDataSingleJobData(id)
           .then((data) => {
-            setJobData(data.job);
-            setUpdatedJobData(data.job);
+            dispatch({ type: 'set-job-data', payload: data.job });
+            dispatch({ type: 'set-updated-job-data', payload: data.job })
             handleUserJobData({...data.job, id})
           })
           .catch(error => {
@@ -113,8 +103,8 @@ export const useJobDetailTemplate = (id: string, response: any, handleUpdatedJob
         if(singleJobData.id !== id){
           getDataSingleJobData(id)
           .then((data) => {
-            setJobData(data.job);
-            setUpdatedJobData(data.job);
+            dispatch({ type: 'set-job-data', payload: data.job })
+            dispatch({ type: 'set-updated-job-data', payload: data.job })
             handleUserJobData({...data.job, id})
           })
           .catch(error => {
@@ -122,8 +112,8 @@ export const useJobDetailTemplate = (id: string, response: any, handleUpdatedJob
             router.push('/job-listing')
           });
         }else {
-          setJobData(singleJobData);
-          setUpdatedJobData(singleJobData);
+          dispatch({ type: 'set-job-data', payload: singleJobData })
+          dispatch({ type: 'set-updated-job-data', payload: singleJobData })
         }
 
       }
@@ -143,12 +133,12 @@ export const useJobDetailTemplate = (id: string, response: any, handleUpdatedJob
           errorMessagesObject = { ...errorMessagesObject, ...errorObject };
         }
   
-        setFieldErrorMessages(errorMessagesObject);
+        dispatch({ type: 'set-field-error-messages', payload: errorMessagesObject })
       }
     }, [errors]);
   
     useEffect(() => {
-      successMessage && setFieldErrorMessages({});
+      successMessage && dispatch({ type: 'set-field-error-messages', payload: {} });
     }, [successMessage]);
 
     useEffect(() => {
