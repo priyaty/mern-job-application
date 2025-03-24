@@ -6,8 +6,6 @@ export const getCurrentUser = async (req, res) => {
     try {
         const user = req.user;
 
-        console.log('user', req.user)
-
         const dataToSend = {
             userData: {
                 id: user._id,

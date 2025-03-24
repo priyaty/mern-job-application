@@ -18,6 +18,7 @@
         border: $default-border;
         margin-top: 10px;
         padding: 20px;
+        background: $white;
         
         @include tablets{
             margin-top: 20px;
