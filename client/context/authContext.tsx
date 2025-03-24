@@ -137,19 +137,26 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     const checkAuth = async () => {
         checkConnection();
 
-        const response = await fetch(`${baseURL}/api/v1/user/verify`, {
-            method: 'POST',
-            credentials: 'include'
-        });
+        try {
+            const response = await fetch(`${baseURL}/api/v1/user/verify`, {
+                method: 'POST',
+                credentials: 'include'
+            });
 
-        if(!response.ok) throw new Error();
+            if(!response.ok) throw new Error();
 
-        const responseData = await response.json();
+            const responseData = await response.json();
 
-        setUser(responseData.data.userData);
-        setUserProfileData(responseData.data.profileData);
-        setIsTokenValid(true);
-        setLoading(false);
+            setUser(responseData.data.userData);
+            setUserProfileData(responseData.data.profileData);
+            setIsTokenValid(true)
+        } catch (error) {
+            setUser(null);
+            setUserProfileData(null);
+            setIsTokenValid(false);
+        } finally {
+            setLoading(false);
+        }
     }
 
     const setTokenValidity = (status: boolean) => {
