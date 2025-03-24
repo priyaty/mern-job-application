@@ -19,3 +19,11 @@
     opacity: 1;
     visibility: visible;
 }
+
+@mixin hover-only {
+    @media (hover: hover) {
+        &:hover {
+            @content;
+        }
+    }
+}

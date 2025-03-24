@@ -27,10 +27,10 @@ const JobCard: React.FC<JobCardProps> = ({ className, data, index, handleJobAppl
     <>
         {!loaded && <CardLoader />}
         {loaded && <div className={classNames(`${styles.wrapper} ${!showCard ? styles['is-hidden'] : ""} ${className}`)}>
-            <div className={classNames(`${styles.header}`)}>
-                {/* <CompanyLogo src={`/company-logos/${companyLogo}.svg`} alt={companyName} height={40} width={40} className={styles.logo} /> */}
+            {/* <div className={classNames(`${styles.header}`)}>
+                <CompanyLogo src={`/company-logos/${companyLogo}.svg`} alt={companyName} height={40} width={40} className={styles.logo} />
                 <div className={styles['date-posted']}>{datePosted}</div>
-            </div>
+            </div> */}
             <div className={classNames(`${styles['company-name']}`)}>{companyName}</div>
             <h3 className={classNames(`h3 ${styles.role}`)}>{role}</h3>
             <div className={styles.location}>

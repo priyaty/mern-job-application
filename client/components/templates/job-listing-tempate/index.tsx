@@ -42,7 +42,8 @@ const JobListingTemplate = () => {
     hasMore,
     loadMoreCards,
     jobFilters,
-    disableSearch
+    disableSearch,
+    windowSize
   } = useJobListingTemplate(loader, mainFiltersRef);
 
   return (
@@ -71,6 +72,12 @@ const JobListingTemplate = () => {
             </div>
 
             <div className={styles['main-filters-area']} ref={mainFiltersRef}>
+              {windowSize.width < 768 && <div className={styles['m-filters-header']}>
+                <p className={styles['m-filter-header-copy']}>More Filters</p>
+                <button className={styles['m-close-filters-button']} onClick={handleMoreFilterToggle}>
+                <SvgIcon name="close" className={styles['m-filters-close-icon']} />
+              </button>
+                </div>}
               <div className={styles["filters"]}>
                 <FilterDropdown
                   id="employmentType"
