@@ -47,7 +47,7 @@ const Header = () => {
           >
             <Link href={`/user-profile/${user.id}`} className={styles['greeting-block']}>
               Hey! {userProfileData?.firstName}
-              <Visual src={'/wave-hand.png'} alt="wave" fill className={styles['wave-image']} />
+              <Visual src={'/wave-hand.png'} alt="wave" fill className={styles['wave-image']} sizes="20" />
             </Link>
             <button
               className={styles["hamburger-button"]}
