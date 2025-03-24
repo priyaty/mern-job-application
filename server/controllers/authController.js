@@ -2,12 +2,6 @@ import User from "../models/UserModel.js";
 import { StatusCodes } from "http-status-codes";
 import { createJWT } from "../utils/tokenUtils.js";
 import { comparePassword, hashPassword } from "../utils/passwordUtils.js";
-import jwt from "jsonwebtoken";
-
-// export const getAllUsers = async (req, res) => {
-//     const users = await User.find({});
-//     res.status(StatusCodes.OK).json({ msg: 'here are the users', users })
-// }
 
 export const register = async (req, res) => {
   const receivedData = req.body;

@@ -9,27 +9,8 @@ type TokenResponse = {
 export async function checkToken(
   context: GetServerSidePropsContext
 ): Promise<GetServerSidePropsResult<TokenResponse>> {
-  // const cookies = context.req.headers.cookie;
-  // const isTokenValid = cookies ? true : false;
-
-  // if (!isTokenValid) {
-  //   return {
-  //     props: {
-  //       isTokenValid: false,
-  //     },
-  //   };
-  // }
-
-  // return {
-  //   props: {
-  //     isTokenValid
-  //   },
-  // };
 
   const { req } = context;
-  // const cookies = req.headers.cookie || '';
-  // const parsedCookies = cookie.parse(cookies);
-  // const token = parsedCookies.token;
   const cookies = req.headers?.cookie;
 
   if (!cookies) {
@@ -55,5 +36,3 @@ export async function checkToken(
     });
   }
 }
-
-// export async function checkToken(context: GetServerSidePropsContext): Promise<GetServerSidePropsResult<{ user: User }>> {

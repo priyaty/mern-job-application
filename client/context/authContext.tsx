@@ -109,8 +109,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
         } catch (error: any) {
 
-            // console.log('login error', error)
-
             setLoginError({
                 message: error.response ? error.response.data.msg : error.message,
                 errorType: error.response ? 'be-type' : 'local-network-error'
@@ -125,52 +123,19 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
         checkConnection();
 
-        try {
-            await fetch(`${baseURL}/api/v1/user/logout`, {
-                method: 'POST',
-                credentials: 'include'
-            })
-            setUser(null);
-            setUserProfileData(null);
-            setSingleJobData(null);
-            setIsTokenValid(false);
-            // enableLoginRedirect && router.push('/login')
-        } catch (error) {
-            console.log('something went wrong', error)
-        }
+        await fetch(`${baseURL}/api/v1/user/logout`, {
+            method: 'POST',
+            credentials: 'include'
+        })
+
+        setUser(null);
+        setUserProfileData(null);
+        setSingleJobData(null);
+        setIsTokenValid(false);
     }
 
     const checkAuth = async () => {
         checkConnection();
-        // token verification needs to happen here
-
-        // try {
-        //     const response = await fetch(`${baseURL}/api/v1/user/user-profile`, {
-        //         method: 'GET',
-        //         headers: {
-        //             'Content-type': 'application/json'
-        //         },
-        //         credentials: 'include'
-        //     });
-
-        //     // console.log('response', response)
-            
-        //     if(!response.ok){
-        //         throw new Error();
-        //     }
-             
-        //     const responseData = await response.json();
-
-        //     setUser(responseData.data.userData);
-        //     setUserProfileData(responseData.data.profileData);
-        //     setLoginError(null);
-        //     // console.log('singleJobId', singleJobId)
-        // } catch (error) {
-        //     logout(false);
-        //     // console.log('profile error', error);
-        // } finally {
-        //     setLoading(false);
-        // }
 
         const response = await fetch(`${baseURL}/api/v1/user/verify`, {
             method: 'POST',

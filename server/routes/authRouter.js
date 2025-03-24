@@ -16,9 +16,6 @@ router.route('/update-user').put(verifyToken, verifyUser, validateUpdateUser, up
 router.route('/delete-user').delete(verifyToken, verifyUser, deleteUser);
 router.route('/change-password').put(verifyToken, verifyUser, decryptRequestBody, validatePasswordChangeInput, changePassword);
 
-// router.route('/verify').post(verifyToken, (req, res) => {
-//     return res.status(200).json({ isAuthenticated: true, userData: req.decoded });
-// });
 router.route('/verify').post(verifyToken, verifyUser, getCurrentUser);
 
 export default router;
