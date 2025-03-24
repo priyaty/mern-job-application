@@ -1,5 +1,6 @@
 .wrapper {
     position: relative;
+    background: $white;
 
     .external-wrapper {
         pointer-events: none;
@@ -18,7 +19,11 @@
     .title-wrapper {
         white-space: nowrap; /* Prevent text from wrapping to the next line */
         overflow: hidden;    /* Hide any overflowing content */
-        text-overflow: ellipsis; 
+        text-overflow: ellipsis;
+
+        span {
+            color: $dark-gray;
+        }
     }
 
     &:focus {

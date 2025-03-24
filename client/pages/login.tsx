@@ -6,9 +6,11 @@ import Head from 'next/head'
 import React, { useEffect } from 'react'
 
 const Login = () => {
-  const { login, loginErrorStatus, resetLoginError } = useAuth();
+  const { login, loginErrorStatus, resetLoginError, setTokenValidity } = useAuth();
 
   useEffect(() => {
+    setTokenValidity(false)
+
     return () => {
       resetLoginError();
     }

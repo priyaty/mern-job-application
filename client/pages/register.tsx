@@ -5,7 +5,6 @@ import Head from 'next/head'
 import React, { useState } from 'react'
 import CryptoJS from 'crypto-js';
 import { GenericObjectType } from '@/types/generic.types'
-import { useRouter } from 'next/router'
 import { PageTransition } from '@/components/layouts/page-transition'
 import withNoAuth from '@/server-functions/withNoAuth'
 
@@ -15,8 +14,6 @@ const Register = () => {
     message?: string;
     errors?: GenericObjectType[] | string;
   }>({});
-
-  const router = useRouter();
 
   const [ userRegistered, setUserRegistered ] = useState<boolean>(false);
 

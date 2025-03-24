@@ -1,10 +1,10 @@
 import { PageTransition } from "@/components/layouts/page-transition";
 import JobListingTemplate from "@/components/templates/job-listing-tempate";
-import { useAuth } from "@/context/authContext";
+import { useTokenValidity } from "@/hook/useTokenValidity";
 import { checkToken } from "@/server-functions/checkToken";
 import { GetServerSideProps } from "next";
 import Head from "next/head";
-import React, { useEffect } from "react";
+import React from "react";
 
 interface JobListingProps {
   isTokenValid: boolean;
@@ -12,11 +12,7 @@ interface JobListingProps {
 
 const JobListing: React.FC<JobListingProps> = ({ isTokenValid } ) => {
 
-  const { setTokenValidity } = useAuth();
-
-  useEffect(() => {
-    setTokenValidity(isTokenValid)
-  }, [])
+  useTokenValidity(isTokenValid)
 
   return (
     <>
