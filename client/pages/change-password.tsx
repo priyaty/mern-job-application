@@ -8,6 +8,8 @@ import { AxiosError } from 'axios';
 import CryptoJS from 'crypto-js';
 import { baseURL, secretKey } from '@/utils/constant';
 import { useOnlineStatus } from '@/hook/useOnlineStatus';
+import { checkToken } from '@/server-functions/checkToken';
+import { GetServerSideProps } from 'next';
 
 // display only for logged in users
 // NOTE: Please add a loader
@@ -80,5 +82,7 @@ const ChangePassword = () => {
     </>
   )
 }
+
+export const getServerSideProps: GetServerSideProps = checkToken;
 
 export default withAuth(ChangePassword, ['user', 'admin']);

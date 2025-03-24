@@ -1,7 +1,7 @@
 import { PageTransition } from '@/components/layouts/page-transition';
 import LoginTemplate from '@/components/templates/login-template'
 import { useAuth } from '@/context/authContext';
-import withNoAuth from '@/hoc/withNoAuth';
+import withNoAuth from '@/server-functions/withNoAuth';
 import Head from 'next/head'
 import React, { useEffect } from 'react'
 

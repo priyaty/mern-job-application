@@ -3,8 +3,10 @@
 import { PageTransition } from '@/components/layouts/page-transition';
 import AddJobTemplate from '@/components/templates/add-job-template';
 import withAuth from '@/hoc/withAuth';
+import { checkToken } from '@/server-functions/checkToken';
 import { GenericObjectType } from '@/types/generic.types';
 import { baseURL } from '@/utils/constant';
+import { GetServerSideProps } from 'next';
 import Head from 'next/head';
 import React, { useState } from 'react'
 
@@ -65,5 +67,7 @@ const JobAdd = () => {
     </>
   )
 }
+
+export const getServerSideProps: GetServerSideProps = checkToken;
 
 export default withAuth(JobAdd, ['admin']);

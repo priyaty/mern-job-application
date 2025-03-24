@@ -3,6 +3,8 @@
 import Button from '@/components/molecules/button';
 import { useAuth } from '@/context/authContext';
 import withAuth from '@/hoc/withAuth'
+import { checkToken } from '@/server-functions/checkToken';
+import { GetServerSideProps } from 'next';
 import React from 'react'
 
 const Home = () => {
@@ -18,5 +20,7 @@ const Home = () => {
     </div>
   )
 }
+
+export const getServerSideProps: GetServerSideProps = checkToken;
 
 export default withAuth(Home, ['user', 'admin']);

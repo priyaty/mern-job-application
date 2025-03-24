@@ -101,7 +101,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             }
 
             setUser(responseData.data.userData);
-            setUserProfileData(responseData.data.profileData)
+            setUserProfileData(responseData.data.profileData);
             
             setLoginError(null);
             
@@ -121,7 +121,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
          }
     }
 
-    const logout = async (enableLoginRedirect: boolean = true) => {
+    const logout = async () => {
 
         checkConnection();
 
@@ -133,43 +133,58 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             setUser(null);
             setUserProfileData(null);
             setSingleJobData(null);
-            enableLoginRedirect && router.push('/login')
+            setIsTokenValid(false);
+            // enableLoginRedirect && router.push('/login')
         } catch (error) {
             console.log('something went wrong', error)
         }
     }
 
-    const profileInfo = async () => {
+    const checkAuth = async () => {
         checkConnection();
         // token verification needs to happen here
 
-        try {
-            const response = await fetch(`${baseURL}/api/v1/user/user-profile`, {
-                method: 'GET',
-                headers: {
-                    'Content-type': 'application/json'
-                },
-                credentials: 'include'
-            });
+        // try {
+        //     const response = await fetch(`${baseURL}/api/v1/user/user-profile`, {
+        //         method: 'GET',
+        //         headers: {
+        //             'Content-type': 'application/json'
+        //         },
+        //         credentials: 'include'
+        //     });
 
-            // console.log('response', response)
+        //     // console.log('response', response)
             
-            if(!response.ok){
-                throw new Error();
-            }
+        //     if(!response.ok){
+        //         throw new Error();
+        //     }
              
-            const responseData = await response.json();
+        //     const responseData = await response.json();
 
-            setUser(responseData.data.userData);
-            setUserProfileData(responseData.data.profileData);
-            setLoginError(null);
-            // console.log('singleJobId', singleJobId)
-        } catch (error) {
-            logout(false);
-            // console.log('profile error', error);
-        } finally {
-            setLoading(false);
-        }
+        //     setUser(responseData.data.userData);
+        //     setUserProfileData(responseData.data.profileData);
+        //     setLoginError(null);
+        //     // console.log('singleJobId', singleJobId)
+        // } catch (error) {
+        //     logout(false);
+        //     // console.log('profile error', error);
+        // } finally {
+        //     setLoading(false);
+        // }
+
+        const response = await fetch(`${baseURL}/api/v1/user/verify`, {
+            method: 'POST',
+            credentials: 'include'
+        });
+
+        if(!response.ok) throw new Error();
+
+        const responseData = await response.json();
+
+        setUser(responseData.data.userData);
+        setUserProfileData(responseData.data.profileData);
+        setIsTokenValid(true);
+        setLoading(false);
     }
 
     const setTokenValidity = (status: boolean) => {
@@ -193,7 +208,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
 
     useEffect(() => {
-        profileInfo();
+        checkAuth();
     }, [])
 
     return (

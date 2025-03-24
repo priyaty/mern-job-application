@@ -5,6 +5,8 @@ import ProfileTemplate from "@/components/templates/profile-template";
 import { PageTransition } from "@/components/layouts/page-transition";
 import Head from "next/head";
 import { useAuth } from "@/context/authContext";
+import { checkToken } from "@/server-functions/checkToken";
+import { GetServerSideProps } from "next";
 
 // display only for logged in users
 // NOTE: Please add a loader
@@ -28,5 +30,7 @@ const UserProfile = () => {
     </>
   );
 };
+
+export const getServerSideProps: GetServerSideProps = checkToken;
 
 export default withAuth(UserProfile, ["user", "admin"]);

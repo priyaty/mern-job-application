@@ -1,7 +1,7 @@
 import { PageTransition } from "@/components/layouts/page-transition";
 import JobListingTemplate from "@/components/templates/job-listing-tempate";
 import { useAuth } from "@/context/authContext";
-import { checkToken } from "@/hoc/checkToken";
+import { checkToken } from "@/server-functions/checkToken";
 import { GetServerSideProps } from "next";
 import Head from "next/head";
 import React, { useEffect } from "react";
@@ -32,8 +32,10 @@ const JobListing: React.FC<JobListingProps> = ({ isTokenValid } ) => {
   );
 };
 
-export const getServerSideProps: GetServerSideProps = async (context) => {
-  return checkToken(context);
-};
+// export const getServerSideProps: GetServerSideProps = async (context) => {
+//   return checkToken(context);
+// };
+
+export const getServerSideProps: GetServerSideProps = checkToken;
 
 export default JobListing;
