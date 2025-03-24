@@ -1,17 +1,19 @@
 import Link from "next/link";
 import styles from "./Header.module.scss";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/context/authContext";
 import useOutsideClick from "@/hook/useOutsideClick";
 import { classNames } from "@/utils/class-names";
 import { useRouter } from "next/router";
 import { HeaderLinks } from "./Header.data";
 import Button from "@/components/molecules/button";
+import Visual from "@/components/molecules/visual";
+import SvgIcon from "@/components/atoms/svg-icon";
 
 const Header = () => {
   const menuWrapperRef = useRef<HTMLDivElement>(null);
-  const { user, logout } = useAuth();
+  const { user, logout, userProfileData } = useAuth();
   const [isOpen, setIsOpen] = useState<boolean>(false);
 
   const router = useRouter();
@@ -23,6 +25,12 @@ const Header = () => {
   const closeMenu = () => setIsOpen(false);
 
   useOutsideClick(menuWrapperRef, closeMenu, isOpen);
+
+  useEffect(() => {
+    if(userProfileData === null){
+      closeMenu();
+    }
+  }, [userProfileData])
 
   return (
     <header className={styles.wrapper}>
@@ -37,37 +45,51 @@ const Header = () => {
             )}
             ref={menuWrapperRef}
           >
+            <div className={styles['greeting-block']}>
+              Hey! {userProfileData?.firstName}
+              <Visual src={'/wave-hand.png'} alt="wave" fill className={styles['wave-image']} />
+            </div>
             <button
               className={styles["hamburger-button"]}
               type="button"
               onClick={toggleMenu}
             >
-              H
+              <SvgIcon name="hamburger" className={styles['hamburger-icon']} />
             </button>
             <ul className={styles["hamburger-menu"]}>
               {HeaderLinks.map(({ link, copy, type, userType }) => {
-                return (
-                  <li key={copy} className={styles["list-item"]}>
-                    {type !== "button" && link && (
-                      <Link
-                        href={type === "userId" ? `${link}/${user.id}` : link}
-                        className={classNames(
-                          `${styles["nav-button"]} ${
-                            router.pathname === link ? styles["is-active"] : ""
-                          }`
-                        )}
-                        onClick={closeMenu}
-                      >
-                        {copy}
-                      </Link>
-                    )}
-                    {type === "button" && (
-                      <button onClick={logout} className={styles["nav-button"]}>
-                        {copy}
-                      </button>
-                    )}
-                  </li>
-                );
+                 if(type !== "button" && link && userType.includes(user.userType)){
+
+                  let activeClass = type === 'userId' ?
+                  (router.pathname.includes('user-profile') && link.includes('user-profile') ? styles['is-active'] : '')
+                  : (!router.pathname.includes('user-profile') && router.pathname === link ? styles["is-active"] : "")
+
+                   return (
+                    <li key={copy} className={styles["list-item"]}>
+                       {(
+                         <Link
+                           href={type === "userId" ? `${link}/${user.id}` : link}
+                           className={classNames(
+                             `${styles["nav-button"]} ${activeClass}`
+                           )}
+                           onClick={closeMenu}
+                         >
+                           {copy}
+                         </Link>
+                       )}
+                     </li>
+                   );
+                 }
+
+                 if(type === "button") {
+                    return (
+                      <li key={copy} className={styles["list-item"]}>
+                        <button onClick={logout} className={styles["nav-button"]}>
+                          {copy}
+                        </button>
+                      </li>
+                    )
+                 }
               })}
             </ul>
           </div>
