@@ -4,205 +4,259 @@
 // this does no protect the routes from access
 // it only provides the contexts mentioned
 // for protecting the route, use the hoc
-import React, { createContext, ReactNode, useContext, useEffect, useState } from 'react';
-import { useRouter } from 'next/router';
-import { baseURL } from '@/utils/constant';
-import { GenericObjectType } from '@/types/generic.types';
-import { JobDataProps } from '@/components/templates/job-detail-template';
-import { ScreenType } from '@/hook/useScreenType';
+import React, {
+  createContext,
+  ReactNode,
+  useContext,
+  useEffect,
+  useReducer,
+  useState,
+} from "react";
+import { useRouter } from "next/router";
+import { baseURL } from "@/utils/constant";
+import { GenericObjectType } from "@/types/generic.types";
+import { JobDataProps } from "@/components/templates/job-detail-template";
+import { ScreenType } from "@/hook/useScreenType";
+import {
+  authContextInitialState,
+  authContextReducer,
+} from "./authContent.state";
 
 export interface User {
-    id: string;
-    userType: 'user' | 'admin';
+  id: string;
+  userType: "user" | "admin";
 }
 
-type LoginErrorType = {
-    message: string;
-    errorType: 'field-type' | 'be-type' | 'local-network-error'
-}
+export type LoginErrorType = {
+  message: string;
+  errorType: "field-type" | "be-type" | "local-network-error";
+};
 
 interface AuthContextType {
-    user: User | null;
-    loading: boolean;
-    userProfileData: GenericObjectType | null;
-    singleJobData: JobDataProps | null;
-    login: (loginData: GenericObjectType) => Promise<void>;
-    logout: () => void;
-    resetLoginError: () => void;
-    handleUserProfileData: (data: GenericObjectType) => void;
-    handleUserJobData: (data: JobDataProps) => void;
-    handleDeleteUserJobData: () => void;
-    loginErrorStatus: LoginErrorType | null;
-    isTokenValid: boolean;
-    setTokenValidity: (status: boolean) => void;
-    screenType: ScreenType | null;
-    handleScreenType: (screenName: ScreenType) => void;
+  user: User | null;
+  loading: boolean;
+  userProfileData: GenericObjectType | null;
+  singleJobData: JobDataProps | null;
+  login: (loginData: GenericObjectType) => Promise<void>;
+  logout: () => void;
+  resetLoginError: () => void;
+  handleUserProfileData: (data: GenericObjectType) => void;
+  handleUserJobData: (data: JobDataProps) => void;
+  handleDeleteUserJobData: () => void;
+  loginErrorStatus: LoginErrorType | null;
+  isTokenValid: boolean;
+  setTokenValidity: (status: boolean) => void;
+  screenType: ScreenType | null;
+  handleScreenType: (screenName: ScreenType) => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-    const [ isTokenValid, setIsTokenValid ] = useState<boolean>(false);
-    const [ user, setUser ] = useState<User | null>(null);
-    const [loading, setLoading] = useState<boolean>(true);
-    const [ userProfileData, setUserProfileData ] = useState<GenericObjectType | null>(null);
-    const [ singleJobData, setSingleJobData ] = useState<GenericObjectType | null>(null);      // This is for the job that was opened to edit / delete
-    const [ loginError, setLoginError ] = useState<LoginErrorType | null>(null);
+export const AuthProvider: React.FC<{ children: ReactNode }> = ({
+  children,
+}) => {
+  const [state, dispatch] = useReducer(
+    authContextReducer,
+    authContextInitialState
+  );
+  const {
+    isTokenValid,
+    user,
+    loading,
+    userProfileData,
+    singleJobData,
+    loginError,
+    screenType,
+  } = state;
 
-    const [ screenType, setScreenType ] = useState<ScreenType | null>(null);
+  const router = useRouter();
 
-    const router = useRouter();
-
-    const checkConnection = () => {
-        if (!navigator.onLine) {
-            setLoginError({
-                message:'Connection Error. Please check your connection.',
-                errorType: 'local-network-error'
-            })
-            return;
-        }
+  const checkConnection = () => {
+    if (!navigator.onLine) {
+      dispatch({
+        type: "set-login-error",
+        payload: {
+          message: "Connection Error. Please check your connection.",
+          errorType: "local-network-error",
+        },
+      });
+      return;
     }
+  };
 
-    const handleScreenType = (screenName: ScreenType) => setScreenType(screenName)
+  const handleScreenType = (screenName: ScreenType) =>
+    dispatch({ type: "set-screen-type", payload: screenName });
 
-    const login = async (loginData: GenericObjectType) => {
+  const login = async (loginData: GenericObjectType) => {
+    checkConnection();
 
-        checkConnection();
-        
-        try {
-            const loginResponse = await fetch(`${baseURL}/api/v1/user/login`, {
-                method: 'POST',
-                headers: {
-                    'Content-type': 'application/json'
-                },
-                credentials: 'include',
-                body: JSON.stringify(loginData)
-            });
+    try {
+      const loginResponse = await fetch(`${baseURL}/api/v1/user/login`, {
+        method: "POST",
+        headers: {
+          "Content-type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify(loginData),
+      });
 
-            const loginResponseData = await loginResponse.json();
+      const loginResponseData = await loginResponse.json();
 
-            if(!loginResponse.ok){
-                setLoginError({
-                    message: loginResponseData.msg || 'Email or password is invalid',
-                    errorType: 'be-type'
-                });
-                return;
-            }
+      if (!loginResponse.ok) {
+        dispatch({
+          type: "set-login-error",
+          payload: {
+            message: loginResponseData.msg || "Email or password is invalid",
+            errorType: "be-type",
+          },
+        });
+        return;
+      }
 
-            const response = await fetch(`${baseURL}/api/v1/user/user-profile`, {
-                method: 'GET',
-                headers: {
-                    'Content-type': 'application/json'
-                },
-                credentials: 'include'
-            });
-            
-            const responseData = await response.json();
+      const response = await fetch(`${baseURL}/api/v1/user/user-profile`, {
+        method: "GET",
+        headers: {
+          "Content-type": "application/json",
+        },
+        credentials: "include",
+      });
 
-            if(!responseData.ok){
-                // throw new Error('profile data error');
-                setLoginError({
-                    message: loginResponseData.msg || 'Profile does not exist',
-                    errorType: 'be-type'
-                });
-            }
+      const responseData = await response.json();
 
-            setUser(responseData.data.userData);
-            setUserProfileData(responseData.data.profileData);
-            
-            setLoginError(null);
-            
-            router.push(`/job-listing`);
+      if (!responseData.ok) {
+        // throw new Error('profile data error');
+        dispatch({
+          type: "set-login-error",
+          payload: {
+            message: loginResponseData.msg || "Profile does not exist",
+            errorType: "be-type",
+          },
+        });
+      }
 
-        } catch (error: any) {
+      dispatch({
+        type: "set-global-user",
+        payload: responseData.data.userData,
+      });
 
-            setLoginError({
-                message: error.response ? error.response.data.msg : error.message,
-                errorType: error.response ? 'be-type' : 'local-network-error'
-            })
-        }
-         finally {
-            setLoading(false);
-         }
+      dispatch({
+        type: "set-user-profile-data",
+        payload: responseData.data.profileData,
+      });
+
+      dispatch({ type: "set-login-error", payload: null });
+
+      router.push(`/job-listing`);
+    } catch (error: any) {
+      dispatch({
+        type: "set-login-error",
+        payload: {
+          message: error.response ? error.response.data.msg : error.message,
+          errorType: error.response ? "be-type" : "local-network-error",
+        },
+      });
+    } finally {
+      dispatch({ type: "set-loading", payload: false });
     }
+  };
 
-    const logout = async () => {
+  const logout = async () => {
+    checkConnection();
 
-        checkConnection();
+    await fetch(`${baseURL}/api/v1/user/logout`, {
+      method: "POST",
+      credentials: "include",
+    });
 
-        await fetch(`${baseURL}/api/v1/user/logout`, {
-            method: 'POST',
-            credentials: 'include'
-        })
+    dispatch({ type: "set-global-user", payload: null });
+    dispatch({ type: "set-user-profile-data", payload: null });
+    dispatch({ type: "set-single-job-data", payload: null });
+    dispatch({ type: "set-is-token-valid", payload: false });
+  };
 
-        setUser(null);
-        setUserProfileData(null);
-        setSingleJobData(null);
-        setIsTokenValid(false);
+  const checkAuth = async () => {
+    checkConnection();
+
+    try {
+      const response = await fetch(`${baseURL}/api/v1/user/verify`, {
+        method: "POST",
+        credentials: "include",
+      });
+
+      if (!response.ok) throw new Error();
+
+      const responseData = await response.json();
+
+      dispatch({ type: "set-global-user", payload: responseData.data.userData });
+      dispatch({ type: "set-user-profile-data", payload: responseData.data.profileData });
+      dispatch({ type: "set-is-token-valid", payload: true });
+
+    } catch (error) {
+
+      dispatch({ type: "set-global-user", payload: null });
+      dispatch({ type: "set-user-profile-data", payload: null });
+      dispatch({ type: "set-is-token-valid", payload: false });
+      
+    } finally {
+      dispatch({ type: "set-loading", payload: false });
     }
+  };
 
-    const checkAuth = async () => {
-        checkConnection();
+  const setTokenValidity = (status: boolean) => {
+    dispatch({ type: "set-is-token-valid", payload: status });
+  };
 
-        try {
-            const response = await fetch(`${baseURL}/api/v1/user/verify`, {
-                method: 'POST',
-                credentials: 'include'
-            });
+  const resetLoginError = () => {
+    dispatch({ type: "set-login-error", payload: null });
+  };
 
-            if(!response.ok) throw new Error();
+  const handleUserProfileData = (data: GenericObjectType) => {
+    dispatch({ type: "set-user-profile-data", payload: data });
+  };
 
-            const responseData = await response.json();
+  const handleUserJobData = (data: JobDataProps) => {
+    dispatch({ type: "set-single-job-data", payload: data });
+  };
 
-            setUser(responseData.data.userData);
-            setUserProfileData(responseData.data.profileData);
-            setIsTokenValid(true)
-        } catch (error) {
-            setUser(null);
-            setUserProfileData(null);
-            setIsTokenValid(false);
-        } finally {
-            setLoading(false);
-        }
-    }
+  const handleDeleteUserJobData = () => {
+    dispatch({ type: "set-single-job-data", payload: null });
+  };
 
-    const setTokenValidity = (status: boolean) => {
-        setIsTokenValid(status)
-    }
+  useEffect(() => {
+    checkAuth();
+  }, []);
 
-    const resetLoginError = () => {
-        setLoginError(null);
-    }
-
-    const handleUserProfileData = (data: GenericObjectType) => {
-        setUserProfileData(data)
-    }
-
-    const handleUserJobData = (data: JobDataProps) => {
-        setSingleJobData(data)
-    }
-
-    const handleDeleteUserJobData = () => {
-        setSingleJobData(null)
-    }
-
-    useEffect(() => {
-        checkAuth();
-    }, [])
-
-    return (
-        <AuthContext.Provider value={{ user, loading, userProfileData, isTokenValid, singleJobData, login, logout, handleUserProfileData, handleUserJobData, handleDeleteUserJobData, resetLoginError, setTokenValidity, screenType, handleScreenType, loginErrorStatus: loginError }}>
-            {children}
-        </AuthContext.Provider>
-    )
-}
+  return (
+    <AuthContext.Provider
+      value={{
+        user,
+        loading,
+        userProfileData,
+        isTokenValid,
+        singleJobData,
+        login,
+        logout,
+        handleUserProfileData,
+        handleUserJobData,
+        handleDeleteUserJobData,
+        resetLoginError,
+        setTokenValidity,
+        screenType,
+        handleScreenType,
+        loginErrorStatus: loginError,
+      }}
+    >
+      {children}
+    </AuthContext.Provider>
+  );
+};
 
 export const useAuth = () => {
-    const context = useContext(AuthContext);
+  const context = useContext(AuthContext);
 
-    if(context === undefined){
-        throw new Error('useAuth must be used within an AuthProvider')
-    }
+  if (context === undefined) {
+    throw new Error("useAuth must be used within an AuthProvider");
+  }
 
-    return context;
-}
+  return context;
+};
