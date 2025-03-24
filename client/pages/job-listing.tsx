@@ -6,8 +6,6 @@ import { GetServerSideProps } from "next";
 import Head from "next/head";
 import React, { useEffect } from "react";
 
-// TODO: Filter for the skills as well
-
 interface JobListingProps {
   isTokenValid: boolean;
 }
@@ -31,10 +29,6 @@ const JobListing: React.FC<JobListingProps> = ({ isTokenValid } ) => {
     </>
   );
 };
-
-// export const getServerSideProps: GetServerSideProps = async (context) => {
-//   return checkToken(context);
-// };
 
 export const getServerSideProps: GetServerSideProps = checkToken;
 
