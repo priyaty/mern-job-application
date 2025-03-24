@@ -8,11 +8,11 @@ import { GetServerSideProps } from 'next';
 import React from 'react'
 
 const Home = () => {
-    const { user } = useAuth();
+    const { user, userProfileData } = useAuth();
 
   return (
     <div>
-      home page
+      <h1 className='h1'>Hello! { userProfileData?.firstName }</h1>
         <Button buttonCopy='Profile page' href={`/user-profile/${user?.id}`} />
         {user?.userType === "admin" && <Button buttonCopy='Add Job' href={`/job-add`} />}
         {<Button buttonCopy='Change Password' href={`/change-password`} />}
