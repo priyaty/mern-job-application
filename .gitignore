@@ -40,8 +40,9 @@ server/yarn-debug.log*
 server/yarn-error.log*
 
 # local env files
-client/.env*.local
+client/.env*
 client/.env
+server/.env
 
 # vercel
 client/.vercel
