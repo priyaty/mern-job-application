@@ -78,7 +78,7 @@ export const JobDetailTemplate: React.FC<JobDetailTemplateProps> = ({
           </StatusMessage>
         )}
         <div className={styles.wrapper}>
-          {/* <h1 className={styles["title"]}>Hello {user.firstName}!</h1> */}
+          <h1 className={styles["title"]}>Job Details</h1>
           <Form className={styles.form}>
             <FieldCol cols="12" className={styles["field-row"]}>
               <FieldRow
