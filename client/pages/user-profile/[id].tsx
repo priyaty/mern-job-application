@@ -11,6 +11,7 @@ import { GetServerSideProps } from "next";
 // display only for logged in users
 // NOTE: Please add a loader
 
+
 const UserProfile = () => {
   const router = useRouter();
   const { id } = router.query as { id: string };

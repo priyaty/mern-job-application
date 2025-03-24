@@ -131,7 +131,7 @@ const RadioSelectDropdown: React.FC<RadioSelectDropdownProps> = ({
           ref={borderElementRef}
         ></div>
         <div className={styles.header} onClick={toggleDropdown}>
-          {selectedValue.length > 0 ? `${title}: ${options[selectedValue]}` : title}
+          {selectedValue.length > 0 ? <><span className={styles['selected-title']}>{title}:</span><span className={styles['selected-values']}>{options[selectedValue]}</span></> : title}
           <SvgIcon name="arrow-down" className={styles["arrow-icon"]} />
         </div>
         <div

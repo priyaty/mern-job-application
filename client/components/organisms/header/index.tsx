@@ -13,7 +13,7 @@ import SvgIcon from "@/components/atoms/svg-icon";
 
 const Header = () => {
   const menuWrapperRef = useRef<HTMLDivElement>(null);
-  const { user, logout, userProfileData } = useAuth();
+  const { user, logout, userProfileData, isTokenValid } = useAuth();
   const [isOpen, setIsOpen] = useState<boolean>(false);
 
   const router = useRouter();
@@ -30,7 +30,7 @@ const Header = () => {
     if(userProfileData === null){
       closeMenu();
     }
-  }, [userProfileData])
+  }, [userProfileData]);
 
   return (
     <header className={styles.wrapper}>
@@ -38,17 +38,17 @@ const Header = () => {
         <Link href={"/job-listing"} className={styles["logo-link"]}>
           Jobsy
         </Link>
-        {user ? (
+        {(user && isTokenValid) ? (
           <div
             className={classNames(
               `${styles["menu-wrapper"]} ${isOpen ? styles["is-open"] : ""}`
             )}
             ref={menuWrapperRef}
           >
-            <div className={styles['greeting-block']}>
+            <Link href={`/user-profile/${user.id}`} className={styles['greeting-block']}>
               Hey! {userProfileData?.firstName}
               <Visual src={'/wave-hand.png'} alt="wave" fill className={styles['wave-image']} />
-            </div>
+            </Link>
             <button
               className={styles["hamburger-button"]}
               type="button"

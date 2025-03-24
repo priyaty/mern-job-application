@@ -1,5 +1,6 @@
 .wrapper {
     position: relative;
+    background: $white;
 
     .external-wrapper {
         pointer-events: none;
@@ -55,6 +56,15 @@
         justify-content: space-between;
         cursor: pointer;
         padding: 10px;
+
+        .selected-title {
+            color: $dark-gray;
+        }
+
+        .selected-values {
+            margin-right: auto;
+            margin-left: 5px;
+        }
     }
 
     .arrow-icon {

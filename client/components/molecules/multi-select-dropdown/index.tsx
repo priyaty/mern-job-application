@@ -138,7 +138,7 @@ const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
         ></div>
         <div className={styles.header} onClick={toggleDropdown}>
             <div className={styles['title-wrapper']}>
-                {selectedValues.length > 0 ? `${title}: ${selectedValues.join(", ")}` : title}
+                {selectedValues.length > 0 ? <><span>{title}</span>: {selectedValues.join(", ")}</> : title}
             </div>
           <SvgIcon name="arrow-down" className={styles["arrow-icon"]} />
         </div>
