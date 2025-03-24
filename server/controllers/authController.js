@@ -82,11 +82,8 @@ export const login = async (req, res) => {
 };
 
 export const logout = (req, res) => {
-  res.clearCookie('token', {
-    httpOnly: true,
-    sameSite: 'strict',
-    secure: false
-  })
+  res.clearCookie('token', { path: '/' });
+  res.clearCookie('refreshToken', { path: '/' });
 
   res.status(StatusCodes.OK).json({ msg: "user logged out successfully" });
 };
