@@ -12,7 +12,6 @@ import {
   topSkills,
 } from "./JobListingTemplate.data";
 import Button from "@/components/molecules/button";
-import IconButton from "@/components/molecules/icon-button";
 import { classNames } from "@/utils/class-names";
 import { useModal } from "@/hook/useModal";
 import { Modal } from "@/components/organisms/modal";
@@ -65,8 +64,7 @@ const JobListingTemplate = () => {
                 showResetButton={jobFilters.searchQuery.length > 0 && !toggleMoreFilters && !disableSearch}
                 disableSearchButton={disableSearch}
               />
-              {/* <IconButton className={styles['more-filters-button']} icon=" v" handleClick={handleMoreFilterToggle} ariaLabel={`Click to ${toggleMoreFilters ? 'close' : 'open'} more Filters`} /> */}
-              <Button className={styles['more-filters-button']} onClick={handleMoreFilterToggle}>
+              <Button className={styles['more-filters-button']} onClick={handleMoreFilterToggle} shape="rounded" ariaLabel={`Click to ${toggleMoreFilters ? 'close' : 'open'} more Filters`}>
                 <SvgIcon name="filters" className={styles['more-filters-icon']} />
                 <span className={styles['more-filters-copy']}>More Filters</span>
               </Button>
@@ -81,6 +79,7 @@ const JobListingTemplate = () => {
                   handleSelectedSet={handleFilteredItems}
                   isClearAll={resetFilters}
                   isDropdownClosed={!toggleMoreFilters}
+                  className={styles['filter-dropdown']}
                 />
                 <FilterDropdown
                   id="locationType"
@@ -89,6 +88,7 @@ const JobListingTemplate = () => {
                   handleSelectedSet={handleFilteredItems}
                   isClearAll={resetFilters}
                   isDropdownClosed={!toggleMoreFilters}
+                  className={styles['filter-dropdown']}
                 />
                 <FilterDropdown
                   id="seniorityLevel"
@@ -97,6 +97,7 @@ const JobListingTemplate = () => {
                   handleSelectedSet={handleFilteredItems}
                   isClearAll={resetFilters}
                   isDropdownClosed={!toggleMoreFilters}
+                  className={styles['filter-dropdown']}
                 />
                 <FilterDropdown
                   id="topSkills"
@@ -105,6 +106,7 @@ const JobListingTemplate = () => {
                   handleSelectedSet={handleFilteredItems}
                   isClearAll={resetFilters}
                   isDropdownClosed={!toggleMoreFilters}
+                  className={styles['filter-dropdown']}
                 />
               </div>
               <div className={styles['filter-cta-group']}>

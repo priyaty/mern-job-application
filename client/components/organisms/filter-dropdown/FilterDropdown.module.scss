@@ -4,10 +4,12 @@
     z-index: 1;
     
     &.is-open{
-        box-shadow: 0 0 10px 4px rgba($light-gray, 0.4);
-
-        .list-wrapper{
+        @include tablets {
             box-shadow: 0 0 10px 4px rgba($light-gray, 0.4);
+
+            .list-wrapper{
+                box-shadow: 0 0 10px 4px rgba($light-gray, 0.4);
+            }
         }
 
         .filter-name{
@@ -56,12 +58,15 @@
     }
 
     .list-wrapper{
-        position: absolute;
         width: 100%;
         background: $white;
         overflow: hidden;
         height: 0;
         transition: 0.2s ease height;
+
+        @include tablets {
+            position: absolute;
+        }
     }
 
     .select-list{

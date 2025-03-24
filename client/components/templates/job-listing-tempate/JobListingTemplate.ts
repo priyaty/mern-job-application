@@ -3,12 +3,16 @@ import { FilterType, jobListingInitialState, jobListingReducer } from "./JobList
 import { baseURL } from "@/utils/constant";
 import axios from "axios";
 import { JobCardDataProps } from "@/components/organisms/job-card/JobCard.types";
+import { useAuth } from "@/context/authContext";
+import { useResize } from "@/hook/useResize";
 
 export const useJobListingTemplate = (loader: RefObject<HTMLDivElement>, mainFilterRef: RefObject<HTMLDivElement>) => {
   const [state, dispatch] = useReducer(jobListingReducer, jobListingInitialState);
   const { data, isLoading, jobFilters, queryParam, isResultsFound, resetFilters, toggleMoreFilters, defaultHeight, page, hasMore, disableSearch } = state;
 
   const limit = "4";
+
+  const { screenType } = useAuth();
 
   const clearSearch = useCallback(() => {
     // reset the filters
@@ -120,10 +124,16 @@ export const useJobListingTemplate = (loader: RefObject<HTMLDivElement>, mainFil
     dispatch({ type: 'toggle-more-filters', payload: !toggleMoreFilters })
   }
 
+  const closeMoreFilters = () => {
+    dispatch({ type: 'toggle-more-filters', payload: false })
+  }
+
   const loadMoreCards = useCallback(() => {
     dispatch({ type: 'set-page', payload: page + 1 });
     dispatch({ type: 'set-is-loading', payload: true })
   }, [page]);
+
+  useResize(closeMoreFilters, 200);
 
   useEffect(() => {
     const searchDisabled = Object.keys(jobFilters).every((key) => jobFilters[key].length === 0);
@@ -138,19 +148,25 @@ export const useJobListingTemplate = (loader: RefObject<HTMLDivElement>, mainFil
     }
 
     if(mainFilterRef.current){
-      dispatch({ type: 'set-default-filter-height', payload: mainFilterRef.current.scrollHeight })
+      if(screenType === 'desktop'){
+        dispatch({ type: 'set-default-filter-height', payload: mainFilterRef.current.scrollHeight })
+      }else {
+        mainFilterRef.current.removeAttribute('style') 
+      }
     }
-  }, [page, queryParam]);
+  }, [page, queryParam, screenType]);
 
   useEffect(() => {
     if(mainFilterRef.current){
-      if(toggleMoreFilters){
-        mainFilterRef.current.style.height = defaultHeight+'px';
-      }else{
-        mainFilterRef.current.style.height = 0+'px';
+      if(screenType === 'desktop'){
+        if(toggleMoreFilters){
+          mainFilterRef.current.style.height = defaultHeight+'px';
+        }else{
+          mainFilterRef.current.style.height = 0+'px';
+        }
       }
     } 
-  }, [toggleMoreFilters, jobFilters.searchQuery]);
+  }, [toggleMoreFilters, jobFilters.searchQuery, screenType]);
 
   // useEffect(() => {
   //   const observer = new IntersectionObserver(enteries => {

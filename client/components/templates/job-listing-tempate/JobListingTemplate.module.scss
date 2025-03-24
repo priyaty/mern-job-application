@@ -42,10 +42,12 @@
         
         @include tablets {
             margin-left: 10px;
+            min-width: auto;
+            padding: 10px;
         }
 
         .more-filters-icon {
-            color: $white;
+            color: currentColor;
 
             @include tablets-only {
                 @include size(16px);
@@ -65,9 +67,17 @@
 }
 
 .main-filters-area{
-    height: 0;
     overflow: hidden;
+    height: 0;
     transition: 0.4s ease height;
+
+    @include tablets-only {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        background: $white;
+        z-index: 100;
+    }
 }
 
 .filters-group{
@@ -79,11 +89,22 @@
     &.is-open{
         .main-filters-area{
             overflow: visible;
+
+            @include tablets-only {
+                height: 100%;
+            }
         }
 
         .filters, .filter-cta-group{
             @include is-visible;
             transition-delay: 0.2s;
+        }
+    }
+
+    .filter-dropdown {
+        @include tablets-only {
+            width: 100%;
+            border-bottom: $default-border;
         }
     }
 }
@@ -99,6 +120,11 @@
     align-items: baseline;
     padding-top: 20px;
     column-gap: 20px;
+
+    @include tablets-only {
+        display: flex;
+        flex-direction: column;
+    }
     
     & > * {
         flex: 1;
