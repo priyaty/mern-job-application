@@ -1,13 +1,23 @@
 .wrapper{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 20px 30px;
+    padding: 10px var(--side-space);
     border-bottom: 1px solid $light-gray-2;
     background: $white;
     top: 0;
     position: sticky;
     z-index: 100;
+
+    @include tablets {
+        padding: 20px var(--side-space);
+    }
+    
+    .header-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: $lg-desktops;
+        margin-left: auto;
+        margin-right: auto;
+    }
 
     .logo-link {
         font-weight: 600;

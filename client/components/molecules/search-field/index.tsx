@@ -61,7 +61,6 @@ const SearchField: React.FC<SearchFieldProps> = ({
 
       {!searchButtonHidden && handleSearchClick && (
         <Button
-          buttonCopy="Search"
           shape="rounded"
           onClick={handleSearchClick}
           className={classNames(
@@ -70,7 +69,10 @@ const SearchField: React.FC<SearchFieldProps> = ({
             }`
           )}
           disabled={disableSearchButton}
-        />
+        >
+          <span className={styles['search-button__copy']}>Search</span>
+          <SvgIcon name="search" className={styles['search-button__icon']} />
+          </Button>
       )}
     </div>
   );

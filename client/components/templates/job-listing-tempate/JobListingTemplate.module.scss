@@ -1,6 +1,5 @@
 .wrapper{
     background: $light-gray-2;
-    padding: 40px 0;
 }
 
 .filters-group, .list{
@@ -20,12 +19,48 @@
 .primary-filter{
     @include flex-space-between;
 
+    @include tablets-only {
+        flex-direction: column;
+    }
+
     .search-field{
         flex: 1;
+
+        @include tablets-only {
+            width: 100%;
+        }
     }
 
     .more-filters-button{
-        margin-left: 10px;
+        
+        @include tablets-only {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        
+        @include tablets {
+            margin-left: 10px;
+        }
+
+        .more-filters-icon {
+            color: $white;
+
+            @include tablets-only {
+                @include size(16px);
+            }
+        }
+
+        .more-filters-copy {
+            @include tablets-only {
+                margin-left: 5px;
+            }
+
+            @include tablets {
+                display: none;
+            }
+        }
     }
 }
 
@@ -71,8 +106,12 @@
 }
 
 .results-copy{
-    grid-column: 1 / span 3;
+    grid-column: 1 / -1;
     align-self: center;
+
+    @include tablets-only {
+        margin-top: 20px;
+    }
 
     b{
         font-weight: 600;
