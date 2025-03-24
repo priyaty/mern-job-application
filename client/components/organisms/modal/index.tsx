@@ -38,14 +38,17 @@ export const Modal: React.FC<ModalProps> = ({
         <button className={styles['close-button']} onClick={handleClose}>x</button>
         <p className={styles.message}>{message}</p>
         <div className={styles["cta-wrapper"]}>
-          <Button buttonCopy={primaryCtaCopy} onClick={primaryCtaHandler} className={styles.cta} />
+          <Button onClick={primaryCtaHandler} className={styles.cta}>
+          {primaryCtaCopy}
+          </Button>
           {secondaryCtaCopy && secondaryCtaHandler && (
             <Button
-              buttonCopy={secondaryCtaCopy}
               onClick={secondaryCtaHandler}
               className={styles.cta}
               theme="bordered"
-            />
+            >
+              {secondaryCtaCopy}
+            </Button>
           )}
         </div>
       </div>

@@ -36,10 +36,11 @@ const LoginSignupCard: React.FC<LoginSignupProps> = ({
           {children}
           <Button
             className={styles["submit-button"]}
-            buttonCopy={ctaCopy ? ctaCopy : 'Submit'}
             onClick={onSubmit}
             disabled={buttonDisabled}
-          />
+          >
+            {ctaCopy ? ctaCopy : 'Submit'}
+            </Button>
         </Form>
         {(secondaryCopy && secondaryLink && secondaryLinkCopy) && <div className={classNames(`${styles["register-action-wrapper"]}`)}>
           {secondaryCopy}{" "}

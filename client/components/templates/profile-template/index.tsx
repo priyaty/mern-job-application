@@ -102,24 +102,27 @@ const ProfileTemplate: React.FC<ProfileTemplateProps> = ({ id }) => {
               <Button
                 type="submit"
                 onClick={handleSubmit}
-                buttonCopy="Save Changes"
                 disabled={disableSubmit}
                 className={styles["submit-button̉"]}
-              />
+              >
+                Save Changes
+                </Button>
             </Form>
           </div>
         )}
         <Button
             href="/change-password"
-            buttonCopy="Change Password"
             className={styles["change-password-button̉"]}
-          />
+          >
+            Change Password
+            </Button>
         <div className={styles["advanced-options-wrapper"]}>
           <Button
             onClick={() => handleOpenModal('delete-profile-modal')}
-            buttonCopy="Delete Account"
             className={styles["delete-account-button̉"]}
-          />
+          >
+            Delete Account
+            </Button>
         </div>
       </div>
     </>
