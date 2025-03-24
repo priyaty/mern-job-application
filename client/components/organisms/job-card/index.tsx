@@ -53,13 +53,13 @@ const JobCard: React.FC<JobCardProps> = ({ className, data, index, handleJobAppl
                 <div className={styles.salary}>{salary}</div>
 
                 {!isTokenValid && <>
-                    {user === null && <Button shape='rounded' className={styles['details-link']} href={'/login'} buttonCopy='Apply' />}
+                    {user === null && <Button shape='rounded' className={styles['details-link']} href={'/login'} >Apply</Button>}
                 </>}
 
                 {isTokenValid && <>
-                    {user?.userType === "admin" && <Button shape='rounded' className={styles['details-link']} href={'/job-details/'+_id} buttonCopy='Edit' />}
+                    {user?.userType === "admin" && <Button shape='rounded' className={styles['details-link']} href={'/job-details/'+_id}>Edit</Button>}
                 
-                    {user?.userType === "user" && <Button shape='rounded' className={styles['details-link']} onClick={handleJobApply} buttonCopy='Apply' />}
+                    {user?.userType === "user" && <Button shape='rounded' className={styles['details-link']} onClick={handleJobApply}>Apply</Button>}
                 </>}
             </div>
         </div>}

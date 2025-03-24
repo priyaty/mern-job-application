@@ -13,10 +13,10 @@ const Home = () => {
   return (
     <div>
       <h1 className='h1'>Hello! { userProfileData?.firstName }</h1>
-        <Button buttonCopy='Profile page' href={`/user-profile/${user?.id}`} />
-        {user?.userType === "admin" && <Button buttonCopy='Add Job' href={`/job-add`} />}
-        {<Button buttonCopy='Change Password' href={`/change-password`} />}
-        <Button buttonCopy='View Jobs' href={`/job-listing`} />
+        <Button href={`/user-profile/${user?.id}`}>Profile page</Button>
+        {user?.userType === "admin" && <Button href={`/job-add`}>Add Job</Button>}
+        {<Button href={`/change-password`}>Change Password</Button>}
+        <Button href={`/job-listing`}>View Jobs</Button>
     </div>
   )
 }

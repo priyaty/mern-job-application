@@ -16,6 +16,7 @@ import IconButton from "@/components/molecules/icon-button";
 import { classNames } from "@/utils/class-names";
 import { useModal } from "@/hook/useModal";
 import { Modal } from "@/components/organisms/modal";
+import SvgIcon from "@/components/atoms/svg-icon";
 
 const JobListingTemplate = () => {
   const cardLoaders: number = 2;    // TODO: make this different for different screens
@@ -48,7 +49,7 @@ const JobListingTemplate = () => {
   return (
     <>
       {openModalId === 'job-apply-modal' && <Modal message="Thank you for applying for this job" primaryCtaCopy="Okay" primaryCtaHandler={handleCloseModal} handleClose={handleCloseModal} />}
-      <div className={styles.wrapper}>
+      <div className={`container ${styles.wrapper}`}>
         <div className="content-wrapper">
           <div className={classNames(`${styles["filters-group"]} ${toggleMoreFilters ? styles['is-open'] : ""}`)}>
             <div className={styles['primary-filter']}>
@@ -64,7 +65,11 @@ const JobListingTemplate = () => {
                 showResetButton={jobFilters.searchQuery.length > 0 && !toggleMoreFilters && !disableSearch}
                 disableSearchButton={disableSearch}
               />
-              <IconButton className={styles['more-filters-button']} icon="filters" handleClick={handleMoreFilterToggle} ariaLabel={`Click to ${toggleMoreFilters ? 'close' : 'open'} more Filters`} />
+              {/* <IconButton className={styles['more-filters-button']} icon=" v" handleClick={handleMoreFilterToggle} ariaLabel={`Click to ${toggleMoreFilters ? 'close' : 'open'} more Filters`} /> */}
+              <Button className={styles['more-filters-button']} onClick={handleMoreFilterToggle}>
+                <SvgIcon name="filters" className={styles['more-filters-icon']} />
+                <span className={styles['more-filters-copy']}>More Filters</span>
+              </Button>
             </div>
 
             <div className={styles['main-filters-area']} ref={mainFiltersRef}>
@@ -103,8 +108,10 @@ const JobListingTemplate = () => {
                 />
               </div>
               <div className={styles['filter-cta-group']}>
-                <Button className={styles['filter-cta']} buttonCopy="Search" onClick={handleSearch} disabled={disableSearch} />
-                <Button className={styles['filter-cta']} buttonCopy="Clear Search" onClick={clearSearch} disabled={disableSearch} />
+                <Button className={styles['filter-cta']} onClick={handleSearch} disabled={disableSearch} >
+                Search
+                </Button>
+                <Button className={styles['filter-cta']} onClick={clearSearch} disabled={disableSearch}>Clear Search</Button>
               </div>
             </div>
           </div>
@@ -134,7 +141,7 @@ const JobListingTemplate = () => {
           )}
           {!isResultsFound && <div className={styles['no-results-wrapper']}>{noResultsFoundCopy}</div>}
           {hasMore && !isLoading && <div className={styles['load-more-cta-wrapper']}>
-            <Button onClick={loadMoreCards} buttonCopy="Load more cards" shape="rounded" />
+            <Button onClick={loadMoreCards} shape="rounded" >Load more cards</Button>
           </div>}
         </div>
       </div>

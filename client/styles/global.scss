@@ -1,8 +1,14 @@
 :root{
     --grid-gap: 15px;
+    --side-space: 15px;
 
     @include tablets{
         --grid-gap: 30px;
+        --side-space: 30px;
+    }
+
+    @include md-desktops {
+        --side-space: 60px;
     }
 }
 
@@ -18,14 +24,14 @@ html{
     max-width: $lg-desktops;
     margin-left: auto;
     margin-right: auto;
-    padding: 0 15px;
+    padding: 0 var(--side-space);
+}
 
-    @include tablets{
-        padding: 0 30px;
-    }
+.container {
+    padding: 20px 0;
 
-    @include md-desktops{
-        padding: 0 60px;
+    @include tablets {
+        padding: 40px 0;
     }
 }
 
