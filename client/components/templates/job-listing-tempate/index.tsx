@@ -44,8 +44,8 @@ const JobListingTemplate = () => {
     jobFilters,
     disableSearch,
     windowSize,
-    disableClearSearch,
-    totalMoreFiltersSelected
+    totalMoreFiltersSelected,
+    clearSearchQuery
   } = useJobListingTemplate(loader, mainFiltersRef);
 
   return (
@@ -63,7 +63,7 @@ const JobListingTemplate = () => {
                 showSearchButton={!toggleMoreFilters}
                 handleSearchClick={handleSearch}
                 className={styles['search-field']}
-                handleResetFilteredData={clearSearch}
+                handleResetFilteredData={clearSearchQuery}
                 showResetButton={jobFilters.searchQuery.length > 0 && !toggleMoreFilters && !disableSearch}
                 disableSearchButton={disableSearch}
               />
@@ -123,7 +123,7 @@ const JobListingTemplate = () => {
                 <Button className={styles['filter-cta']} onClick={handleSearch} disabled={disableSearch} >
                 Search
                 </Button>
-                <Button className={styles['filter-cta']} onClick={clearSearch} disabled={disableClearSearch}>Clear Search</Button>
+                <Button className={styles['filter-cta']} onClick={clearSearch} disabled={totalMoreFiltersSelected === 0}>Clear Search</Button>
               </div>
             </div>
           </div>
