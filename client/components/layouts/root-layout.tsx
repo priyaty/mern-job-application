@@ -1,5 +1,7 @@
-import { ReactNode } from "react";
+import { ReactNode, useEffect } from "react";
 import Header from "../organisms/header";
+import { useScreenType } from "@/hook/useScreenType";
+import { useAuth } from "@/context/authContext";
 
 interface LayoutProps {
     children: ReactNode;
@@ -7,6 +9,18 @@ interface LayoutProps {
 }
  
 const Layout: React.FC<LayoutProps> = ({ children, showHeader }) => {
+
+  const screenType = useScreenType();
+  // console.log(screenType); // Outputs: 'mobile', 'tablet', or 'desktop'
+
+  const { handleScreenType } = useAuth();
+
+  useEffect(() => {
+    if(screenType !== null){
+      handleScreenType(screenType)
+    }
+  }, [screenType])
+
     return (
       <>
         {showHeader && <Header />}

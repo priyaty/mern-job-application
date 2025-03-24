@@ -27,7 +27,7 @@
         @include size(20px);
         color: $gray-2;
 
-        @include sm-phones-only {
+        @include tablets-only {
           display: none;
         }
    }

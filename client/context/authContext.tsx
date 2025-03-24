@@ -9,6 +9,7 @@ import { useRouter } from 'next/router';
 import { baseURL } from '@/utils/constant';
 import { GenericObjectType } from '@/types/generic.types';
 import { JobDataProps } from '@/components/templates/job-detail-template';
+import { ScreenType } from '@/hook/useScreenType';
 
 export interface User {
     id: string;
@@ -34,6 +35,8 @@ interface AuthContextType {
     loginErrorStatus: LoginErrorType | null;
     isTokenValid: boolean;
     setTokenValidity: (status: boolean) => void;
+    screenType: ScreenType | null;
+    handleScreenType: (screenName: ScreenType) => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -46,6 +49,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     const [ singleJobData, setSingleJobData ] = useState<GenericObjectType | null>(null);      // This is for the job that was opened to edit / delete
     const [ loginError, setLoginError ] = useState<LoginErrorType | null>(null);
 
+    const [ screenType, setScreenType ] = useState<ScreenType | null>(null);
+
     const router = useRouter();
 
     const checkConnection = () => {
@@ -57,6 +62,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             return;
         }
     }
+
+    const handleScreenType = (screenName: ScreenType) => setScreenType(screenName)
 
     const login = async (loginData: GenericObjectType) => {
 
@@ -184,7 +191,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }, [])
 
     return (
-        <AuthContext.Provider value={{ user, loading, userProfileData, isTokenValid, singleJobData, login, logout, handleUserProfileData, handleUserJobData, handleDeleteUserJobData, resetLoginError, setTokenValidity, loginErrorStatus: loginError }}>
+        <AuthContext.Provider value={{ user, loading, userProfileData, isTokenValid, singleJobData, login, logout, handleUserProfileData, handleUserJobData, handleDeleteUserJobData, resetLoginError, setTokenValidity, screenType, handleScreenType, loginErrorStatus: loginError }}>
             {children}
         </AuthContext.Provider>
     )
