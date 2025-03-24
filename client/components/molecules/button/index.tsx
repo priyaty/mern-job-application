@@ -5,7 +5,6 @@ import Link from 'next/link';
 
 interface ButtonDataProps {
     href?: string;
-    // buttonCopy: string;
     disabled?: boolean;
     type?: 'button' | 'submit';
     className?: string;

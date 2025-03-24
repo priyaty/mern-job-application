@@ -179,19 +179,21 @@ export const JobDetailTemplate: React.FC<JobDetailTemplateProps> = ({
             <Button
               type="submit"
               onClick={handleSubmit}
-              buttonCopy="Save Changes"
               disabled={disableSubmit}
               className={styles["submit-button̉"]}
-            />
+            >
+              Save Changes
+              </Button>
           </Form>
         </div>
 
         <div className={styles["advanced-options-wrapper"]}>
           <Button
             onClick={() => handleOpenModal('delete-job-modal')}
-            buttonCopy="Delete Job"
             className={styles["delete-job-button̉"]}
-          />
+          >
+            Delete Job
+            </Button>
         </div>
       </div>
     </>

@@ -169,9 +169,10 @@ const AddJobTemplate: React.FC<AddJobTemplateProps> = ({
             </FieldCol>
             <Button
               className={styles["add-job-button"]}
-              buttonCopy={"Add Job"}
               onClick={addJobHandler}
-            />
+            >
+              {"Add Job"}
+              </Button>
           </Form>
         </div>
       </div>
