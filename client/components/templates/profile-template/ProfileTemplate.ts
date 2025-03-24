@@ -2,14 +2,12 @@ import { useAuth } from "@/context/authContext";
 import { GenericObjectType } from "@/types/generic.types";
 import { baseURL } from "@/utils/constant";
 import { useOnlineStatus } from "@/hook/useOnlineStatus";
-import { useEffect, useState } from "react";
+import { useEffect, useReducer } from "react";
+import { profileInitialState, profileReducer } from "./ProfileTemplate.state";
 
 export const useProfileTemplate = (id: string) => {
-  const [user, setUser] = useState<GenericObjectType | null>(null);
-  const [newData, setNewData] = useState<GenericObjectType | null>(null);
-  const [disableSubmit, setDisableSubmit] = useState(true);
-  const [successState, setSuccessState] = useState<string>("");
-  const [ errorMessage, setErrorMessage ] = useState<string>("");
+  const [ state, dispatch ] = useReducer(profileReducer, profileInitialState);
+  const { user, newData, disableSubmit, successState, errorMessage } = state;
 
   const { logout, handleUserProfileData, userProfileData } = useAuth();
   const { isOnline, onlineMessageStatus } = useOnlineStatus();
@@ -20,7 +18,7 @@ export const useProfileTemplate = (id: string) => {
     const { name, value: inputValue } = e.target;
     const data: GenericObjectType = { ...user };
     data[name] = inputValue;
-    setNewData(data);
+    dispatch({ type: 'set-new-data', payload: data })
   };
 
   // newData, {
@@ -30,7 +28,7 @@ export const useProfileTemplate = (id: string) => {
   const handleSubmit = async () => {
 
     if(!isOnline){
-      setErrorMessage('Connection Error. Could not update. Please try after some time.');
+      dispatch({ type: 'set-error-message', payload: 'Connection Error. Could not update. Please try after some time.' })
       return;
     }
 
@@ -48,12 +46,12 @@ export const useProfileTemplate = (id: string) => {
   
       const responseData = await response.json();
 
-      setSuccessState(responseData.msg);
-      setDisableSubmit(true);
-      setUser(newData);
+      dispatch({ type: 'set-success-state', payload: responseData.msg })
+      dispatch({ type: 'set-disable-submit', payload: true })
+      dispatch({ type: 'set-user', payload: newData })
       handleUserProfileData({...newData});
       setTimeout(() => {
-        setSuccessState("");
+        dispatch({ type: 'set-success-state', payload: "" })
       }, 3000);
   
     } catch (error) {
@@ -66,7 +64,7 @@ export const useProfileTemplate = (id: string) => {
 
     // A popup should appear to confirm the deletion of account
     if(!isOnline){
-      setErrorMessage('Connection Error. Could not update. Please try after some time.');
+      dispatch({ type: 'set-error-message', payload: 'Connection Error. Could not update. Please try after some time.' })
       return;
     }
 
@@ -90,17 +88,17 @@ export const useProfileTemplate = (id: string) => {
 
   useEffect(() => {
     if(onlineMessageStatus){
-      setErrorMessage('');
-      setSuccessState('Internet restored. You can now retry.');
+      dispatch({ type: 'set-error-message', payload: "" })
+      dispatch({ type: 'set-success-state', payload: 'Internet restored. You can now retry.' })
 
       setTimeout(() => {
-        setSuccessState("");
+        dispatch({ type: 'set-success-state', payload: "" })
       }, 3000);
     }
   }, [onlineMessageStatus])
 
   useEffect(() => {
-    setUser(userProfileData);
+    dispatch({ type: 'set-user', payload: userProfileData })
   }, [id, userProfileData]); // Re-fetch data if `id` changes
 
   useEffect(() => {
@@ -111,7 +109,7 @@ export const useProfileTemplate = (id: string) => {
         (key) => newData[key].trim() !== user[key] && newData[key].trim() !== ""
       );
 
-    handleChanged !== null && setDisableSubmit(!handleChanged);
+    handleChanged !== null && dispatch({ type: 'set-disable-submit', payload: !handleChanged });
   }, [newData, user]);
 
   return {
