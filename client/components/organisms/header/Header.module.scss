@@ -1,3 +1,124 @@
 .wrapper{
-    
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 30px;
+    border-bottom: 1px solid $light-gray-2;
+    background: $white;
+    top: 0;
+    position: sticky;
+    z-index: 100;
+
+    .logo-link {
+        font-weight: 600;
+        font-size: 24px;
+        text-decoration: none;
+        color: $black-1;
+    }
+
+    .menu-wrapper {
+        position: relative;
+
+        &.is-open {
+            .hamburger-button {
+                background: $black-1;
+                color: $white;
+            }
+
+            .hamburger-menu {
+                opacity: 1;
+                transform: scale(1);
+                
+                .list-item  {
+                    opacity: 1;
+                    transition-delay: 0.1s;
+                }
+            }
+        }
+    }
+
+    .hamburger-button {
+        border: $default-border;
+        background: $white;
+        height: 40px;
+        width: 40px;
+        border-radius: 4px;
+        transition: 0.4s ease;
+
+        &:hover {
+            background: $black-1;
+            color: $white;
+        }
+    }
+
+    .link-button {
+        color: $black-1;
+        text-decoration: none;
+        transition: 0.2s ease;
+
+        &:hover {
+            color: $gray;
+        }
+    }
+}
+
+.user-actions {
+    display: flex;
+    align-items: center;
+    column-gap: 10px;
+
+    .action-button {
+        min-width: auto;
+    }
+}
+
+
+// hamburger menu
+.hamburger-menu {
+    position: absolute;
+    right: 0;
+    background: $white;
+    white-space: pre;
+    width: 150px;
+    border: $default-border;
+    border-radius: $default-border-radius;
+    margin-top: 10px;
+    z-index: 1;
+    overflow: hidden;
+    transform: scale(0);
+    opacity: 0;
+    transform-origin: top right;
+    transition: 0.2s ease;
+
+    .list-item {
+        width: 100%;
+        opacity: 0;
+        transition: 0.2s opacity ease;
+ 
+        &:not(:last-child) {
+            border-bottom: 1px solid $border-color;
+        }
+    }
+
+    .nav-button {
+        padding: 14px 18px;
+        font-size: 14px;
+        background: transparent;
+        border: none;
+        text-decoration: none;
+        color: $dark-gray;
+        display: block;
+        width: 100%;text-align: right;
+        box-sizing: border-box;
+        transition: 0.2s ease;
+
+        &.is-active {
+            color: $gray;
+            pointer-events: none;
+        }
+
+        &:hover {
+            color: $gray;
+        }
+    }
 }

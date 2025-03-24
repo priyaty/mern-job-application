@@ -7,23 +7,35 @@ type TokenResponse = {
 };
 
 export async function checkToken(
-  context: GetServerSidePropsContext
+  context: GetServerSidePropsContext,
 ): Promise<GetServerSidePropsResult<TokenResponse>> {
 
-  const { req } = context;
+  const { req, resolvedUrl } = context;
   const cookies = req.headers?.cookie;
 
+  const noRedirectPage = '/job-listing';
+
   if (!cookies) {
+    if(resolvedUrl === noRedirectPage){
+      return Promise.resolve({ props: { isTokenValid: false } });
+    }
+
     return Promise.resolve({
       redirect: { destination: "/login", permanent: false },
+      props: { isTokenValid: false }
     });
   }
   const parsedCookies = cookie.parse(cookies);
   const token = parsedCookies?.token;
 
   if (!token) {
+    if(resolvedUrl === noRedirectPage){
+      return Promise.resolve({ props: { isTokenValid: false } });
+    }
+
     return Promise.resolve({
       redirect: { destination: "/login", permanent: false },
+      props: { isTokenValid: false }
     });
   }
 
@@ -31,8 +43,12 @@ export async function checkToken(
     jwt.verify(token, process.env.JWT_SECRET as string);
     return Promise.resolve({ props: { isTokenValid: true } });
   } catch {
+    if(resolvedUrl === noRedirectPage){
+      return Promise.resolve({ props: { isTokenValid: false } });
+    }
     return Promise.resolve({
       redirect: { destination: "/login", permanent: false },
+      props: { isTokenValid: false }
     });
   }
 }

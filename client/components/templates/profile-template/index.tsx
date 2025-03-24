@@ -109,6 +109,11 @@ const ProfileTemplate: React.FC<ProfileTemplateProps> = ({ id }) => {
             </Form>
           </div>
         )}
+        <Button
+            href="/change-password"
+            buttonCopy="Change Password"
+            className={styles["change-password-button̉"]}
+          />
         <div className={styles["advanced-options-wrapper"]}>
           <Button
             onClick={() => handleOpenModal('delete-profile-modal')}
