@@ -43,7 +43,9 @@ const JobListingTemplate = () => {
     loadMoreCards,
     jobFilters,
     disableSearch,
-    windowSize
+    windowSize,
+    disableClearSearch,
+    totalMoreFiltersSelected
   } = useJobListingTemplate(loader, mainFiltersRef);
 
   return (
@@ -68,6 +70,7 @@ const JobListingTemplate = () => {
               <Button className={styles['more-filters-button']} onClick={handleMoreFilterToggle} shape="rounded" ariaLabel={`Click to ${toggleMoreFilters ? 'close' : 'open'} more Filters`}>
                 <SvgIcon name="filters" className={styles['more-filters-icon']} />
                 <span className={styles['more-filters-copy']}>More Filters</span>
+                {totalMoreFiltersSelected > 0 && <span className={styles['count-bubble']}>{totalMoreFiltersSelected}</span>}
               </Button>
             </div>
 
@@ -120,7 +123,7 @@ const JobListingTemplate = () => {
                 <Button className={styles['filter-cta']} onClick={handleSearch} disabled={disableSearch} >
                 Search
                 </Button>
-                <Button className={styles['filter-cta']} onClick={clearSearch} disabled={disableSearch}>Clear Search</Button>
+                <Button className={styles['filter-cta']} onClick={clearSearch} disabled={disableClearSearch}>Clear Search</Button>
               </div>
             </div>
           </div>

@@ -13,11 +13,13 @@ export type JobListingReducerState = {
     // searchQueryValue: string;
     resetFilters: boolean;
     disableSearch: boolean;
+    disableClearSearch: boolean;
     toggleMoreFilters: boolean;
     defaultHeight: number;
     page: number;
     hasMore: boolean;
     queryParam: string;
+    totalMoreFiltersSelected: number;
   };
   
   type Action =
@@ -30,10 +32,12 @@ export type JobListingReducerState = {
     // | { type: 'set-search-query', payload: string }
     | { type: 'reset-filters', payload: boolean }
     | { type: 'set-disable-search', payload: boolean }
+    | { type: 'set-disable-clear-search', payload: boolean }
     | { type: 'toggle-more-filters', payload: boolean }
     | { type: 'set-default-filter-height', payload: number }
     // | { type: 'setText'; payload: string }
-    | { type: 'set-page'; payload: number }
+    | { type: 'set-page', payload: number }
+    | { type: 'set-total-more-filters-selected', payload: number }
     | { type: 'set-has-more'; payload: boolean };
 
 export const jobListingReducer = (state: JobListingReducerState, action: Action): JobListingReducerState => {    
@@ -56,6 +60,10 @@ export const jobListingReducer = (state: JobListingReducerState, action: Action)
             return { ...state, resetFilters: action.payload }
         case 'set-disable-search':
             return { ...state, disableSearch: action.payload }
+        case 'set-disable-clear-search':
+            return { ...state, disableClearSearch: action.payload }
+        case 'set-total-more-filters-selected':
+            return { ...state, totalMoreFiltersSelected: action.payload }
         case 'toggle-more-filters':
             return { ...state, toggleMoreFilters: action.payload }
         case 'set-default-filter-height':
@@ -85,8 +93,10 @@ export const jobListingInitialState: JobListingReducerState = {
     // searchQueryValue: "",
     resetFilters: false,
     disableSearch: true,
+    disableClearSearch: true,
     toggleMoreFilters: false,
     defaultHeight: 0,
     page: 1,
-    hasMore: true
+    hasMore: true,
+    totalMoreFiltersSelected: 0
   };
