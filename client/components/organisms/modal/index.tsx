@@ -20,26 +20,31 @@ export const Modal: React.FC<ModalProps> = ({
   secondaryCtaHandler,
   handleClose,
 }) => {
-    
-    const [ isVisible, setIsVisible ] = useState(false);
-    
-    useEffect(() => {
-        const timer = setTimeout(() => {
-          setIsVisible(true);
-        }, 1);
+  const [isVisible, setIsVisible] = useState(false);
 
-        return () => clearTimeout(timer);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsVisible(true);
+    }, 1);
 
-    }, [])
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
-    <div className={classNames(`${styles.overlay} ${isVisible ? styles['is-visible'] : ''}`)} onClick={handleClose}>
+    <div
+      className={classNames(
+        `${styles.overlay} ${isVisible ? styles["is-visible"] : ""}`
+      )}
+      onClick={handleClose}
+    >
       <div className={styles.wrapper}>
-        <button className={styles['close-button']} onClick={handleClose}>x</button>
+        <button className={styles["close-button"]} onClick={handleClose}>
+          x
+        </button>
         <p className={styles.message}>{message}</p>
         <div className={styles["cta-wrapper"]}>
           <Button onClick={primaryCtaHandler} className={styles.cta}>
-          {primaryCtaCopy}
+            {primaryCtaCopy}
           </Button>
           {secondaryCtaCopy && secondaryCtaHandler && (
             <Button

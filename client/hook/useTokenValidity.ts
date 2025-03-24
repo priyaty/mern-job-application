@@ -4,10 +4,9 @@ import { useEffect } from "react";
 // Purpose: Use it on a page that is available for all, but has certain elements that are restricted for certain users.
 
 export const useTokenValidity = (isTokenValid: boolean) => {
+  const { setTokenValidity } = useAuth();
 
-    const { setTokenValidity } = useAuth();
-    
-      useEffect(() => {
-        setTokenValidity(isTokenValid)
-      }, [])
-}
+  useEffect(() => {
+    setTokenValidity(isTokenValid);
+  }, []);
+};
