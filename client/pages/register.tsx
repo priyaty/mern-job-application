@@ -7,7 +7,7 @@ import CryptoJS from 'crypto-js';
 import { GenericObjectType } from '@/types/generic.types'
 import { useRouter } from 'next/router'
 import { PageTransition } from '@/components/layouts/page-transition'
-import withNoAuth from '@/hoc/withNoAuth'
+import withNoAuth from '@/server-functions/withNoAuth'
 
 const Register = () => {
   const [ requestStatus, setRequestStatus ] = useState<{

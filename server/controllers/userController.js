@@ -6,6 +6,8 @@ export const getCurrentUser = async (req, res) => {
     try {
         const user = req.user;
 
+        console.log('user', req.user)
+
         const dataToSend = {
             userData: {
                 id: user._id,
@@ -21,10 +23,10 @@ export const getCurrentUser = async (req, res) => {
             }
         }
 
-        res.status(StatusCodes.OK).json({ msg: 'successful', data: dataToSend })
+        res.status(StatusCodes.OK).json({ msg: 'successful', data: dataToSend, isAuthenticated: true})
         
     } catch(error) {
-        res.status(StatusCodes.UNAUTHORIZED).json({ msg: 'Unauthorized' });
+        res.status(StatusCodes.UNAUTHORIZED).json({ msg: 'Unauthorized', isAuthenticated: false });
     }
 }
 
@@ -49,7 +51,6 @@ export const deleteUser = async (req, res) => {
         const userId = req.user._id;
 
         const response = await User.findOneAndDelete({ _id: userId });
-        console.log('delete user', response)
         res.status(StatusCodes.OK).json({ msg: 'Account has been deleted successfully' })
 
     } catch(error) {

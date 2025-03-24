@@ -9,6 +9,8 @@ import { GenericObjectType } from "@/types/generic.types";
 import { PageTransition } from "@/components/layouts/page-transition";
 import Head from "next/head";
 import withAuth from "@/hoc/withAuth";
+import { checkToken } from "@/server-functions/checkToken";
+import { GetServerSideProps } from "next";
 
 const JobDetails = () => {
   const router = useRouter();
@@ -110,5 +112,7 @@ const JobDetails = () => {
     </>
   );
 };
+
+export const getServerSideProps: GetServerSideProps = checkToken;
 
 export default withAuth(JobDetails, ['admin']);

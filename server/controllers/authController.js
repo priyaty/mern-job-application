@@ -52,16 +52,25 @@ export const login = async (req, res) => {
     // create token validity duration
     // create cookie to be sent to the client
 
-    const token = createJWT({ userId: user._id, type: user.userType });
-    const oneDay = 60 * 60 * 24 * 1000;
+    const accessToken = createJWT({ userId: user._id, type: user.userType });
+    const refreshToken = createJWT({ userId: user._id, type: user.userType }, '1d');
 
-    res.cookie("token", token, {
+    // const oneDay = 60 * 60 * 24 * 1000;
+
+    res.cookie("token", accessToken, {
       httpOnly: true,
       secure: false, // Set to false for localhost
-      expires: new Date(Date.now() + oneDay),
+      maxAge: 900000,
       sameSite: "Lax",
-      // path: '/',
-      // maxAge: 24 * 60 * 60 * 1000
+      path: '/'
+    });
+
+    res.cookie("refreshToken", refreshToken, {
+      httpOnly: true,
+      secure: false, // Set to false for localhost
+      maxAge: 604800000,
+      sameSite: "Lax",
+      path: '/'
     });
 
     res.status(StatusCodes.OK).json({
