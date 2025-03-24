@@ -105,7 +105,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             
             setLoginError(null);
             
-            router.push(`/home`);
+            router.push(`/job-listing`);
 
         } catch (error: any) {
 

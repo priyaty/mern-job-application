@@ -3,10 +3,13 @@ import { useRouter } from "next/router";
 import { useCallback, useEffect, useState } from "react";
 import { ChangePassowrdFormDataProps } from ".";
 import { useModal } from "@/hook/useModal";
+import { useAuth } from "@/context/authContext";
 
 export const useChangePasswordTemplate = (response: any, handleSubmit: (data: GenericObjectType) => void) => {
 
     const router = useRouter();
+
+    const { user } = useAuth();
 
     const { successMessage, errorMessage, infoMessage } = response;
 
@@ -107,7 +110,7 @@ export const useChangePasswordTemplate = (response: any, handleSubmit: (data: Ge
 
     const closeModal = () => {
         handleCloseModal();
-        router.push('/home');
+        router.push(`/user-profile/${user?.id}`);
     }
 
     useEffect(() => {
