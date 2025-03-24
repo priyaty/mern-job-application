@@ -31,8 +31,10 @@
     }
 
     &:hover{
-        background: $white;
-        color: $black-1;
+        @include hover-only {
+            background: $white;
+            color: $black-1;
+        }
     }
 
     &[disabled]{
@@ -52,7 +54,7 @@
         background: $white;
         color: $black-1;
 
-        &:hover{
+        @include hover-only {
             background: $black-1;
             color: $white;
         }

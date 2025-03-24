@@ -133,7 +133,7 @@ export const useJobListingTemplate = (loader: RefObject<HTMLDivElement>, mainFil
     dispatch({ type: 'set-is-loading', payload: true })
   }, [page]);
 
-  useResize(closeMoreFilters, 200);
+  const windowSize = useResize(closeMoreFilters, 200);
 
   useEffect(() => {
     const searchDisabled = Object.keys(jobFilters).every((key) => jobFilters[key].length === 0);
@@ -195,6 +195,7 @@ export const useJobListingTemplate = (loader: RefObject<HTMLDivElement>, mainFil
     loadMoreCards,
     jobFilters,
     data,
-    disableSearch
+    disableSearch,
+    windowSize
   };
 };

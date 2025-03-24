@@ -9,9 +9,25 @@
 .filter-cta-group{
     margin-top: 20px;
 
+    @include tablets-only {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 0 20px;
+        margin-top: 40px;
+        gap: 20px;
+    }
+
     .filter-cta{
+
+        @include tablets-only {
+            max-width: 300px;
+        }
+
         &:not(:first-child){
-            margin-left: 20px;
+            @include tablets {
+                margin-left: 20px;
+            }
         }
     }
 }
@@ -21,6 +37,9 @@
 
     @include tablets-only {
         flex-direction: column;
+        max-width: 460px;
+        margin-left: auto;
+        margin-right: auto;
     }
 
     .search-field{
@@ -118,12 +137,15 @@
 .filters{
     display: flex;
     align-items: baseline;
-    padding-top: 20px;
     column-gap: 20px;
 
     @include tablets-only {
         display: flex;
         flex-direction: column;
+    }
+
+    @include tablets {
+        padding-top: 20px;
     }
     
     & > * {
@@ -137,6 +159,7 @@
 
     @include tablets-only {
         margin-top: 20px;
+        text-align: center;
     }
 
     b{
@@ -152,6 +175,9 @@
     
     @include tablets-only{
         max-width: 620px;
+        justify-content: center;
+        margin-left: auto;
+        margin-right: auto;
     }
 
     @include tablets{
@@ -185,4 +211,41 @@
     font-weight: 700;
     white-space: pre-line;
     line-height: 1.6;
+}
+
+.m-filters-header {
+    @include tablets-only {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-left: var(--side-space);
+    }
+
+    @include tablets {
+        display: none;
+    }
+
+    .m-filter-header-copy {
+        font-weight: 600;
+        font-size: 18px;
+    }
+}
+
+.m-close-filters-button {
+
+    @include tablets-only {
+        @include size(30px);
+
+        background: $white;
+        padding: 10px;
+        border: 0;
+        box-sizing: content-box;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .m-filters-close-icon {
+        @include size(34px);
+    }
 }
