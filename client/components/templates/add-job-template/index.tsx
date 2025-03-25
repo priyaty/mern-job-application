@@ -1,7 +1,7 @@
 import React, { useRef } from "react";
 import styles from "./AddJobTemplate.module.scss";
 import { classNames } from "@/utils/class-names";
-import Form from "@/components/organisms/temp-form";
+import Form from "@/components/organisms/form";
 import FieldRow from "@/components/molecules/field-row";
 import RadioSelectDropdown from "@/components/molecules/radio-select-dropdown";
 import FieldCol from "@/components/molecules/field-col";

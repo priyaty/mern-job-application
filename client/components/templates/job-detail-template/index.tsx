@@ -1,6 +1,6 @@
 import React from "react";
 import styles from "./JobDetailTemplate.module.scss";
-import Form from "@/components/organisms/temp-form";
+import Form from "@/components/organisms/form";
 import FieldCol from "@/components/molecules/field-col";
 import FieldRow from "@/components/molecules/field-row";
 import Button from "@/components/molecules/button";
