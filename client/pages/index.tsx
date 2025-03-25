@@ -98,7 +98,7 @@ export default function Home() {
       <br />
       <br />
       <Link href="/register">Register</Link>
-      <button onClick={handleApiCall}>Hit API</button>
+      {/* <button onClick={handleApiCall}>Hit API</button> */}
       {/* <button onClick={handleApiFetch}>Fetch All Jobs</button> */}
       <button onClick={handlePostRequest}>Register user</button>
       <button onClick={handleLoginRequest}>Login user</button>
