@@ -40,12 +40,12 @@ app.use((req, res, next) => {
 });
 app.use(express.json());
 
-app.set("trust proxy", 1);    // For Render
+// app.set("trust proxy", 1);    // For Render
 
-export let jobs = [
-  { id: nanoid(), companyName: "apple", role: "front-end" },
-  { id: nanoid(), companyName: "google", role: "back-end" },
-];
+// export let jobs = [
+//   { id: nanoid(), companyName: "apple", role: "front-end" },
+//   { id: nanoid(), companyName: "google", role: "back-end" },
+// ];
 
 // app.get('/api/v1/jobs', getJobs);
 // app.post('/api/v1/jobs', postJob)
