@@ -1,6 +1,6 @@
 import React from "react";
 import styles from "./ProfileTemplate.module.scss";
-import Form from "@/components/organisms/form";
+import Form from "@/components/organisms/temp-form";
 import FieldRow from "@/components/molecules/field-row";
 import Button from "@/components/molecules/button";
 import StatusMessage from "@/components/molecules/status-message";
