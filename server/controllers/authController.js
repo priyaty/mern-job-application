@@ -55,7 +55,7 @@ export const login = async (req, res) => {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production", // Set to false for localhost
       maxAge: 900000,
-      sameSite: "Lax",
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
       path: '/',
       domain: process.env.NODE_ENV === "production" ? ".vercel.com" : undefined
     });
@@ -64,7 +64,7 @@ export const login = async (req, res) => {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production", // Set to false for localhost
       maxAge: 604800000,
-      sameSite: "Lax",
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
       path: '/',
       domain: process.env.NODE_ENV === "production" ? ".vercel.com" : undefined
     });
