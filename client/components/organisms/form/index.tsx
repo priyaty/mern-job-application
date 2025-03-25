@@ -15,4 +15,4 @@ const Form: React.FC<FormProps> = ({ children, className }) => {
   )
 }
 
-export default Form
+export default Form;
