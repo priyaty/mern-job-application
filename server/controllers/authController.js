@@ -57,7 +57,6 @@ export const login = async (req, res) => {
       maxAge: 900000,
       sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
       path: '/',
-      domain: process.env.NODE_ENV === "production" ? ".vercel.com" : undefined
     });
 
     res.cookie("refreshToken", refreshToken, {
@@ -66,7 +65,6 @@ export const login = async (req, res) => {
       maxAge: 604800000,
       sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
       path: '/',
-      domain: process.env.NODE_ENV === "production" ? ".vercel.com" : undefined
     });
 
     res.status(StatusCodes.OK).json({
