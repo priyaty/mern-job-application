@@ -43,15 +43,15 @@ export default function Home() {
       });
   };
 
-  const handleApiFetch = () => {
-    const API_URL = process.env.BACKEND_PUBLIC_API_URL;
+  // const handleApiFetch = () => {
+  //   const API_URL = process.env.BACKEND_PUBLIC_API_URL;
 
-    // GET
-    // fetch(`${baseURL}/api/v1/jobs`)
-    //   .then((response) => response.json())
-    //   .then((data) => cons(ole.log(data))
-    //   .catch((error) => console.error("Error:", error));
-  };
+  //   // GET
+  //   // fetch(`${baseURL}/api/v1/jobs`)
+  //   //   .then((response) => response.json())
+  //   //   .then((data) => cons(ole.log(data))
+  //   //   .catch((error) => console.error("Error:", error));
+  // };
 
   const handleLoginRequest = () => {
     // axios.post('http://localhost:4000/api/v1/user/login', {
@@ -99,7 +99,7 @@ export default function Home() {
       <br />
       <Link href="/register">Register</Link>
       <button onClick={handleApiCall}>Hit API</button>
-      <button onClick={handleApiFetch}>Fetch All Jobs</button>
+      {/* <button onClick={handleApiFetch}>Fetch All Jobs</button> */}
       <button onClick={handlePostRequest}>Register user</button>
       <button onClick={handleLoginRequest}>Login user</button>
       <br />
