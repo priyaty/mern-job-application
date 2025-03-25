@@ -53,18 +53,20 @@ export const login = async (req, res) => {
 
     res.cookie("token", accessToken, {
       httpOnly: true,
-      secure: false, // Set to false for localhost
+      secure: process.env.NODE_ENV === "production", // Set to false for localhost
       maxAge: 900000,
       sameSite: "Lax",
-      path: '/'
+      path: '/',
+      domain: process.env.NODE_ENV === "production" ? ".vercel.com" : undefined
     });
 
     res.cookie("refreshToken", refreshToken, {
       httpOnly: true,
-      secure: false, // Set to false for localhost
+      secure: process.env.NODE_ENV === "production", // Set to false for localhost
       maxAge: 604800000,
       sameSite: "Lax",
-      path: '/'
+      path: '/',
+      domain: process.env.NODE_ENV === "production" ? ".vercel.com" : undefined
     });
 
     res.status(StatusCodes.OK).json({
