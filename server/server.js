@@ -28,6 +28,8 @@ const corsOptions = {
     ? "https://mern-job-application-three.vercel.app" 
     : "http://localhost:3000",
   credentials: true, // This is important to allow cookies to be sent
+  allowedHeaders: ["Content-Type", "Authorization"], // ✅ Explicitly allow headers
+  methods: ["GET", "POST", "PUT", "DELETE"] // ✅ Allow necessary methods
 };
 
 const app = express();
