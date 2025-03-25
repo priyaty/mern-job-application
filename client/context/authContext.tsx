@@ -9,8 +9,7 @@ import React, {
   ReactNode,
   useContext,
   useEffect,
-  useReducer,
-  useState,
+  useReducer
 } from "react";
 import { useRouter } from "next/router";
 import { baseURL } from "@/utils/constant";

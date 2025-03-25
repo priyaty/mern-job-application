@@ -9,21 +9,24 @@ import * as dotenv from "dotenv";
 dotenv.config();
 
 // Implement security practices
-const allowedOrigins = [
-  "http://localhost:3000", // Allow local frontend (for development)
-  "https://your-frontend-url.com", // Update once frontend is hosted
-];
+// const allowedOrigins = [
+//   "http://localhost:3000", // Allow local frontend (for development)
+//   "https://mern-job-application-three.vercel.app/", // Update once frontend is hosted
+// ];
 
 const corsOptions = {
   // origin: 'http://localhost:3000', // Replace with your frontend URL
   // origin: process.env.NODE_ENV === 'production' ? 'some_url.com' : 'http://localhost:3000', // Replace with your frontend URL
-  origin: function (origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error("Not allowed by CORS"));
-    }
-  },
+  // origin: function (origin, callback) {
+  //   if (!origin || allowedOrigins.includes(origin)) {
+  //     callback(null, true);
+  //   } else {
+  //     callback(new Error("Not allowed by CORS"));
+  //   }
+  // },
+  origin: process.env.NODE_ENV === "production" 
+    ? "https://mern-job-application-three.vercel.app" 
+    : "http://localhost:3000",
   credentials: true, // This is important to allow cookies to be sent
 };
 
@@ -34,6 +37,8 @@ app.use((req, res, next) => {
   next();
 });
 app.use(express.json());
+
+app.set("trust proxy", 1);    // For Render
 
 export let jobs = [
   { id: nanoid(), companyName: "apple", role: "front-end" },
