@@ -58,16 +58,17 @@ export const getStaticProps: GetStaticProps<IconsPageProps> = async () => {
   };
 };
 
-export const getServerSideProps = async () => {
-  if (process.env.NODE_ENV !== 'development') {
-    return {
-      notFound: true, // Returns a 404 page
-    };
-  }
+// Can use only one of the 2, either getStaticProps or getServerSideProps
+// export const getServerSideProps = async () => {
+//   if (process.env.NODE_ENV !== 'development') {
+//     return {
+//       notFound: true, // Returns a 404 page
+//     };
+//   }
 
-  return {
-    props: {}, // Page is accessible only in development
-  };
-};
+//   return {
+//     props: {}, // Page is accessible only in development
+//   };
+// };
 
 export default IconsPage;
