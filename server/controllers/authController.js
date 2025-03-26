@@ -53,21 +53,21 @@ export const login = async (req, res) => {
 
     res.cookie("token", accessToken, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production", // Set to false for localhost
-      // secure: false,
+      // secure: process.env.NODE_ENV === "production", // Set to false for localhost
+      secure: true,           // only for render
       maxAge: 900000,
-      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-      // sameSite: "none",
+      // sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+      sameSite: "none",           // only for render
       path: '/',
     });
 
     res.cookie("refreshToken", refreshToken, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production", // Set to false for localhost
-      // secure: false,
+      // secure: process.env.NODE_ENV === "production", // Set to false for localhost
+      secure: true,           // only for render
       maxAge: 604800000,
       sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-      // sameSite: "none",
+      sameSite: "none",           // only for render
       path: '/',
     });
 
