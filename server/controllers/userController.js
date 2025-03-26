@@ -21,10 +21,10 @@ export const getCurrentUser = async (req, res) => {
             }
         }
 
-        res.status(StatusCodes.OK).json({ msg: 'successful', data: dataToSend, isAuthenticated: true})
+        res.status(StatusCodes.OK).json({ msg: 'successful', data: dataToSend, isAuthenticated: true, cookieValue: req.cookies})
         
     } catch(error) {
-        res.status(StatusCodes.UNAUTHORIZED).json({ msg: 'Unauthorized', isAuthenticated: false });
+        res.status(StatusCodes.UNAUTHORIZED).json({ msg: 'Unauthorized', isAuthenticated: false, cookieValue: req.cookies });
     }
 }
 
