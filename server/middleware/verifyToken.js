@@ -30,7 +30,7 @@ export const verifyToken = (req, res, next) => {
             res.clearCookie('token', { path: '/' });
             res.clearCookie('refreshToken', { path: '/' });
 
-            return res.status(StatusCodes.UNAUTHORIZED).json({ isAuthenticated: false })
+            return res.status(StatusCodes.UNAUTHORIZED).json({ isAuthenticated: false, cookieReceived: req.cookies })
         }
     }
 }

@@ -59,6 +59,7 @@ export const login = async (req, res) => {
       // sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
       sameSite: "none",           // only for render
       path: '/',
+      domain: ".onrender.com"  // Allow subdomains to share the cookie
     });
 
     res.cookie("refreshToken", refreshToken, {
@@ -69,6 +70,7 @@ export const login = async (req, res) => {
       // sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
       sameSite: "none",           // only for render
       path: '/',
+      domain: ".onrender.com"  // Allow subdomains to share the cookie
     });
 
     res.status(StatusCodes.OK).json({
