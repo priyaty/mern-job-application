@@ -66,7 +66,7 @@ export const login = async (req, res) => {
       // secure: process.env.NODE_ENV === "production", // Set to false for localhost
       secure: true,           // only for render
       maxAge: 604800000,
-      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+      // sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
       sameSite: "none",           // only for render
       path: '/',
     });
