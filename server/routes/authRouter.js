@@ -9,13 +9,13 @@ import { verifyUser } from "../middleware/verifyUser.js";
 const router = Router();
 
 router.route('/register').post(decryptRequestBody, validateRegisterInput, register);
-router.route('/login').post(validateLoginInput, login);
-router.route('/logout').post(logout);
-router.route('/user-profile').get(verifyToken, verifyUser, getCurrentUser);
-router.route('/update-user').put(verifyToken, verifyUser, validateUpdateUser, updateUser);
-router.route('/delete-user').delete(verifyToken, verifyUser, deleteUser);
-router.route('/change-password').put(verifyToken, verifyUser, decryptRequestBody, validatePasswordChangeInput, changePassword);
+    router.route('/login').post(validateLoginInput, login);
+    router.route('/logout').post(logout);
+    router.route('/user-profile').get(verifyToken, verifyUser, getCurrentUser);
+    router.route('/update-user').put(verifyToken, verifyUser, validateUpdateUser, updateUser);
+    router.route('/delete-user').delete(verifyToken, verifyUser, deleteUser);
+    router.route('/change-password').put(verifyToken, verifyUser, decryptRequestBody, validatePasswordChangeInput, changePassword);
 
-router.route('/verify').post(verifyToken, verifyUser, getCurrentUser);
+    router.route('/verify').post(verifyToken, verifyUser, getCurrentUser);
 
 export default router;

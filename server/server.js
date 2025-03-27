@@ -14,24 +14,6 @@ dotenv.config();
 //   "https://mern-job-application-three.vercel.app/", // Update once frontend is hosted
 // ];
 
-// const corsOptions = {
-//   // origin: 'http://localhost:3000', // Replace with your frontend URL
-//   // origin: process.env.NODE_ENV === 'production' ? 'some_url.com' : 'http://localhost:3000', // Replace with your frontend URL
-//   // origin: function (origin, callback) {
-//   //   if (!origin || allowedOrigins.includes(origin)) {
-//   //     callback(null, true);
-//   //   } else {
-//   //     callback(new Error("Not allowed by CORS"));
-//   //   }
-//   // },
-//   origin: process.env.NODE_ENV === "production" 
-//     ? "https://mern-job-application-three.vercel.app" 
-//     : "http://localhost:3000",
-//   credentials: true, // This is important to allow cookies to be sent
-//   allowedHeaders: ["Content-Type", "Authorization"], // ✅ Explicitly allow headers
-//   methods: ["GET", "POST", "PUT", "DELETE"] // ✅ Allow necessary methods
-// };
-
 const corsOptions = {
   // origin: 'http://localhost:3000', // Replace with your frontend URL
   // origin: process.env.NODE_ENV === 'production' ? 'some_url.com' : 'http://localhost:3000', // Replace with your frontend URL
@@ -42,8 +24,12 @@ const corsOptions = {
   //     callback(new Error("Not allowed by CORS"));
   //   }
   // },
-  origin: "https://mern-job-application-three.vercel.app",
+  origin: process.env.NODE_ENV === "production" 
+    ? "https://mern-job-application-three.vercel.app" 
+    : "http://localhost:3000",
   credentials: true, // This is important to allow cookies to be sent
+  allowedHeaders: ["Content-Type", "Authorization"], // ✅ Explicitly allow headers
+  methods: ["GET", "POST", "PUT", "DELETE"] // ✅ Allow necessary methods
 };
 
 const app = express();
