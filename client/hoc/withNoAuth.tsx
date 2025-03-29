@@ -1,3 +1,5 @@
+// Works with http-only cookies, not authorization token
+
 import { GetServerSidePropsContext, GetServerSidePropsResult } from 'next';
 import { parse } from 'cookie';
 
@@ -10,11 +12,11 @@ export default function withNoAuth(
 //   options: WithNoAuthOptions
 ) {
   return async function (context: GetServerSidePropsContext) {
-    // const cookies = context.req.headers.cookie;
-    // const token = cookies ? parse(cookies).token : null;
+    const cookies = context.req.headers.cookie;
+    const token = cookies ? parse(cookies).token : null;
 
-    const authorizationHeader = context.req.headers.authorization;
-    const token = authorizationHeader ? authorizationHeader.split(" ")[1] : null;
+    // const authorizationHeader = context.req.headers.authorization;
+    // const token = authorizationHeader ? authorizationHeader.split(" ")[1] : null;
 
     // ✅ If token exists, redirect to specified page
     if (token) {

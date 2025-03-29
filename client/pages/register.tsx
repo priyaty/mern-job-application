@@ -6,7 +6,7 @@ import React, { useEffect, useState } from 'react'
 import CryptoJS from 'crypto-js';
 import { GenericObjectType } from '@/types/generic.types'
 import { PageTransition } from '@/components/layouts/page-transition'
-import withNoAuth from '@/server-functions/withNoAuth'
+// import withNoAuth from '@/server-functions/withNoAuth'
 import { useAuth } from '@/context/authContext'
 import { useRouter } from 'next/router'
 
@@ -88,10 +88,11 @@ const Register = () => {
   )
 }
 
-export const getServerSideProps = withNoAuth(async () => {
-  return {
-    props: {}, // Pass any props if needed
-  };
-});
+// Works with http-only cookies, not authorization token
+// export const getServerSideProps = withNoAuth(async () => {
+//   return {
+//     props: {}, // Pass any props if needed
+//   };
+// });
 
 export default Register

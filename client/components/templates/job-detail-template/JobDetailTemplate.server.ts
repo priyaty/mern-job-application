@@ -18,6 +18,5 @@ export async function getDataSingleJobData(id: string) {
 
   const responseData = await response.json();
 
-
   return responseData;
 }

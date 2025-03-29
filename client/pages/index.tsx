@@ -84,7 +84,7 @@ export default function Home() {
         role: "swordsman",
       })
       .then((response) => {
-        console.log("success", response.data);
+        // console.log("success", response.data);
       })
       .catch((error) => {
         console.error("Error:", error);

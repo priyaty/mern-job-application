@@ -16,7 +16,7 @@ export const useJobListingTemplate = (loader: RefObject<HTMLDivElement>, mainFil
 
   const clearSearch = useCallback(() => {
     // reset the filters
-    console.log("jobFilters['searchQuery']", jobFilters['searchQuery'])
+    // console.log("jobFilters['searchQuery']", jobFilters['searchQuery'])
     if(totalMoreFiltersSelected > 0 || jobFilters['searchQuery'].length > 0){
       const jobFilterArr = {...jobFilters};
       for(let key in jobFilterArr){
@@ -56,7 +56,7 @@ export const useJobListingTemplate = (loader: RefObject<HTMLDivElement>, mainFil
       const jobFilterArr = {...jobFilters};
       jobFilterArr['searchQuery'] = "";
 
-      console.log('jobFilterArr', jobFilterArr)
+      // console.log('jobFilterArr', jobFilterArr)
 
       dispatch({ type: 'set-job-filters', payload: jobFilterArr })
     }
@@ -93,7 +93,7 @@ export const useJobListingTemplate = (loader: RefObject<HTMLDivElement>, mainFil
       dispatch({ type: 'set-error-message', payload: "" })
     })
     .catch(error => {
-      console.log('fetch error', error);
+      // console.log('fetch error', error);
       dispatch({ type: 'set-error-message', payload: error.message })
     })
     .finally(() => {

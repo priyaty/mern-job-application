@@ -42,6 +42,7 @@ const Login = () => {
   )
 }
 
+// Works with http-only cookies, not authorization token
 // export const getServerSideProps = withNoAuth(async () => {
 //   return {
 //     props: {}, // Pass any props if needed

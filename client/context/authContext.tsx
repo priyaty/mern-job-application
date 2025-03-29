@@ -144,8 +144,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
         });
       }
 
-      console.log('user verified, valid user')
-
       dispatch({
         type: "set-global-user",
         payload: responseData.data.userData,

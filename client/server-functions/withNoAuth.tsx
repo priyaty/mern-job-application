@@ -1,3 +1,5 @@
+// Works with http-only cookies, not authorization token
+
 import { GetServerSidePropsContext, GetServerSidePropsResult } from 'next';
 import { parse } from 'cookie';
 
