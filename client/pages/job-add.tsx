@@ -3,10 +3,10 @@
 import { PageTransition } from '@/components/layouts/page-transition';
 import AddJobTemplate from '@/components/templates/add-job-template';
 import withAuth from '@/hoc/withAuth';
-import { checkToken } from '@/server-functions/checkToken';
+// import { checkToken } from '@/server-functions/checkToken';
 import { GenericObjectType } from '@/types/generic.types';
 import { baseURL } from '@/utils/constant';
-import { GetServerSideProps } from 'next';
+// import { GetServerSideProps } from 'next';
 import Head from 'next/head';
 import React, { useState } from 'react'
 
@@ -31,10 +31,12 @@ const JobAdd = () => {
 
     // if connection is available
     try {
+      let token = localStorage.getItem("accessToken");
       const response = await fetch(`${baseURL}/api/v1/jobs`, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json'
+          'Content-Type': 'application/json',
+          "Authorization": `Bearer ${token}`
         },
         credentials: 'include',
         body: JSON.stringify(data)
@@ -68,6 +70,6 @@ const JobAdd = () => {
   )
 }
 
-export const getServerSideProps: GetServerSideProps = checkToken;
+// export const getServerSideProps: GetServerSideProps = checkToken;
 
 export default withAuth(JobAdd, ['admin']);

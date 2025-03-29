@@ -13,7 +13,7 @@ const Layout: React.FC<LayoutProps> = ({ children, showHeader }) => {
   const screenType = useScreenType();
   // console.log(screenType); // Outputs: 'mobile', 'tablet', or 'desktop'
 
-  const { handleScreenType } = useAuth();
+  const { handleScreenType, loading } = useAuth();
 
   useEffect(() => {
     if(screenType !== null){
@@ -23,8 +23,15 @@ const Layout: React.FC<LayoutProps> = ({ children, showHeader }) => {
 
     return (
       <>
-        {showHeader && <Header />}
-        <main>{children}</main>
+        {
+          loading && <p>Page is loading</p>
+        }
+        {
+          !loading && <>
+            {showHeader && <Header />}
+            <main>{children}</main>
+          </>
+        }
       </>
     );
   }

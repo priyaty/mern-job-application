@@ -9,8 +9,8 @@ import { GenericObjectType } from "@/types/generic.types";
 import { PageTransition } from "@/components/layouts/page-transition";
 import Head from "next/head";
 import withAuth from "@/hoc/withAuth";
-import { checkToken } from "@/server-functions/checkToken";
-import { GetServerSideProps } from "next";
+// import { checkToken } from "@/server-functions/checkToken";
+// import { GetServerSideProps } from "next";
 
 const JobDetails = () => {
   const router = useRouter();
@@ -35,9 +35,10 @@ const JobDetails = () => {
     }
 
     try {
+      let token = localStorage.getItem("accessToken");
       const response = await fetch(`${baseURL}/api/v1/jobs/${id}`, {
         method: 'DELETE',
-        headers: { 'Content-type': 'application/json' },
+        headers: { 'Content-type': 'application/json', "Authorization": `Bearer ${token}` },
         credentials: 'include'
       });
 
@@ -67,10 +68,12 @@ const JobDetails = () => {
     }
 
     try {
+      let token = localStorage.getItem("accessToken");
       const response = await fetch(`${baseURL}/api/v1/jobs/${id}`, {
           method: 'PUT',
           headers: {
-              'Content-type': 'application/json'
+              'Content-type': 'application/json',
+              "Authorization": `Bearer ${token}`
           },
           credentials: 'include',
           body: JSON.stringify(data)
@@ -113,6 +116,6 @@ const JobDetails = () => {
   );
 };
 
-export const getServerSideProps: GetServerSideProps = checkToken;
+// export const getServerSideProps: GetServerSideProps = checkToken;
 
 export default withAuth(JobDetails, ['admin']);

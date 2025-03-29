@@ -8,7 +8,7 @@ import { useResize } from "@/hook/useResize";
 
 export const useJobListingTemplate = (loader: RefObject<HTMLDivElement>, mainFilterRef: RefObject<HTMLDivElement>) => {
   const [state, dispatch] = useReducer(jobListingReducer, jobListingInitialState);
-  const { data, isLoading, jobFilters, queryParam, isResultsFound, resetFilters, toggleMoreFilters, defaultHeight, page, hasMore, disableSearch, totalMoreFiltersSelected } = state;
+  const { data, isLoading, jobFilters, queryParam, isResultsFound, resetFilters, toggleMoreFilters, defaultHeight, page, hasMore, disableSearch, totalMoreFiltersSelected, errorMessage } = state;
 
   const limit = "4";
 
@@ -89,9 +89,12 @@ export const useJobListingTemplate = (loader: RefObject<HTMLDivElement>, mainFil
       }else {
         dispatch({ type: 'set-results-found', payload: true })
       }
+
+      dispatch({ type: 'set-error-message', payload: "" })
     })
     .catch(error => {
-      console.log('fetch error', error)
+      console.log('fetch error', error);
+      dispatch({ type: 'set-error-message', payload: error.message })
     })
     .finally(() => {
       dispatch({ type: 'set-is-loading', payload: false })
@@ -226,6 +229,7 @@ export const useJobListingTemplate = (loader: RefObject<HTMLDivElement>, mainFil
     disableSearch,
     windowSize,
     totalMoreFiltersSelected,
-    clearSearchQuery
+    clearSearchQuery,
+    errorMessage
   };
 };

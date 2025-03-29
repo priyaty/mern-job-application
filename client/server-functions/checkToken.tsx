@@ -1,3 +1,5 @@
+// Works only with http-only cookies, not with authorization headers
+
 import jwt from "jsonwebtoken";
 import * as cookie from 'cookie';
 import { GetServerSidePropsContext, GetServerSidePropsResult } from "next";

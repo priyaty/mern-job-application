@@ -8,8 +8,8 @@ import { AxiosError } from 'axios';
 import CryptoJS from 'crypto-js';
 import { baseURL, secretKey } from '@/utils/constant';
 import { useOnlineStatus } from '@/hook/useOnlineStatus';
-import { checkToken } from '@/server-functions/checkToken';
-import { GetServerSideProps } from 'next';
+// import { checkToken } from '@/server-functions/checkToken';
+// import { GetServerSideProps } from 'next';
 
 // display only for logged in users
 // NOTE: Please add a loader
@@ -35,11 +35,14 @@ const ChangePassword = () => {
       
       const encryptedData = CryptoJS.AES.encrypt(JSON.stringify(data), secretKey).toString();
 
+      
       try {
+        let token = localStorage.getItem("accessToken");
         const response = await fetch(`${baseURL}/api/v1/user/change-password`, {
           method: 'PUT',
           headers: {
-            'Content-Type': 'application/json'
+            'Content-Type': 'application/json',
+            "Authorization": `Bearer ${token}`,
           },
           credentials: 'include',
           body: JSON.stringify({ data: encryptedData })
@@ -83,6 +86,6 @@ const ChangePassword = () => {
   )
 }
 
-export const getServerSideProps: GetServerSideProps = checkToken;
+// export const getServerSideProps: GetServerSideProps = checkToken;
 
 export default withAuth(ChangePassword, ['user', 'admin']);

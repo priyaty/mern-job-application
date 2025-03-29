@@ -2,11 +2,13 @@ import RegisterTemplate from '@/components/templates/register-template'
 import { baseURL, secretKey } from '@/utils/constant'
 import axios from 'axios'
 import Head from 'next/head'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import CryptoJS from 'crypto-js';
 import { GenericObjectType } from '@/types/generic.types'
 import { PageTransition } from '@/components/layouts/page-transition'
 import withNoAuth from '@/server-functions/withNoAuth'
+import { useAuth } from '@/context/authContext'
+import { useRouter } from 'next/router'
 
 const Register = () => {
   const [ requestStatus, setRequestStatus ] = useState<{
@@ -17,7 +19,17 @@ const Register = () => {
 
   const [ userRegistered, setUserRegistered ] = useState<boolean>(false);
 
-// encryption here can be skipped when using HTTPS to secure the transmission
+    const { checkAuth, user, loading } = useAuth();
+  
+    const router = useRouter();
+  
+    useEffect(() => {
+      checkAuth();
+    }, []);
+  
+    useEffect(() => {
+      if(user) router.push('/job-listing')
+    }, [user])
 
   const handleRegisterData = (data: GenericObjectType) => {
 
@@ -63,12 +75,15 @@ const Register = () => {
 
   return (
     <>
+    {loading && <p>Loging page is loading</p>}
+    {!loading && !user && <>
       <Head>
         <title>Register page</title>
       </Head>
       <PageTransition>
         <RegisterTemplate handleSubmit={handleRegisterData} response={requestStatus} registrationStatus={userRegistered} />
       </PageTransition>
+    </>}
     </>
   )
 }

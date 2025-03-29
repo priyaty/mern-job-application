@@ -64,8 +64,7 @@ export const JobDetailTemplate: React.FC<JobDetailTemplateProps> = ({
     <>
       {openModalId === 'delete-job-modal' && <Modal message="Are you sure you want to delete this job?" primaryCtaCopy="Yes, Delete this Job" primaryCtaHandler={handleDeleteJobButton} secondaryCtaCopy="No, Keep this Job" secondaryCtaHandler={handleCloseModal} handleClose={handleCloseModal} />}
 
-      {openModalId === 'success-job-delete-modal' && <Modal message="The Job is successfully deleted" primaryCtaCopy="Okay" primaryCtaHandler={handleRedirectToListPage} handleClose={handleCloseModal} />}
-
+      {/* {openModalId === 'success-job-delete-modal' && <Modal message="The Job is successfully deleted" primaryCtaCopy="Okay" primaryCtaHandler={handleRedirectToListPage} handleClose={handleCloseModal} />} */}
 
       <div className={`content-wrapper`}>
         {(successMessage || errorMessage) && (

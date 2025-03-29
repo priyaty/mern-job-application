@@ -17,6 +17,7 @@ export type JobListingReducerState = {
     hasMore: boolean;
     queryParam: string;
     totalMoreFiltersSelected: number;
+    errorMessage: string;
   };
   
   type Action =
@@ -31,7 +32,8 @@ export type JobListingReducerState = {
     | { type: 'set-default-filter-height', payload: number }
     | { type: 'set-page', payload: number }
     | { type: 'set-total-more-filters-selected', payload: number }
-    | { type: 'set-has-more'; payload: boolean };
+    | { type: 'set-has-more'; payload: boolean }
+    | { type: 'set-error-message'; payload: string };
 
 export const jobListingReducer = (state: JobListingReducerState, action: Action): JobListingReducerState => {    
     switch(action.type){
@@ -59,6 +61,8 @@ export const jobListingReducer = (state: JobListingReducerState, action: Action)
             return { ...state, page: action.payload }
         case 'set-has-more':
             return { ...state, hasMore: action.payload }
+        case 'set-error-message':
+            return { ...state, errorMessage: action.payload }
         default:
             throw new Error('Unhandled action type');
     }
@@ -82,5 +86,6 @@ export const jobListingInitialState: JobListingReducerState = {
     defaultHeight: 0,
     page: 1,
     hasMore: true,
-    totalMoreFiltersSelected: 0
+    totalMoreFiltersSelected: 0,
+    errorMessage: ''
   };

@@ -21,6 +21,6 @@ const Home = () => {
   )
 }
 
-export const getServerSideProps: GetServerSideProps = checkToken;
+// export const getServerSideProps: GetServerSideProps = checkToken;
 
 export default withAuth(Home, ['user', 'admin']);

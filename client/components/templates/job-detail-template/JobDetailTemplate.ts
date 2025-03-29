@@ -95,8 +95,9 @@ export const useJobDetailTemplate = (id: string, response: any, handleUpdatedJob
             handleUserJobData({...data.job, id})
           })
           .catch(error => {
+            // console.log('ERRR', error)
             // console.error('error message', error);
-            router.push('/job-listing')
+            router.push('/job-listing')         // temp
           });
       }else {
 
@@ -109,13 +110,12 @@ export const useJobDetailTemplate = (id: string, response: any, handleUpdatedJob
           })
           .catch(error => {
             // console.error('error message', error);
-            router.push('/job-listing')
+            router.push('/job-listing');
           });
         }else {
           dispatch({ type: 'set-job-data', payload: singleJobData })
           dispatch({ type: 'set-updated-job-data', payload: singleJobData })
-        }
-
+    }
       }
     }, [id, singleJobData]); // Re-fetch data if `id` changes
   

@@ -12,7 +12,9 @@ import React, {
   useReducer
 } from "react";
 import { useRouter } from "next/router";
-import { baseURL } from "@/utils/constant";
+import CryptoJS from 'crypto-js';
+
+import { baseURL, secretKey } from "@/utils/constant";
 import { GenericObjectType } from "@/types/generic.types";
 import { JobDataProps } from "@/components/templates/job-detail-template";
 import { ScreenType } from "@/hook/useScreenType";
@@ -47,6 +49,7 @@ interface AuthContextType {
   setTokenValidity: (status: boolean) => void;
   screenType: ScreenType | null;
   handleScreenType: (screenName: ScreenType) => void;
+  checkAuth: () => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -90,13 +93,15 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
     checkConnection();
 
     try {
+      const encryptedData = CryptoJS.AES.encrypt(JSON.stringify(loginData), secretKey).toString();
+
       const loginResponse = await fetch(`${baseURL}/api/v1/user/login`, {
         method: "POST",
         headers: {
           "Content-type": "application/json",
         },
-        credentials: "include",
-        body: JSON.stringify(loginData),
+        credentials: "include",        // only for httpOnly cookies
+        body: JSON.stringify({ data: encryptedData })
       });
 
       const loginResponseData = await loginResponse.json();
@@ -112,12 +117,18 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
         return;
       }
 
+      if (loginResponseData.accessToken && loginResponseData.refreshToken) {
+        localStorage.setItem("accessToken", loginResponseData.accessToken);
+        localStorage.setItem("refreshToken", loginResponseData.refreshToken);
+      }
+
       const response = await fetch(`${baseURL}/api/v1/user/user-profile`, {
         method: "GET",
         headers: {
           "Content-type": "application/json",
+          "Authorization": `Bearer ${loginResponseData.accessToken}`,
         },
-        credentials: "include",
+        credentials: "include",        // only for httpOnly cookies
       });
 
       const responseData = await response.json();
@@ -132,6 +143,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
           },
         });
       }
+
+      console.log('user verified, valid user')
 
       dispatch({
         type: "set-global-user",
@@ -164,8 +177,11 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
 
     await fetch(`${baseURL}/api/v1/user/logout`, {
       method: "POST",
-      credentials: "include",
+      credentials: "include",        // only for httpOnly cookies
     });
+
+    localStorage.removeItem("accessToken");
+    localStorage.removeItem("refreshToken");
 
     dispatch({ type: "set-global-user", payload: null });
     dispatch({ type: "set-user-profile-data", payload: null });
@@ -176,10 +192,14 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
   const checkAuth = async () => {
     checkConnection();
 
+    let token = localStorage.getItem("accessToken");
     try {
       const response = await fetch(`${baseURL}/api/v1/user/verify`, {
         method: "POST",
-        credentials: "include",
+        credentials: "include",        // only for httpOnly cookies
+        headers: {
+          "Authorization": `Bearer ${token}`,
+        }
       });
 
       if (!response.ok) throw new Error();
@@ -242,6 +262,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
         setTokenValidity,
         screenType,
         handleScreenType,
+        checkAuth,
         loginErrorStatus: loginError,
       }}
     >

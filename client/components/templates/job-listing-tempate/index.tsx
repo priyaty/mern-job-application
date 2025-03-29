@@ -16,6 +16,7 @@ import { classNames } from "@/utils/class-names";
 import { useModal } from "@/hook/useModal";
 import { Modal } from "@/components/organisms/modal";
 import SvgIcon from "@/components/atoms/svg-icon";
+import StatusMessage from "@/components/molecules/status-message";
 
 const JobListingTemplate = () => {
   const cardLoaders: number = 2;    // TODO: make this different for different screens
@@ -45,12 +46,16 @@ const JobListingTemplate = () => {
     disableSearch,
     windowSize,
     totalMoreFiltersSelected,
-    clearSearchQuery
+    clearSearchQuery,
+    errorMessage
   } = useJobListingTemplate(loader, mainFiltersRef);
 
   return (
     <>
       {openModalId === 'job-apply-modal' && <Modal message="Thank you for applying for this job" primaryCtaCopy="Okay" primaryCtaHandler={handleCloseModal} handleClose={handleCloseModal} />}
+      {errorMessage.length > 0 && <StatusMessage isError className={styles['error-message']}>
+        {errorMessage}
+      </StatusMessage>}
       <div className={`container ${styles.wrapper}`}>
         <div className="content-wrapper">
           <div className={classNames(`${styles["filters-group"]} ${toggleMoreFilters ? styles['is-open'] : ""}`)}>

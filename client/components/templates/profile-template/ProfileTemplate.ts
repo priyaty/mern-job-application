@@ -33,9 +33,11 @@ export const useProfileTemplate = (id: string) => {
     }
 
     try {
+      let token = localStorage.getItem("accessToken");
+
       const response = await fetch(`${baseURL}/api/v1/user/update-user`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', "Authorization": `Bearer ${token}` },
         credentials: 'include',
         body: JSON.stringify(newData)
       });
@@ -69,9 +71,10 @@ export const useProfileTemplate = (id: string) => {
     }
 
     try {
+      let token = localStorage.getItem("accessToken");
       const response = await fetch(`${baseURL}/api/v1/user/delete-user`, {
         method: 'DELETE',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', "Authorization": `Bearer ${token}` },
         credentials: 'include'
       });
 

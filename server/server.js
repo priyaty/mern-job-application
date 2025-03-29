@@ -42,8 +42,10 @@ const corsOptions = {
   //     callback(new Error("Not allowed by CORS"));
   //   }
   // },
-  origin: "https://mern-job-application-three.vercel.app",
+  // origin: "https://mern-job-application-three.vercel.app",
+  origin: process.env.NODE_ENV === 'production' ? 'https://mern-job-application-three.vercel.app' : 'http://localhost:3000',
   credentials: true, // This is important to allow cookies to be sent
+  allowedHeaders: ["Content-Type", "Authorization"], // ✅ Explicitly allow headers
 };
 
 const app = express();

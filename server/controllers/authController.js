@@ -51,30 +51,32 @@ export const login = async (req, res) => {
 
     // const oneDay = 60 * 60 * 24 * 1000;
 
-    res.cookie("token", accessToken, {
-      httpOnly: true,
-      // secure: process.env.NODE_ENV === "production", // Set to false for localhost
-      secure: true,           // only for render
-      maxAge: 900000,
-      // sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-      sameSite: "none",           // only for render
-      path: '/',
-      domain: ".onrender.com"  // Allow subdomains to share the cookie
-    });
+    /** 
+     
+       ==== **** For HTTP-ONLY cookie tokens **** ==== 
 
-    res.cookie("refreshToken", refreshToken, {
-      httpOnly: true,
-      // secure: process.env.NODE_ENV === "production", // Set to false for localhost
-      secure: true,           // only for render
-      maxAge: 604800000,
-      // sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-      sameSite: "none",           // only for render
-      path: '/',
-      domain: ".onrender.com"  // Allow subdomains to share the cookie
-    });
+        res.cookie("token", accessToken, {
+          httpOnly: true,
+          secure: process.env.NODE_ENV === "production", // Set to false for localhost
+          maxAge: 900000,
+          sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+          path: '/'
+        });
+
+        res.cookie("refreshToken", refreshToken, {
+          httpOnly: true,
+          secure: process.env.NODE_ENV === "production", // Set to false for localhost
+          maxAge: 604800000,
+          sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+          path: '/'
+        }); 
+     
+    */
 
     res.status(StatusCodes.OK).json({
       msg: "user logged in successfully",
+      accessToken,
+      refreshToken
     });
   } catch (error) {
     res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({ message: 'Login Error' })
@@ -82,8 +84,15 @@ export const login = async (req, res) => {
 };
 
 export const logout = (req, res) => {
-  res.clearCookie('token', { path: '/' });
-  res.clearCookie('refreshToken', { path: '/' });
+  /*
+    ==== **** For HTTP-ONLY cookie tokens **** ==== 
+
+    res.clearCookie('token', { path: '/' });
+    res.clearCookie('refreshToken', { path: '/' });
+  */
+
+  res.setHeader("Authorization", "");
+  res.setHeader("x-refresh-token", "");
 
   res.status(StatusCodes.OK).json({ msg: "user logged out successfully" });
 };
