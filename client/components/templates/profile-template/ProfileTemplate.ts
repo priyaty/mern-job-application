@@ -1,6 +1,6 @@
 import { useAuth } from "@/context/authContext";
 import { GenericObjectType } from "@/types/generic.types";
-import { baseURL } from "@/utils/constant";
+import { baseURL, messageWaitTime } from "@/utils/constant";
 import { useOnlineStatus } from "@/hook/useOnlineStatus";
 import { useEffect, useReducer } from "react";
 import { profileInitialState, profileReducer } from "./ProfileTemplate.state";
@@ -114,6 +114,16 @@ export const useProfileTemplate = (id: string) => {
 
     handleChanged !== null && dispatch({ type: 'set-disable-submit', payload: !handleChanged });
   }, [newData, user]);
+
+    useEffect(() => {
+      if(successState !== ""){
+        const timeout = setTimeout(() => {
+          dispatch({ type: 'set-success-state', payload: "" })
+        }, messageWaitTime);
+  
+        return () => clearTimeout(timeout); // Cleanup the timeout
+      }
+    }, [successState])
 
   return {
     onChangeHandler,

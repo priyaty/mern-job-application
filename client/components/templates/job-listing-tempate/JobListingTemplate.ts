@@ -1,6 +1,6 @@
 import { RefObject, useCallback, useEffect, useReducer } from "react";
 import { FilterType, jobListingInitialState, jobListingReducer } from "./JobListingTemplate.state";
-import { baseURL } from "@/utils/constant";
+import { baseURL, messageWaitTime } from "@/utils/constant";
 import axios from "axios";
 import { JobCardDataProps } from "@/components/organisms/job-card/JobCard.types";
 import { useAuth } from "@/context/authContext";
@@ -197,6 +197,16 @@ export const useJobListingTemplate = (loader: RefObject<HTMLDivElement>, mainFil
       }
     } 
   }, [toggleMoreFilters, jobFilters.searchQuery, screenType]);
+
+  useEffect(() => {
+    if(errorMessage !== "") {
+      const timeout = setTimeout(() => {
+        dispatch({ type: 'set-error-message', payload: "" })
+      }, messageWaitTime);
+
+      return () => clearTimeout(timeout); // Cleanup the timeout
+    }
+  }, [errorMessage])
 
   // Infinite scroll
   // useEffect(() => {

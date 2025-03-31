@@ -1,10 +1,10 @@
 // for admin only
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import { JobDetailTemplate } from "@/components/templates/job-detail-template";
 import { AxiosError } from "axios";
-import { baseURL } from "@/utils/constant";
+import { baseURL, messageWaitTime } from "@/utils/constant";
 import { GenericObjectType } from "@/types/generic.types";
 import { PageTransition } from "@/components/layouts/page-transition";
 import Head from "next/head";
@@ -95,6 +95,17 @@ const JobDetails = () => {
       });
     }
   };
+
+  // TOOD: Might need a double check
+  useEffect(() => {
+    if (requestStatus.successMessage || requestStatus.errorMessage || requestStatus.errors) {
+      const timeout = setTimeout(() => {
+        setRequestStatus({});
+      }, messageWaitTime);
+  
+      return () => clearTimeout(timeout); // Cleanup the timeout
+    }
+  }, [requestStatus.successMessage, requestStatus.errorMessage, requestStatus.errors]);
 
   if(!jobId) return <Loader />
 

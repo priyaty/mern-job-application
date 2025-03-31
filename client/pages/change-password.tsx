@@ -6,7 +6,7 @@ import Head from 'next/head';
 import { GenericObjectType } from '@/types/generic.types';
 import { AxiosError } from 'axios';
 import CryptoJS from 'crypto-js';
-import { baseURL, secretKey } from '@/utils/constant';
+import { baseURL, messageWaitTime, secretKey } from '@/utils/constant';
 import { useOnlineStatus } from '@/hook/useOnlineStatus';
 // import { checkToken } from '@/server-functions/checkToken';
 // import { GetServerSideProps } from 'next';
@@ -62,17 +62,27 @@ const ChangePassword = () => {
       }
     }
 
-      useEffect(() => {
-        if(onlineMessageStatus){
-          setRequestStatus({
-            infoMessage: 'Internet restored. You can now retry.'
-          })
+    useEffect(() => {
+      if(onlineMessageStatus){
+        setRequestStatus({
+          infoMessage: 'Internet restored. You can now retry.'
+        })
+  
+        setTimeout(() => {
+          setRequestStatus({})
+        }, 3000);
+      }
+    }, [onlineMessageStatus])
+
+    useEffect(() => {
+      if (requestStatus.errors || requestStatus.errorMessage || requestStatus.infoMessage || requestStatus.successMessage) {
+        const timeout = setTimeout(() => {
+          setRequestStatus({});
+        }, messageWaitTime);
     
-          setTimeout(() => {
-            setRequestStatus({})
-          }, 3000);
-        }
-      }, [onlineMessageStatus])
+        return () => clearTimeout(timeout); // Cleanup the timeout
+      }
+    }, [requestStatus.errors, requestStatus.errorMessage, requestStatus.infoMessage, requestStatus.successMessage]);
 
   return (
     <>

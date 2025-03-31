@@ -1,5 +1,5 @@
 import RegisterTemplate from '@/components/templates/register-template'
-import { baseURL, secretKey } from '@/utils/constant'
+import { baseURL, messageWaitTime, secretKey } from '@/utils/constant'
 import axios from 'axios'
 import Head from 'next/head'
 import React, { useEffect, useState } from 'react'
@@ -83,6 +83,16 @@ const Register = () => {
 
     })
   }
+
+  useEffect(() => {
+    if (requestStatus.errors || requestStatus.message || requestStatus.status) {
+      const timeout = setTimeout(() => {
+        setRequestStatus({});
+      }, messageWaitTime);
+  
+      return () => clearTimeout(timeout); // Cleanup the timeout
+    }
+  }, [requestStatus.errors, requestStatus.message, requestStatus.status]);
 
   return (
     <>
