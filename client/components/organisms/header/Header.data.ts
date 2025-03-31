@@ -1,7 +1,6 @@
 export const HeaderLinks = [
     {
         userType: 'admin user',
-        // link: '/job-listing',
         link: '/',
         copy: 'View Jobs'
     },

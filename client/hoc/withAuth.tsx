@@ -24,7 +24,7 @@ const withAuth = <P extends object>( WrapperComponent: React.ComponentType<P>, r
             }else if(!loading && roles.length && !roles.includes(user!.userType)){
                 // show an alert if possible to tell that the user is not authaurized to visit this page
                 alert('You are not authorized.')
-                // router.push('/job-listing')         // temp
+                // router.push('/')         // temp
             }
         // }, [user, roles, router, loading])
         }, [user, roles, loading])

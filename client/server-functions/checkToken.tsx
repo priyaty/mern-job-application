@@ -15,7 +15,6 @@ export async function checkToken(
   const { req, resolvedUrl } = context;
   const cookies = req.headers?.cookie;
 
-  // const noRedirectPage = '/job-listing';
   const noRedirectPage = '/';
 
   if (!cookies) {

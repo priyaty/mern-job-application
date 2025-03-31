@@ -29,7 +29,6 @@ const Register = () => {
     }, []);
   
     useEffect(() => {
-      // if(user) router.push('/job-listing');
       if(user) router.push('/');
     }, [user])
 

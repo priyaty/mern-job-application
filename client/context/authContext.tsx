@@ -21,7 +21,7 @@ import { ScreenType } from "@/hook/useScreenType";
 import {
   authContextInitialState,
   authContextReducer,
-} from "./authContent.state";
+} from "./authContext.state";
 
 export interface User {
   id: string;
@@ -158,7 +158,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
 
       dispatch({ type: "set-login-error", payload: null });
 
-      // router.push(`/job-listing`);
       router.push(`/`);
     } catch (error: any) {
       dispatch({

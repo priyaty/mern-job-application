@@ -22,7 +22,6 @@ const Login = () => {
 
   useEffect(() => {
     if(user) {
-      // router.push('/job-listing');
       router.push('/');
       return;
     }

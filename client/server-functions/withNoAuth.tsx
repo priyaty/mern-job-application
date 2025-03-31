@@ -20,7 +20,6 @@ export default function withNoAuth(
       return {
         redirect: {
         //   destination: options.redirectTo,
-          // destination: '/job-listing',
           destination: '/',
           permanent: false,
         },

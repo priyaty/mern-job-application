@@ -64,7 +64,6 @@ export const useJobDetailTemplate = (
 
   const handleRedirectToListPage = () => {
     handleCloseModal();
-    // router.push("/job-listing");
     router.push("/");
   };
 
@@ -115,7 +114,6 @@ export const useJobDetailTemplate = (
         .catch((error) => {
           // console.log('ERRR', error)
           // console.error('error message', error);
-          // router.push("/job-listing");
           router.push("/");
         });
     } else {
@@ -128,7 +126,6 @@ export const useJobDetailTemplate = (
           })
           .catch((error) => {
             // console.error('error message', error);
-            // router.push("/job-listing");
             router.push("/");
           });
       } else {
