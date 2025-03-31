@@ -51,9 +51,11 @@ const JobAdd = () => {
         message: responseData.msg
       })
     } catch (error) {
+      // console.log('error', error);
+
       setRequestStatus({
           status: 400,
-          errors: error as string,
+          errors: error as string
       })
     }
   }

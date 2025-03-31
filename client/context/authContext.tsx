@@ -167,6 +167,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
           errorType: error.response ? "be-type" : "local-network-error",
         },
       });
+    } finally {
+      updateLoading(false);
     }
   };
 
@@ -195,6 +197,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
     checkConnection();
 
     let token = localStorage.getItem("accessToken");
+
     try {
       const response = await fetch(`${baseURL}/api/v1/user/verify`, {
         method: "POST",
@@ -218,6 +221,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
       dispatch({ type: "set-user-profile-data", payload: null });
       dispatch({ type: "set-is-token-valid", payload: false });
       
+    } finally {
+      updateLoading(false);
     }
   };
 

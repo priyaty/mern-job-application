@@ -47,7 +47,7 @@ export const authContextReducer = (state: AuthContextState, action: Action) => {
 export const authContextInitialState: AuthContextState = {
     isTokenValid: false,
     user: null,
-    loading: null,
+    loading: true,
     userProfileData: null,
     singleJobData: null,
     loginError: null,

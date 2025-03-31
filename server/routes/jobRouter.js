@@ -10,6 +10,7 @@ import { validateJobInput } from "../middleware/validationMiddleware.js";
 import { verifyToken } from "../middleware/verifyToken.js";
 import { verifyUser } from "../middleware/verifyUser.js";
 import { verifyAdmin } from "../middleware/verifyAdmin.js";
+import { validatetotalJobs } from "../middleware/validateTotalJobs.js";
 
 const jobRouter = Router();
 

@@ -9,7 +9,6 @@ import { PageTransition } from '@/components/layouts/page-transition'
 // import withNoAuth from '@/server-functions/withNoAuth'
 import { useAuth } from '@/context/authContext'
 import { useRouter } from 'next/router'
-import Loader from '@/components/atoms/loader'
 
 const Register = () => {
   const [ requestStatus, setRequestStatus ] = useState<{
@@ -76,7 +75,6 @@ const Register = () => {
 
   return (
     <>
-    {/* {loading && <Loader />} */}
     {!loading && !user && <>
       <Head>
         <title>Register page</title>
