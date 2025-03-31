@@ -19,12 +19,12 @@ const StatusMessage: React.FC<StatusMessageType> = ({ className, isError, isSucc
   }, [])
 
   return (
-    <div className={classNames(`${styles.wrapper} ${isHidden ? styles['is-hidden'] : ''} ${className ? className : ""}`)}>
+    <div className={classNames(`${styles.wrapper} ${
+      isSuccess ? styles["is-success"] : ""
+    } ${isError ? styles["is-error"] : ""} ${isHidden ? styles['is-hidden'] : ''} ${className ? className : ""}`)}>
       <p
         className={classNames(
-          `${styles["status-message"]} ${
-            isSuccess ? styles["is-success"] : ""
-          } ${isError ? styles["is-error"] : ""}`
+          `${styles["status-message"]}`
         )}
       >
         {children}

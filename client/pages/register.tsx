@@ -53,6 +53,7 @@ const Register = () => {
       }
     })
     .then(response => {
+      console.log('response', response, response.data)
       // show success message
       setRequestStatus({
         status: response.status,
@@ -63,12 +64,22 @@ const Register = () => {
       setUserRegistered(true)
     })
     .catch(error => {
-      // console.log(error.response)
+
+      if(error.response.data.msg) {
+        setRequestStatus({
+          status: error.response.status,
+          errors: "some error",
+          message: error.response.data.msg
+        });
+
+        return;
+      }
+
       // user already exists
       setRequestStatus({
         status: error.response.status,
         errors: error.response.data.errors,
-      })
+      });
 
     })
   }

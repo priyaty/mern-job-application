@@ -17,7 +17,7 @@ const jobRouter = Router();
 jobRouter
   .route("/")
   .get(getJobs)
-  .post(verifyToken, verifyUser, verifyAdmin, validateJobInput, validatetotalJobs, createJob);
+  .post(validatetotalJobs, verifyToken, verifyUser, verifyAdmin, validateJobInput, createJob);
 jobRouter
   .route("/:id")
   .get(verifyToken, verifyUser, verifyAdmin, getSingleJob)

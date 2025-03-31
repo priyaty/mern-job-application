@@ -5,10 +5,11 @@ import { decryptRequestBody } from "../middleware/decryptionMiddleware.js";
 import { changePassword, deleteUser, getCurrentUser, updateUser } from "../controllers/userController.js";
 import { verifyToken } from "../middleware/verifyToken.js";
 import { verifyUser } from "../middleware/verifyUser.js";
+import { validatetotalUsers } from "../middleware/validateTotalJobs.js";
 
 const router = Router();
 
-router.route('/register').post(decryptRequestBody, validateRegisterInput, register);
+router.route('/register').post(validatetotalUsers, decryptRequestBody, validateRegisterInput, register);
 router.route('/login').post(decryptRequestBody, validateLoginInput, login);
 router.route('/logout').post(logout);
 router.route('/user-profile').get(verifyToken, verifyUser, getCurrentUser);
