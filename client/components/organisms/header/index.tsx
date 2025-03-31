@@ -35,7 +35,8 @@ const Header = () => {
   return (
     <header className={styles.wrapper}>
       <div className={styles['header-wrapper']}>
-        <Link href={"/job-listing"} className={styles["logo-link"]}>
+        {/* <Link href={"/job-listing"} className={styles["logo-link"]}> */}
+        <Link href={"/"} className={styles["logo-link"]}>
           Jobsy
         </Link>
         {(user && isTokenValid) ? (
@@ -95,12 +96,15 @@ const Header = () => {
           </div>
         ) : (
           <>
-            {router.pathname !== "/job-listing" && (
-              <Link href="/job-listing" className={styles["link-button"]}>
+            {/* {router.pathname !== "/job-listing" && ( */}
+            {router.pathname !== "/" && (
+              // <Link href="/job-listing" className={styles["link-button"]}>
+              <Link href="/" className={styles["link-button"]}>
                 View Jobs
               </Link>
             )}
-            {router.pathname === "/job-listing" && (
+            {/* {router.pathname === "/job-listing" && ( */}
+            {router.pathname === "/" && (
               <div className={styles["user-actions"]}>
                 <Button
                   className={styles["action-button"]}

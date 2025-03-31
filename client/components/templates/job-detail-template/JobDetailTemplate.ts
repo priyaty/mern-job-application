@@ -64,7 +64,8 @@ export const useJobDetailTemplate = (
 
   const handleRedirectToListPage = () => {
     handleCloseModal();
-    router.push("/job-listing");
+    // router.push("/job-listing");
+    router.push("/");
   };
 
   useEffect(() => {
@@ -114,7 +115,8 @@ export const useJobDetailTemplate = (
         .catch((error) => {
           // console.log('ERRR', error)
           // console.error('error message', error);
-          router.push("/job-listing"); // temp
+          // router.push("/job-listing");
+          router.push("/");
         });
     } else {
       if (singleJobData.id !== id) {
@@ -126,7 +128,8 @@ export const useJobDetailTemplate = (
           })
           .catch((error) => {
             // console.error('error message', error);
-            router.push("/job-listing");
+            // router.push("/job-listing");
+            router.push("/");
           });
       } else {
         dispatch({ type: "set-job-data", payload: singleJobData });

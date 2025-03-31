@@ -96,7 +96,6 @@ const JobDetails = () => {
     }
   };
 
-  // if(!jobId) return <h1>Loading job details page...</h1>
   if(!jobId) return <Loader />
 
   return (

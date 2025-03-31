@@ -22,7 +22,8 @@ const Login = () => {
 
   useEffect(() => {
     if(user) {
-      router.push('/job-listing')
+      // router.push('/job-listing');
+      router.push('/');
       return;
     }
     setTokenValidity(false)
@@ -30,7 +31,6 @@ const Login = () => {
 
   return (
     <>
-      {/* {loading && <p>Loging page is loading</p>} */}
       {loading && <Loader />}
       {!loading && !user && <>
         <Head>

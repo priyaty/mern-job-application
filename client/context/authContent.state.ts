@@ -5,7 +5,7 @@ import { ScreenType } from "@/hook/useScreenType";
 export type AuthContextState = {
     isTokenValid: boolean;
     user: User | null;
-    loading: boolean;
+    loading: boolean | null;
     userProfileData: GenericObjectType | null;
     singleJobData: GenericObjectType | null;
     loginError: LoginErrorType | null;
@@ -47,7 +47,7 @@ export const authContextReducer = (state: AuthContextState, action: Action) => {
 export const authContextInitialState: AuthContextState = {
     isTokenValid: false,
     user: null,
-    loading: true,
+    loading: null,
     userProfileData: null,
     singleJobData: null,
     loginError: null,

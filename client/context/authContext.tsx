@@ -35,7 +35,7 @@ export type LoginErrorType = {
 
 interface AuthContextType {
   user: User | null;
-  loading: boolean;
+  loading: boolean | null;
   userProfileData: GenericObjectType | null;
   singleJobData: JobDataProps | null;
   login: (loginData: GenericObjectType) => Promise<void>;
@@ -158,7 +158,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
 
       dispatch({ type: "set-login-error", payload: null });
 
-      router.push(`/job-listing`);
+      // router.push(`/job-listing`);
+      router.push(`/`);
     } catch (error: any) {
       dispatch({
         type: "set-login-error",
@@ -168,9 +169,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
         },
       });
     }
-    //  finally {
-    //   updateLoading(false)
-    // }
   };
 
   const logout = async () => {
@@ -222,9 +220,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
       dispatch({ type: "set-is-token-valid", payload: false });
       
     }
-    // finally {
-    //   updateLoading(false)
-    // }
   };
 
   const setTokenValidity = (status: boolean) => {

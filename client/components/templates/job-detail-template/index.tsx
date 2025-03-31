@@ -59,7 +59,6 @@ export const JobDetailTemplate: React.FC<JobDetailTemplateProps> = ({
     // handleRedirectToListPage
   } = useJobDetailTemplate(id, response, handleUpdatedJob, handleDeleteJob, jobDeleted, handleOpenModal, handleCloseModal);
 
-  // if (!jobData) return <p>Loading...</p>;
   if (!jobData) return <Loader />;
 
   return (

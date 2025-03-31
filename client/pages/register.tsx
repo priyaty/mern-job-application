@@ -29,7 +29,8 @@ const Register = () => {
     }, []);
   
     useEffect(() => {
-      if(user) router.push('/job-listing')
+      // if(user) router.push('/job-listing');
+      if(user) router.push('/');
     }, [user])
 
   const handleRegisterData = (data: GenericObjectType) => {
@@ -76,7 +77,6 @@ const Register = () => {
 
   return (
     <>
-    {/* {loading && <p>Loging page is loading</p>} */}
     {loading && <Loader />}
     {!loading && !user && <>
       <Head>
