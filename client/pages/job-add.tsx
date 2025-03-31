@@ -41,11 +41,26 @@ const JobAdd = () => {
         credentials: 'include',
         body: JSON.stringify(data)
       });
-  
-      if(!response.ok) throw new Error('could not add the new job');
-      
+
       const responseData = await response.json();
-    
+      
+      if(!response.ok){
+        if(responseData.errors) {
+          setRequestStatus({
+            status: response.status,
+            errors: responseData.errors
+          })
+        }else {
+          setRequestStatus({
+            status: response.status,
+            errors: "some error", 
+            message: responseData.msg
+          })
+        }
+
+        return;
+      }
+          
       setRequestStatus({
         status: response.status,
         message: responseData.msg
