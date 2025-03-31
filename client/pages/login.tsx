@@ -30,7 +30,7 @@ const Login = () => {
 
   return (
     <>
-      {loading && <Loader />}
+      {/* {loading && <Loader />} */}
       {!loading && !user && <>
         <Head>
           <title>Login page</title>

@@ -76,7 +76,7 @@ const Register = () => {
 
   return (
     <>
-    {loading && <Loader />}
+    {/* {loading && <Loader />} */}
     {!loading && !user && <>
       <Head>
         <title>Register page</title>

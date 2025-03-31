@@ -21,13 +21,13 @@ const Layout: React.FC<LayoutProps> = ({ children, showHeader }) => {
 
   useEffect(() => {
     router.events.on("routeChangeStart", () => updateLoading(true));
-    router.events.on("routeChangeComplete", () => updateLoading(false));
-    router.events.on("routeChangeError", () => updateLoading(false));
+    // router.events.on("routeChangeComplete", () => updateLoading(false));
+    // router.events.on("routeChangeError", () => updateLoading(false));
 
     return () => {
       router.events.off("routeChangeStart", updateLoading);
-      router.events.off("routeChangeComplete", updateLoading);
-      router.events.off("routeChangeError", updateLoading);
+      // router.events.off("routeChangeComplete", updateLoading);
+      // router.events.off("routeChangeError", updateLoading);
     };
   }, [router]);
 
