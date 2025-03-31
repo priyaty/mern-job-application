@@ -10,8 +10,8 @@ export async function checkToken(context: GetServerSidePropsContext): Promise<{ 
   const cookies = context.req.headers.cookie;
   const isTokenValid = cookies ? true : false;
 
-  console.log('cookies', cookies)
-  console.log('isTokenValid', isTokenValid)
+  // console.log('cookies', cookies)
+  // console.log('isTokenValid', isTokenValid)
 
   if (!isTokenValid) {
     return {
