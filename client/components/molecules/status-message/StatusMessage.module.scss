@@ -1,5 +1,19 @@
 .wrapper{
     text-align: center;
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+    visibility: visible;
+    z-index: 100;
+    transition: 0.4s ease;
+
+    &.is-hidden {
+        transform: translateX(-50%) translateY(-20px);
+        opacity: 0;
+        visibility: hidden;
+    }
     
     .status-message{
         @include copy-1;
@@ -9,14 +23,15 @@
         border-radius: $default-border-radius;
         max-width: 330px;
         line-height: 1.4;
+        color: $white;
     
         &.is-success{
-            color: $green;
+            background: $green;
             border-color: $green;
         }
     
         &.is-error{
-            color: $red;
+            background: $red;
             border-color: $red;
         }
     }

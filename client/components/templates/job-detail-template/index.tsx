@@ -17,6 +17,7 @@ import StatusMessage from "@/components/molecules/status-message";
 import { useJobDetailTemplate } from "./JobDetailTemplate";
 import { Modal } from "@/components/organisms/modal";
 import { useModal } from "@/hook/useModal";
+import Loader from "@/components/atoms/loader";
 
 // NOTE: Please render the user name as well here. In the commented code.
 
@@ -55,10 +56,11 @@ export const JobDetailTemplate: React.FC<JobDetailTemplateProps> = ({
     handleSelectedRadioValue,
     handleSubmit,
     handleDeleteJobButton,
-    handleRedirectToListPage
+    // handleRedirectToListPage
   } = useJobDetailTemplate(id, response, handleUpdatedJob, handleDeleteJob, jobDeleted, handleOpenModal, handleCloseModal);
 
-  if (!jobData) return <p>Loading...</p>;
+  // if (!jobData) return <p>Loading...</p>;
+  if (!jobData) return <Loader />;
 
   return (
     <>

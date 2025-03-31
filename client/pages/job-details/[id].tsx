@@ -9,6 +9,7 @@ import { GenericObjectType } from "@/types/generic.types";
 import { PageTransition } from "@/components/layouts/page-transition";
 import Head from "next/head";
 import withAuth from "@/hoc/withAuth";
+import Loader from "@/components/atoms/loader";
 // import { checkToken } from "@/server-functions/checkToken";
 // import { GetServerSideProps } from "next";
 
@@ -95,7 +96,8 @@ const JobDetails = () => {
     }
   };
 
-  if(!jobId) return <h1>Loading job details page...</h1>
+  // if(!jobId) return <h1>Loading job details page...</h1>
+  if(!jobId) return <Loader />
 
   return (
     <>

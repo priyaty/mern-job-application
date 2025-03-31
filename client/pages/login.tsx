@@ -1,3 +1,4 @@
+import Loader from '@/components/atoms/loader';
 import { PageTransition } from '@/components/layouts/page-transition';
 import LoginTemplate from '@/components/templates/login-template'
 import { useAuth } from '@/context/authContext';
@@ -29,7 +30,8 @@ const Login = () => {
 
   return (
     <>
-      {loading && <p>Loging page is loading</p>}
+      {/* {loading && <p>Loging page is loading</p>} */}
+      {loading && <Loader />}
       {!loading && !user && <>
         <Head>
           <title>Login page</title>

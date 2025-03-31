@@ -50,6 +50,7 @@ interface AuthContextType {
   screenType: ScreenType | null;
   handleScreenType: (screenName: ScreenType) => void;
   checkAuth: () => void;
+  updateLoading: (state: boolean) => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -86,6 +87,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
     }
   };
 
+  const updateLoading = (state: boolean) => dispatch({ type: "set-loading", payload: state });
+
   const handleScreenType = (screenName: ScreenType) =>
     dispatch({ type: "set-screen-type", payload: screenName });
 
@@ -94,7 +97,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
 
     try {
       const encryptedData = CryptoJS.AES.encrypt(JSON.stringify(loginData), secretKey).toString();
-
       const loginResponse = await fetch(`${baseURL}/api/v1/user/login`, {
         method: "POST",
         headers: {
@@ -165,26 +167,31 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
           errorType: error.response ? "be-type" : "local-network-error",
         },
       });
-    } finally {
-      dispatch({ type: "set-loading", payload: false });
     }
+    //  finally {
+    //   updateLoading(false)
+    // }
   };
 
   const logout = async () => {
     checkConnection();
 
-    await fetch(`${baseURL}/api/v1/user/logout`, {
-      method: "POST",
-      credentials: "include",        // only for httpOnly cookies
-    });
+    try {
+      await fetch(`${baseURL}/api/v1/user/logout`, {
+        method: "POST",
+        credentials: "include",        // only for httpOnly cookies
+      });
+  
+      localStorage.removeItem("accessToken");
+      localStorage.removeItem("refreshToken");
+  
+      dispatch({ type: "set-global-user", payload: null });
+      dispatch({ type: "set-user-profile-data", payload: null });
+      dispatch({ type: "set-single-job-data", payload: null });
+      dispatch({ type: "set-is-token-valid", payload: false });
+    } catch(error){
 
-    localStorage.removeItem("accessToken");
-    localStorage.removeItem("refreshToken");
-
-    dispatch({ type: "set-global-user", payload: null });
-    dispatch({ type: "set-user-profile-data", payload: null });
-    dispatch({ type: "set-single-job-data", payload: null });
-    dispatch({ type: "set-is-token-valid", payload: false });
+    }
   };
 
   const checkAuth = async () => {
@@ -214,9 +221,10 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
       dispatch({ type: "set-user-profile-data", payload: null });
       dispatch({ type: "set-is-token-valid", payload: false });
       
-    } finally {
-      dispatch({ type: "set-loading", payload: false });
     }
+    // finally {
+    //   updateLoading(false)
+    // }
   };
 
   const setTokenValidity = (status: boolean) => {
@@ -262,6 +270,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
         handleScreenType,
         checkAuth,
         loginErrorStatus: loginError,
+        updateLoading
       }}
     >
       {children}
