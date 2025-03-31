@@ -16,7 +16,7 @@ export const validatetotalJobs = async (req, res, next) => {
 export const validatetotalUsers = async (req, res, next) => {
     const totalUsers = await User.countDocuments({});
 
-    if (totalUsers >= 6) {
+    if (totalUsers >= 20) {
         return res.status(StatusCodes.BAD_REQUEST).json({ msg: 'Total Users limit exceeded. You cannot add any more users. Please delete any existing accounts to proceed.' });
     }
 
