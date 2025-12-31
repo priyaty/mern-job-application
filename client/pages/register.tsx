@@ -53,7 +53,7 @@ const Register = () => {
       }
     })
     .then(response => {
-      console.log('response', response, response.data)
+      // console.log('response', response, response.data)
       // show success message
       setRequestStatus({
         status: response.status,

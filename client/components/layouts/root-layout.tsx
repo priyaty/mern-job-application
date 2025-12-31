@@ -1,8 +1,8 @@
 import { ReactNode, useEffect } from "react";
-import Header from "../organisms/header";
+import Header from "@/components/organisms/header";
 import { useScreenType } from "@/hook/useScreenType";
 import { useAuth } from "@/context/authContext";
-import Loader from "../atoms/loader";
+import Loader from "@/components/atoms/loader";
 
 interface LayoutProps {
     children: ReactNode;

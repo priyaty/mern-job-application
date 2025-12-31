@@ -9,6 +9,16 @@ export const register = async (req, res) => {
 
   const totalUsers = await User.countDocuments();
 
+  // TODO:
+  // check if total users are 100.
+  // If YES: Check for any inactive accounts
+  // Remove all inactive accounts who last login was more than 2 days
+  // Remove a single inactive account that was registred 2 days back irrespective of the last login date
+
+  // If No accounts are inactive, reject new registration and provide an appropriate error message
+
+  // If NO: Allow new regitration
+
   if (checkUser) {
     return res
       .status(StatusCodes.CONFLICT)
@@ -32,6 +42,10 @@ export const register = async (req, res) => {
 
 export const login = async (req, res) => {
   const user = await User.findOne({ email: req.body.email });
+
+  // TODO:
+  // If the user account is deleted based on the conditions mentioned in the register route,
+  // Provide a message like, either your account is removed or it does not exist. You can register again.
 
   try {
     const isMatch =

@@ -25,6 +25,7 @@ const JobListingTemplate = () => {
   const mainFiltersRef = useRef(null);
   const loader = useRef<HTMLDivElement | null>(null);
   const noResultsFoundCopy = `No results found.\nTry adjusting your filters or search query.`;
+  const networrkErrorCopy = `No results to display`;
 
   const { handleCloseModal, handleOpenModal, openModalId } = useModal();
 
@@ -157,7 +158,8 @@ const JobListingTemplate = () => {
             </ul>
           )}
           {!isResultsFound && <div className={styles['no-results-wrapper']}>{noResultsFoundCopy}</div>}
-          {hasMore && !isLoading && <div className={styles['load-more-cta-wrapper']}>
+          {data.length === 0 && <div className={styles['no-results-wrapper']}>{networrkErrorCopy}</div>}
+          {hasMore && !isLoading && data.length > 0 && <div className={styles['load-more-cta-wrapper']}>
             <Button onClick={loadMoreCards} shape="rounded" >Load more cards</Button>
           </div>}
         </div>
