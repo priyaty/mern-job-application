@@ -16,6 +16,7 @@ import { classNames } from "@/utils/class-names";
 import { useModal } from "@/hook/useModal";
 import { Modal } from "@/components/organisms/modal";
 import SvgIcon from "@/components/atoms/svg-icon";
+import StatusMessage from "@/components/molecules/status-message";
 
 const JobListingTemplate = () => {
   const cardLoaders: number = 2;    // TODO: make this different for different screens
@@ -24,6 +25,7 @@ const JobListingTemplate = () => {
   const mainFiltersRef = useRef(null);
   const loader = useRef<HTMLDivElement | null>(null);
   const noResultsFoundCopy = `No results found.\nTry adjusting your filters or search query.`;
+  const networrkErrorCopy = `No results to display`;
 
   const { handleCloseModal, handleOpenModal, openModalId } = useModal();
 
@@ -45,12 +47,16 @@ const JobListingTemplate = () => {
     disableSearch,
     windowSize,
     totalMoreFiltersSelected,
-    clearSearchQuery
+    clearSearchQuery,
+    errorMessage
   } = useJobListingTemplate(loader, mainFiltersRef);
 
   return (
     <>
       {openModalId === 'job-apply-modal' && <Modal message="Thank you for applying for this job" primaryCtaCopy="Okay" primaryCtaHandler={handleCloseModal} handleClose={handleCloseModal} />}
+      {errorMessage.length > 0 && <StatusMessage isError className={styles['error-message']}>
+        {errorMessage}
+      </StatusMessage>}
       <div className={`container ${styles.wrapper}`}>
         <div className="content-wrapper">
           <div className={classNames(`${styles["filters-group"]} ${toggleMoreFilters ? styles['is-open'] : ""}`)}>
@@ -152,7 +158,8 @@ const JobListingTemplate = () => {
             </ul>
           )}
           {!isResultsFound && <div className={styles['no-results-wrapper']}>{noResultsFoundCopy}</div>}
-          {hasMore && !isLoading && <div className={styles['load-more-cta-wrapper']}>
+          {data.length === 0 && <div className={styles['no-results-wrapper']}>{networrkErrorCopy}</div>}
+          {hasMore && !isLoading && data.length > 0 && <div className={styles['load-more-cta-wrapper']}>
             <Button onClick={loadMoreCards} shape="rounded" >Load more cards</Button>
           </div>}
         </div>

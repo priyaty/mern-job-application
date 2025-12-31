@@ -1,16 +1,17 @@
 // for admin only
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import { JobDetailTemplate } from "@/components/templates/job-detail-template";
 import { AxiosError } from "axios";
-import { baseURL } from "@/utils/constant";
+import { baseURL, messageWaitTime } from "@/utils/constant";
 import { GenericObjectType } from "@/types/generic.types";
 import { PageTransition } from "@/components/layouts/page-transition";
 import Head from "next/head";
 import withAuth from "@/hoc/withAuth";
-import { checkToken } from "@/server-functions/checkToken";
-import { GetServerSideProps } from "next";
+import Loader from "@/components/atoms/loader";
+// import { checkToken } from "@/server-functions/checkToken";
+// import { GetServerSideProps } from "next";
 
 const JobDetails = () => {
   const router = useRouter();
@@ -35,9 +36,10 @@ const JobDetails = () => {
     }
 
     try {
+      let token = localStorage.getItem("accessToken");
       const response = await fetch(`${baseURL}/api/v1/jobs/${id}`, {
         method: 'DELETE',
-        headers: { 'Content-type': 'application/json' },
+        headers: { 'Content-type': 'application/json', "Authorization": `Bearer ${token}` },
         credentials: 'include'
       });
 
@@ -67,10 +69,12 @@ const JobDetails = () => {
     }
 
     try {
+      let token = localStorage.getItem("accessToken");
       const response = await fetch(`${baseURL}/api/v1/jobs/${id}`, {
           method: 'PUT',
           headers: {
-              'Content-type': 'application/json'
+              'Content-type': 'application/json',
+              "Authorization": `Bearer ${token}`
           },
           credentials: 'include',
           body: JSON.stringify(data)
@@ -92,7 +96,18 @@ const JobDetails = () => {
     }
   };
 
-  if(!jobId) return <h1>Loading job details page...</h1>
+  // TOOD: Might need a double check
+  useEffect(() => {
+    if (requestStatus.successMessage || requestStatus.errorMessage || requestStatus.errors) {
+      const timeout = setTimeout(() => {
+        setRequestStatus({});
+      }, messageWaitTime);
+  
+      return () => clearTimeout(timeout); // Cleanup the timeout
+    }
+  }, [requestStatus.successMessage, requestStatus.errorMessage, requestStatus.errors]);
+
+  if(!jobId) return <Loader />
 
   return (
     <>
@@ -113,6 +128,6 @@ const JobDetails = () => {
   );
 };
 
-export const getServerSideProps: GetServerSideProps = checkToken;
+// export const getServerSideProps: GetServerSideProps = checkToken;
 
 export default withAuth(JobDetails, ['admin']);

@@ -1,7 +1,8 @@
 import { ReactNode, useEffect } from "react";
-import Header from "../organisms/header";
+import Header from "@/components/organisms/header";
 import { useScreenType } from "@/hook/useScreenType";
 import { useAuth } from "@/context/authContext";
+import Loader from "@/components/atoms/loader";
 
 interface LayoutProps {
     children: ReactNode;
@@ -11,9 +12,8 @@ interface LayoutProps {
 const Layout: React.FC<LayoutProps> = ({ children, showHeader }) => {
 
   const screenType = useScreenType();
-  // console.log(screenType); // Outputs: 'mobile', 'tablet', or 'desktop'
 
-  const { handleScreenType } = useAuth();
+  const { handleScreenType, loading, updateLoading } = useAuth();
 
   useEffect(() => {
     if(screenType !== null){
@@ -23,8 +23,15 @@ const Layout: React.FC<LayoutProps> = ({ children, showHeader }) => {
 
     return (
       <>
-        {showHeader && <Header />}
-        <main>{children}</main>
+        {
+          loading && <Loader />
+        }
+        {
+          !loading && <>
+            {showHeader && <Header />}
+            <main>{children}</main>
+          </>
+        }
       </>
     );
   }

@@ -9,6 +9,16 @@ export const register = async (req, res) => {
 
   const totalUsers = await User.countDocuments();
 
+  // TODO:
+  // check if total users are 100.
+  // If YES: Check for any inactive accounts
+  // Remove all inactive accounts who last login was more than 2 days
+  // Remove a single inactive account that was registred 2 days back irrespective of the last login date
+
+  // If No accounts are inactive, reject new registration and provide an appropriate error message
+
+  // If NO: Allow new regitration
+
   if (checkUser) {
     return res
       .status(StatusCodes.CONFLICT)
@@ -33,6 +43,10 @@ export const register = async (req, res) => {
 export const login = async (req, res) => {
   const user = await User.findOne({ email: req.body.email });
 
+  // TODO:
+  // If the user account is deleted based on the conditions mentioned in the register route,
+  // Provide a message like, either your account is removed or it does not exist. You can register again.
+
   try {
     const isMatch =
       user && (await comparePassword(req.body.password, user.password));
@@ -51,30 +65,32 @@ export const login = async (req, res) => {
 
     // const oneDay = 60 * 60 * 24 * 1000;
 
-    res.cookie("token", accessToken, {
-      httpOnly: true,
-      // secure: process.env.NODE_ENV === "production", // Set to false for localhost
-      secure: true,           // only for render
-      maxAge: 900000,
-      // sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-      sameSite: "none",           // only for render
-      path: '/',
-      domain: ".onrender.com"  // Allow subdomains to share the cookie
-    });
+    /** 
+     
+       ==== **** For HTTP-ONLY cookie tokens **** ==== 
 
-    res.cookie("refreshToken", refreshToken, {
-      httpOnly: true,
-      // secure: process.env.NODE_ENV === "production", // Set to false for localhost
-      secure: true,           // only for render
-      maxAge: 604800000,
-      // sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-      sameSite: "none",           // only for render
-      path: '/',
-      domain: ".onrender.com"  // Allow subdomains to share the cookie
-    });
+        res.cookie("token", accessToken, {
+          httpOnly: true,
+          secure: process.env.NODE_ENV === "production", // Set to false for localhost
+          maxAge: 900000,
+          sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+          path: '/'
+        });
+
+        res.cookie("refreshToken", refreshToken, {
+          httpOnly: true,
+          secure: process.env.NODE_ENV === "production", // Set to false for localhost
+          maxAge: 604800000,
+          sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+          path: '/'
+        }); 
+     
+    */
 
     res.status(StatusCodes.OK).json({
       msg: "user logged in successfully",
+      accessToken,
+      refreshToken
     });
   } catch (error) {
     res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({ message: 'Login Error' })
@@ -82,8 +98,15 @@ export const login = async (req, res) => {
 };
 
 export const logout = (req, res) => {
-  res.clearCookie('token', { path: '/' });
-  res.clearCookie('refreshToken', { path: '/' });
+  /*
+    ==== **** For HTTP-ONLY cookie tokens **** ==== 
+
+    res.clearCookie('token', { path: '/' });
+    res.clearCookie('refreshToken', { path: '/' });
+  */
+
+  res.setHeader("Authorization", "");
+  res.setHeader("x-refresh-token", "");
 
   res.status(StatusCodes.OK).json({ msg: "user logged out successfully" });
 };

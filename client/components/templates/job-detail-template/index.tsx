@@ -17,6 +17,7 @@ import StatusMessage from "@/components/molecules/status-message";
 import { useJobDetailTemplate } from "./JobDetailTemplate";
 import { Modal } from "@/components/organisms/modal";
 import { useModal } from "@/hook/useModal";
+import Loader from "@/components/atoms/loader";
 
 // NOTE: Please render the user name as well here. In the commented code.
 
@@ -55,17 +56,16 @@ export const JobDetailTemplate: React.FC<JobDetailTemplateProps> = ({
     handleSelectedRadioValue,
     handleSubmit,
     handleDeleteJobButton,
-    handleRedirectToListPage
+    // handleRedirectToListPage
   } = useJobDetailTemplate(id, response, handleUpdatedJob, handleDeleteJob, jobDeleted, handleOpenModal, handleCloseModal);
 
-  if (!jobData) return <p>Loading...</p>;
+  if (!jobData) return <Loader />;
 
   return (
     <>
       {openModalId === 'delete-job-modal' && <Modal message="Are you sure you want to delete this job?" primaryCtaCopy="Yes, Delete this Job" primaryCtaHandler={handleDeleteJobButton} secondaryCtaCopy="No, Keep this Job" secondaryCtaHandler={handleCloseModal} handleClose={handleCloseModal} />}
 
-      {openModalId === 'success-job-delete-modal' && <Modal message="The Job is successfully deleted" primaryCtaCopy="Okay" primaryCtaHandler={handleRedirectToListPage} handleClose={handleCloseModal} />}
-
+      {/* {openModalId === 'success-job-delete-modal' && <Modal message="The Job is successfully deleted" primaryCtaCopy="Okay" primaryCtaHandler={handleRedirectToListPage} handleClose={handleCloseModal} />} */}
 
       <div className={`content-wrapper`}>
         {(successMessage || errorMessage) && (

@@ -10,16 +10,21 @@ interface WithAuthProps {
 
 const withAuth = <P extends object>( WrapperComponent: React.ComponentType<P>, roles: string[] = [] ) => {
     const ComponentWithAuth: React.FC<P & WithAuthProps> = (props) => {
-        const { user, loading } = useAuth();
+        const { user, loading, checkAuth, logout } = useAuth();
         const router = useRouter();
 
-        useEffect(() => { 
+        useEffect(() => {
+            checkAuth();
+        }, []);
+
+        useEffect(() => {
             if(!loading && !user){
                 router.push('/login');
+                logout();
             }else if(!loading && roles.length && !roles.includes(user!.userType)){
                 // show an alert if possible to tell that the user is not authaurized to visit this page
                 alert('You are not authorized.')
-                router.push('/job-listing')
+                // router.push('/')         // temp
             }
         // }, [user, roles, router, loading])
         }, [user, roles, loading])

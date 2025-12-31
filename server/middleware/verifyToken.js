@@ -1,18 +1,17 @@
 import { StatusCodes } from "http-status-codes";
-import jwt from 'jsonwebtoken';
+import jwt from "jsonwebtoken";
 import { createJWT } from "../utils/tokenUtils.js";
 
-export const verifyToken = (req, res, next) => {
+/* 
+    ==== **** For HTTP-ONLY cookie tokens **** ====
 
+    export const verifyToken = (req, res, next) => {
     const { token, refreshToken } = req.cookies;
-
     const jwtSecret = process.env.JWT_SECRET;
 
     try {
         const decoded = jwt.verify(token, jwtSecret);
-
         req.decoded = decoded;
-
         next();
     } catch {
         try {
@@ -34,3 +33,40 @@ export const verifyToken = (req, res, next) => {
         }
     }
 }
+
+*/
+
+export const verifyToken = (req, res, next) => {
+  const accessToken = req.header("Authorization")?.replace("Bearer ", "");
+  const refreshToken = req.header("x-refresh-token");
+  const jwtSecret = process.env.JWT_SECRET;
+  
+  if (!accessToken) {
+    return res.status(StatusCodes.UNAUTHORIZED).json({ isAuthenticated: false });
+  }
+  
+  try {
+    const decoded = jwt.verify(accessToken, jwtSecret);
+    req.decoded = decoded;
+    next();
+  } catch {
+    if (!refreshToken) {
+      return res.status(StatusCodes.UNAUTHORIZED).json({ isAuthenticated: false });
+    }
+
+    try {
+      const decodedRefresh = jwt.verify(refreshToken, jwtSecret);
+      const newAccessToken = createJWT(decodedRefresh, jwtSecret);
+
+      res.setHeader("Authorization", `Bearer ${newAccessToken}`);
+
+      req.decoded = decodedRefresh;
+      next();
+    } catch {
+      res.setHeader("Authorization", "");
+      res.setHeader("x-refresh-token", "");
+
+      return res.status(StatusCodes.UNAUTHORIZED).json({ isAuthenticated: false });
+    }
+  }
+};

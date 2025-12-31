@@ -1,12 +1,14 @@
 import RegisterTemplate from '@/components/templates/register-template'
-import { baseURL, secretKey } from '@/utils/constant'
+import { baseURL, messageWaitTime, secretKey } from '@/utils/constant'
 import axios from 'axios'
 import Head from 'next/head'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import CryptoJS from 'crypto-js';
 import { GenericObjectType } from '@/types/generic.types'
 import { PageTransition } from '@/components/layouts/page-transition'
-import withNoAuth from '@/server-functions/withNoAuth'
+// import withNoAuth from '@/server-functions/withNoAuth'
+import { useAuth } from '@/context/authContext'
+import { useRouter } from 'next/router'
 
 const Register = () => {
   const [ requestStatus, setRequestStatus ] = useState<{
@@ -17,7 +19,17 @@ const Register = () => {
 
   const [ userRegistered, setUserRegistered ] = useState<boolean>(false);
 
-// encryption here can be skipped when using HTTPS to secure the transmission
+    const { checkAuth, user, loading } = useAuth();
+  
+    const router = useRouter();
+  
+    useEffect(() => {
+      checkAuth();
+    }, []);
+  
+    useEffect(() => {
+      if(user) router.push('/');
+    }, [user])
 
   const handleRegisterData = (data: GenericObjectType) => {
 
@@ -41,6 +53,7 @@ const Register = () => {
       }
     })
     .then(response => {
+      // console.log('response', response, response.data)
       // show success message
       setRequestStatus({
         status: response.status,
@@ -51,32 +64,55 @@ const Register = () => {
       setUserRegistered(true)
     })
     .catch(error => {
-      // console.log(error.response)
+
+      if(error.response.data.msg) {
+        setRequestStatus({
+          status: error.response.status,
+          errors: "some error",
+          message: error.response.data.msg
+        });
+
+        return;
+      }
+
       // user already exists
       setRequestStatus({
         status: error.response.status,
         errors: error.response.data.errors,
-      })
+      });
 
     })
   }
 
+  useEffect(() => {
+    if (requestStatus.errors || requestStatus.message || requestStatus.status) {
+      const timeout = setTimeout(() => {
+        setRequestStatus({});
+      }, messageWaitTime);
+  
+      return () => clearTimeout(timeout); // Cleanup the timeout
+    }
+  }, [requestStatus.errors, requestStatus.message, requestStatus.status]);
+
   return (
     <>
+    {!loading && !user && <>
       <Head>
         <title>Register page</title>
       </Head>
       <PageTransition>
         <RegisterTemplate handleSubmit={handleRegisterData} response={requestStatus} registrationStatus={userRegistered} />
       </PageTransition>
+    </>}
     </>
   )
 }
 
-export const getServerSideProps = withNoAuth(async () => {
-  return {
-    props: {}, // Pass any props if needed
-  };
-});
+// Works with http-only cookies, not authorization token
+// export const getServerSideProps = withNoAuth(async () => {
+//   return {
+//     props: {}, // Pass any props if needed
+//   };
+// });
 
 export default Register

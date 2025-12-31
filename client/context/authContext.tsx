@@ -12,14 +12,16 @@ import React, {
   useReducer
 } from "react";
 import { useRouter } from "next/router";
-import { baseURL } from "@/utils/constant";
+import CryptoJS from 'crypto-js';
+
+import { baseURL, secretKey } from "@/utils/constant";
 import { GenericObjectType } from "@/types/generic.types";
 import { JobDataProps } from "@/components/templates/job-detail-template";
 import { ScreenType } from "@/hook/useScreenType";
 import {
   authContextInitialState,
   authContextReducer,
-} from "./authContent.state";
+} from "./authContext.state";
 
 export interface User {
   id: string;
@@ -33,7 +35,7 @@ export type LoginErrorType = {
 
 interface AuthContextType {
   user: User | null;
-  loading: boolean;
+  loading: boolean | null;
   userProfileData: GenericObjectType | null;
   singleJobData: JobDataProps | null;
   login: (loginData: GenericObjectType) => Promise<void>;
@@ -47,6 +49,8 @@ interface AuthContextType {
   setTokenValidity: (status: boolean) => void;
   screenType: ScreenType | null;
   handleScreenType: (screenName: ScreenType) => void;
+  checkAuth: () => void;
+  updateLoading: (state: boolean) => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -83,6 +87,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
     }
   };
 
+  const updateLoading = (state: boolean) => dispatch({ type: "set-loading", payload: state });
+
   const handleScreenType = (screenName: ScreenType) =>
     dispatch({ type: "set-screen-type", payload: screenName });
 
@@ -90,13 +96,14 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
     checkConnection();
 
     try {
+      const encryptedData = CryptoJS.AES.encrypt(JSON.stringify(loginData), secretKey).toString();
       const loginResponse = await fetch(`${baseURL}/api/v1/user/login`, {
         method: "POST",
         headers: {
           "Content-type": "application/json",
         },
-        credentials: "include",
-        body: JSON.stringify(loginData),
+        credentials: "include",        // only for httpOnly cookies
+        body: JSON.stringify({ data: encryptedData })
       });
 
       const loginResponseData = await loginResponse.json();
@@ -112,12 +119,18 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
         return;
       }
 
+      if (loginResponseData.accessToken && loginResponseData.refreshToken) {
+        localStorage.setItem("accessToken", loginResponseData.accessToken);
+        localStorage.setItem("refreshToken", loginResponseData.refreshToken);
+      }
+
       const response = await fetch(`${baseURL}/api/v1/user/user-profile`, {
         method: "GET",
         headers: {
           "Content-type": "application/json",
+          "Authorization": `Bearer ${loginResponseData.accessToken}`,
         },
-        credentials: "include",
+        credentials: "include",        // only for httpOnly cookies
       });
 
       const responseData = await response.json();
@@ -145,7 +158,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
 
       dispatch({ type: "set-login-error", payload: null });
 
-      router.push(`/job-listing`);
+      router.push(`/`);
     } catch (error: any) {
       dispatch({
         type: "set-login-error",
@@ -155,31 +168,43 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
         },
       });
     } finally {
-      dispatch({ type: "set-loading", payload: false });
+      updateLoading(false);
     }
   };
 
   const logout = async () => {
     checkConnection();
 
-    await fetch(`${baseURL}/api/v1/user/logout`, {
-      method: "POST",
-      credentials: "include",
-    });
+    try {
+      await fetch(`${baseURL}/api/v1/user/logout`, {
+        method: "POST",
+        credentials: "include",        // only for httpOnly cookies
+      });
+  
+      localStorage.removeItem("accessToken");
+      localStorage.removeItem("refreshToken");
+  
+      dispatch({ type: "set-global-user", payload: null });
+      dispatch({ type: "set-user-profile-data", payload: null });
+      dispatch({ type: "set-single-job-data", payload: null });
+      dispatch({ type: "set-is-token-valid", payload: false });
+    } catch(error){
 
-    dispatch({ type: "set-global-user", payload: null });
-    dispatch({ type: "set-user-profile-data", payload: null });
-    dispatch({ type: "set-single-job-data", payload: null });
-    dispatch({ type: "set-is-token-valid", payload: false });
+    }
   };
 
   const checkAuth = async () => {
     checkConnection();
 
+    let token = localStorage.getItem("accessToken");
+
     try {
       const response = await fetch(`${baseURL}/api/v1/user/verify`, {
         method: "POST",
-        credentials: "include",
+        credentials: "include",        // only for httpOnly cookies
+        headers: {
+          "Authorization": `Bearer ${token}`,
+        }
       });
 
       if (!response.ok) throw new Error();
@@ -197,7 +222,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
       dispatch({ type: "set-is-token-valid", payload: false });
       
     } finally {
-      dispatch({ type: "set-loading", payload: false });
+      updateLoading(false);
     }
   };
 
@@ -242,7 +267,9 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
         setTokenValidity,
         screenType,
         handleScreenType,
+        checkAuth,
         loginErrorStatus: loginError,
+        updateLoading
       }}
     >
       {children}

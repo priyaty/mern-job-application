@@ -2,6 +2,7 @@ import { useEffect, useReducer } from "react";
 import { loginTemplateInitalState, loginTemplateReducer } from "./LoginTemplate.state";
 import { GenericObjectType } from "@/types/generic.types";
 import validator from 'validator';
+import { messageWaitTime } from "@/utils/constant";
 
 // isValidData => if both the fields are not empty.
 
@@ -59,6 +60,13 @@ export const useLoginTemplate = (handleSubmit: Function, response: any) => {
                 beError: response.message
             } })
             dispatch({ type: 'set-show-error-status', payload: true });
+
+            const timeout = setTimeout(() => {
+                dispatch({ type: 'set-login-error-message', payload: null });
+                dispatch({ type: 'set-show-error-status', payload: false });
+              }, messageWaitTime);
+        
+              return () => clearTimeout(timeout); // Cleanup the timeout
         }
     }, [response]);
 

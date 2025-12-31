@@ -6,10 +6,10 @@ import Head from 'next/head';
 import { GenericObjectType } from '@/types/generic.types';
 import { AxiosError } from 'axios';
 import CryptoJS from 'crypto-js';
-import { baseURL, secretKey } from '@/utils/constant';
+import { baseURL, messageWaitTime, secretKey } from '@/utils/constant';
 import { useOnlineStatus } from '@/hook/useOnlineStatus';
-import { checkToken } from '@/server-functions/checkToken';
-import { GetServerSideProps } from 'next';
+// import { checkToken } from '@/server-functions/checkToken';
+// import { GetServerSideProps } from 'next';
 
 // display only for logged in users
 // NOTE: Please add a loader
@@ -35,11 +35,14 @@ const ChangePassword = () => {
       
       const encryptedData = CryptoJS.AES.encrypt(JSON.stringify(data), secretKey).toString();
 
+      
       try {
+        let token = localStorage.getItem("accessToken");
         const response = await fetch(`${baseURL}/api/v1/user/change-password`, {
           method: 'PUT',
           headers: {
-            'Content-Type': 'application/json'
+            'Content-Type': 'application/json',
+            "Authorization": `Bearer ${token}`,
           },
           credentials: 'include',
           body: JSON.stringify({ data: encryptedData })
@@ -59,17 +62,27 @@ const ChangePassword = () => {
       }
     }
 
-      useEffect(() => {
-        if(onlineMessageStatus){
-          setRequestStatus({
-            infoMessage: 'Internet restored. You can now retry.'
-          })
+    useEffect(() => {
+      if(onlineMessageStatus){
+        setRequestStatus({
+          infoMessage: 'Internet restored. You can now retry.'
+        })
+  
+        setTimeout(() => {
+          setRequestStatus({})
+        }, 3000);
+      }
+    }, [onlineMessageStatus])
+
+    useEffect(() => {
+      if (requestStatus.errors || requestStatus.errorMessage || requestStatus.infoMessage || requestStatus.successMessage) {
+        const timeout = setTimeout(() => {
+          setRequestStatus({});
+        }, messageWaitTime);
     
-          setTimeout(() => {
-            setRequestStatus({})
-          }, 3000);
-        }
-      }, [onlineMessageStatus])
+        return () => clearTimeout(timeout); // Cleanup the timeout
+      }
+    }, [requestStatus.errors, requestStatus.errorMessage, requestStatus.infoMessage, requestStatus.successMessage]);
 
   return (
     <>
@@ -83,6 +96,6 @@ const ChangePassword = () => {
   )
 }
 
-export const getServerSideProps: GetServerSideProps = checkToken;
+// export const getServerSideProps: GetServerSideProps = checkToken;
 
 export default withAuth(ChangePassword, ['user', 'admin']);

@@ -51,6 +51,12 @@ export const getStaticProps: GetStaticProps<IconsPageProps> = async () => {
     };
   });
 
+  if (process.env.NODE_ENV !== 'development') {
+    return {
+      notFound: true, // Returns a 404 page
+    };
+  }
+
   return {
     props: {
       files,

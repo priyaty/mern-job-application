@@ -1,6 +1,6 @@
 import { useAuth } from "@/context/authContext";
 import { GenericObjectType } from "@/types/generic.types";
-import { baseURL } from "@/utils/constant";
+import { baseURL, messageWaitTime } from "@/utils/constant";
 import { useOnlineStatus } from "@/hook/useOnlineStatus";
 import { useEffect, useReducer } from "react";
 import { profileInitialState, profileReducer } from "./ProfileTemplate.state";
@@ -33,9 +33,11 @@ export const useProfileTemplate = (id: string) => {
     }
 
     try {
+      let token = localStorage.getItem("accessToken");
+
       const response = await fetch(`${baseURL}/api/v1/user/update-user`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', "Authorization": `Bearer ${token}` },
         credentials: 'include',
         body: JSON.stringify(newData)
       });
@@ -69,9 +71,10 @@ export const useProfileTemplate = (id: string) => {
     }
 
     try {
+      let token = localStorage.getItem("accessToken");
       const response = await fetch(`${baseURL}/api/v1/user/delete-user`, {
         method: 'DELETE',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', "Authorization": `Bearer ${token}` },
         credentials: 'include'
       });
 
@@ -111,6 +114,16 @@ export const useProfileTemplate = (id: string) => {
 
     handleChanged !== null && dispatch({ type: 'set-disable-submit', payload: !handleChanged });
   }, [newData, user]);
+
+    useEffect(() => {
+      if(successState !== ""){
+        const timeout = setTimeout(() => {
+          dispatch({ type: 'set-success-state', payload: "" })
+        }, messageWaitTime);
+  
+        return () => clearTimeout(timeout); // Cleanup the timeout
+      }
+    }, [successState])
 
   return {
     onChangeHandler,

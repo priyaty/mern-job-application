@@ -1,23 +1,41 @@
 .wrapper{
     text-align: center;
+    position: fixed;
+    top: 20px;
+    border: $default-border;
+    left: 50%;
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+    visibility: visible;
+    z-index: 100;
+    width: 90%;
+    box-sizing: border-box;
+    padding: 10px 20px;
+    border-radius: $default-border-radius;
+    max-width: 330px;
+    max-width: 400px;
+    transition: 0.4s ease;
+
+    &.is-hidden {
+        transform: translateX(-50%) translateY(-20px);
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    &.is-success{
+        background: $green;
+        border-color: $green;
+    }
+
+    &.is-error{
+        background: $red;
+        border-color: $red;
+    }
     
     .status-message{
         @include copy-1;
-        border: $default-border;
         display: inline-block;
-        padding: 10px 20px;
-        border-radius: $default-border-radius;
-        max-width: 330px;
         line-height: 1.4;
-    
-        &.is-success{
-            color: $green;
-            border-color: $green;
-        }
-    
-        &.is-error{
-            color: $red;
-            border-color: $red;
-        }
+        color: $white;
     }
 }

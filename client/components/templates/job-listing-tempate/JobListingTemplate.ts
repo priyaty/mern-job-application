@@ -1,6 +1,6 @@
 import { RefObject, useCallback, useEffect, useReducer } from "react";
 import { FilterType, jobListingInitialState, jobListingReducer } from "./JobListingTemplate.state";
-import { baseURL } from "@/utils/constant";
+import { baseURL, messageWaitTime } from "@/utils/constant";
 import axios from "axios";
 import { JobCardDataProps } from "@/components/organisms/job-card/JobCard.types";
 import { useAuth } from "@/context/authContext";
@@ -8,7 +8,7 @@ import { useResize } from "@/hook/useResize";
 
 export const useJobListingTemplate = (loader: RefObject<HTMLDivElement>, mainFilterRef: RefObject<HTMLDivElement>) => {
   const [state, dispatch] = useReducer(jobListingReducer, jobListingInitialState);
-  const { data, isLoading, jobFilters, queryParam, isResultsFound, resetFilters, toggleMoreFilters, defaultHeight, page, hasMore, disableSearch, totalMoreFiltersSelected } = state;
+  const { data, isLoading, jobFilters, queryParam, isResultsFound, resetFilters, toggleMoreFilters, defaultHeight, page, hasMore, disableSearch, totalMoreFiltersSelected, errorMessage } = state;
 
   const limit = "4";
 
@@ -16,7 +16,7 @@ export const useJobListingTemplate = (loader: RefObject<HTMLDivElement>, mainFil
 
   const clearSearch = useCallback(() => {
     // reset the filters
-    console.log("jobFilters['searchQuery']", jobFilters['searchQuery'])
+    // console.log("jobFilters['searchQuery']", jobFilters['searchQuery'])
     if(totalMoreFiltersSelected > 0 || jobFilters['searchQuery'].length > 0){
       const jobFilterArr = {...jobFilters};
       for(let key in jobFilterArr){
@@ -56,7 +56,7 @@ export const useJobListingTemplate = (loader: RefObject<HTMLDivElement>, mainFil
       const jobFilterArr = {...jobFilters};
       jobFilterArr['searchQuery'] = "";
 
-      console.log('jobFilterArr', jobFilterArr)
+      // console.log('jobFilterArr', jobFilterArr)
 
       dispatch({ type: 'set-job-filters', payload: jobFilterArr })
     }
@@ -89,9 +89,12 @@ export const useJobListingTemplate = (loader: RefObject<HTMLDivElement>, mainFil
       }else {
         dispatch({ type: 'set-results-found', payload: true })
       }
+
+      dispatch({ type: 'set-error-message', payload: "" })
     })
     .catch(error => {
-      console.log('fetch error', error)
+      // console.log('fetch error', error);
+      dispatch({ type: 'set-error-message', payload: error.message })
     })
     .finally(() => {
       dispatch({ type: 'set-is-loading', payload: false })
@@ -195,6 +198,16 @@ export const useJobListingTemplate = (loader: RefObject<HTMLDivElement>, mainFil
     } 
   }, [toggleMoreFilters, jobFilters.searchQuery, screenType]);
 
+  useEffect(() => {
+    if(errorMessage !== "") {
+      const timeout = setTimeout(() => {
+        dispatch({ type: 'set-error-message', payload: "" })
+      }, messageWaitTime);
+
+      return () => clearTimeout(timeout); // Cleanup the timeout
+    }
+  }, [errorMessage])
+
   // Infinite scroll
   // useEffect(() => {
   //   const observer = new IntersectionObserver(enteries => {
@@ -226,6 +239,7 @@ export const useJobListingTemplate = (loader: RefObject<HTMLDivElement>, mainFil
     disableSearch,
     windowSize,
     totalMoreFiltersSelected,
-    clearSearchQuery
+    clearSearchQuery,
+    errorMessage
   };
 };

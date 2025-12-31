@@ -10,13 +10,14 @@ import { validateJobInput } from "../middleware/validationMiddleware.js";
 import { verifyToken } from "../middleware/verifyToken.js";
 import { verifyUser } from "../middleware/verifyUser.js";
 import { verifyAdmin } from "../middleware/verifyAdmin.js";
+import { validatetotalJobs } from "../middleware/validateTotalJobs.js";
 
 const jobRouter = Router();
 
 jobRouter
   .route("/")
   .get(getJobs)
-  .post(verifyToken, verifyUser, verifyAdmin, validateJobInput, createJob);
+  .post(validatetotalJobs, verifyToken, verifyUser, verifyAdmin, validateJobInput, createJob);
 jobRouter
   .route("/:id")
   .get(verifyToken, verifyUser, verifyAdmin, getSingleJob)

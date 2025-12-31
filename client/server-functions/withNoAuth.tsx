@@ -1,3 +1,5 @@
+// Works with http-only cookies, not authorization token
+
 import { GetServerSidePropsContext, GetServerSidePropsResult } from 'next';
 import { parse } from 'cookie';
 
@@ -18,7 +20,7 @@ export default function withNoAuth(
       return {
         redirect: {
         //   destination: options.redirectTo,
-          destination: '/job-listing',
+          destination: '/',
           permanent: false,
         },
       };

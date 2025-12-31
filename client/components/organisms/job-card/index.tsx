@@ -22,7 +22,6 @@ const JobCard: React.FC<JobCardProps> = ({ className, data, index, handleJobAppl
     // const handleJobApply = () => {
     //     alert('Thank you for applying for the job')
     // }
-
   return (
     <>
         {!loaded && <CardLoader />}

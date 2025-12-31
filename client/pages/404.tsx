@@ -1,8 +1,9 @@
+import NotFoundTemplate from '@/components/templates/not-found-template';
 import React from 'react'
 
 const NotFound = () => {
   return (
-    <div>404 custom error papage</div>
+    <NotFoundTemplate />
   )
 }
 

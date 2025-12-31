@@ -1,3 +1,5 @@
+// Works only with http-only cookies, not with authorization headers
+
 import jwt from "jsonwebtoken";
 import * as cookie from 'cookie';
 import { GetServerSidePropsContext, GetServerSidePropsResult } from "next";
@@ -13,7 +15,7 @@ export async function checkToken(
   const { req, resolvedUrl } = context;
   const cookies = req.headers?.cookie;
 
-  const noRedirectPage = '/job-listing';
+  const noRedirectPage = '/';
 
   if (!cookies) {
     if(resolvedUrl === noRedirectPage){
