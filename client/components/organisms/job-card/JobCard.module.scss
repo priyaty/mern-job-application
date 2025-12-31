@@ -26,8 +26,6 @@
 
     .company-name{
         @include copy-2;
-
-        margin-top: 20px;
         color: $dark-gray;
     }
 
@@ -62,6 +60,7 @@
     .details-link{
         min-width: auto;
         margin-left: auto;
+        width: auto;
     }
 
     .location{

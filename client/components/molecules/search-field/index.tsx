@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef } from "react";
 import styles from "./SearchField.module.scss";
 import { classNames } from "@/utils/class-names";
 import SvgIcon from "@/components/atoms/svg-icon";
@@ -16,15 +16,18 @@ const SearchField: React.FC<SearchFieldProps> = ({
   handleSearchClick,
   handleResetFilteredData,
   showResetButton,
+  disableSearchButton
 }) => {
+  const inputRef = useRef<HTMLInputElement>(null);
+
   const {
     handleOnInput,
     resetButtonHidden,
     resetButtonHiddenCss,
     searchButtonHidden,
     searchButtonHiddenCss,
-    isSearchDisabled,
-  } = useSearchField(showResetButton, showSearchButton, handleOnChange);
+    OnEnterKeyDownHandler
+  } = useSearchField(showResetButton, showSearchButton, handleOnChange, inputRef, handleOnKeyDown);
 
   return (
     <div
@@ -33,12 +36,13 @@ const SearchField: React.FC<SearchFieldProps> = ({
     >
       <SvgIcon name="search" className={styles.icon} />
       <input
+        ref={inputRef}
         className={styles["input-field"]}
         type="text"
         placeholder={ariaLabel}
         onChange={handleOnInput}
         value={value}
-        onKeyDown={handleOnKeyDown}
+        onKeyDown={OnEnterKeyDownHandler}
       />
 
       {!resetButtonHidden && handleResetFilteredData && (
@@ -57,7 +61,6 @@ const SearchField: React.FC<SearchFieldProps> = ({
 
       {!searchButtonHidden && handleSearchClick && (
         <Button
-          buttonCopy="Search"
           shape="rounded"
           onClick={handleSearchClick}
           className={classNames(
@@ -65,8 +68,11 @@ const SearchField: React.FC<SearchFieldProps> = ({
               searchButtonHiddenCss ? styles["is-hidden"] : ""
             }`
           )}
-          disabled={isSearchDisabled}
-        />
+          disabled={disableSearchButton}
+        >
+          <span className={styles['search-button__copy']}>Search</span>
+          <SvgIcon name="search" className={styles['search-button__icon']} />
+          </Button>
       )}
     </div>
   );

@@ -7,13 +7,14 @@ import Button from "@/components/molecules/button";
 
 interface LoginSignupProps {
   title: string;
-  secondaryCopy: string;
-  secondaryLink: string;
-  secondaryLinkCopy: string;
+  secondaryCopy?: string;
+  secondaryLink?: string;
+  secondaryLinkCopy?: string;
   children: ReactNode;
   className?: string;
   onSubmit: () => void;
   ctaCopy?: string;
+  buttonDisabled?: boolean;
 }
 
 const LoginSignupCard: React.FC<LoginSignupProps> = ({
@@ -24,7 +25,8 @@ const LoginSignupCard: React.FC<LoginSignupProps> = ({
   secondaryLinkCopy,
   className,
   onSubmit,
-  ctaCopy
+  ctaCopy,
+  buttonDisabled
 }) => {
   return (
     <div className={classNames(`${styles.wrapper} ${className}`)}>
@@ -34,11 +36,13 @@ const LoginSignupCard: React.FC<LoginSignupProps> = ({
           {children}
           <Button
             className={styles["submit-button"]}
-            buttonCopy={ctaCopy ? ctaCopy : 'Submit'}
             onClick={onSubmit}
-          />
+            disabled={buttonDisabled}
+          >
+            {ctaCopy ? ctaCopy : 'Submit'}
+            </Button>
         </Form>
-        <div className={classNames(`${styles["register-action-wrapper"]}`)}>
+        {(secondaryCopy && secondaryLink && secondaryLinkCopy) && <div className={classNames(`${styles["register-action-wrapper"]}`)}>
           {secondaryCopy}{" "}
           <Link
             className={classNames(`${styles["register-link"]}`)}
@@ -46,7 +50,7 @@ const LoginSignupCard: React.FC<LoginSignupProps> = ({
           >
             {secondaryLinkCopy}
           </Link>
-        </div>
+        </div>}
       </div>
     </div>
   );

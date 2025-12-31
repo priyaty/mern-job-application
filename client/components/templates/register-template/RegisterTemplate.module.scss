@@ -1,0 +1,11 @@
+.wrapper {
+    padding: 30px 0;
+
+    @include desktops {
+        padding: 60px 0;
+    }
+
+    .status-message-wrapper{
+        grid-column: 1/-1;
+    }
+}

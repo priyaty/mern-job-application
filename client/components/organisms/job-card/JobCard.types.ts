@@ -1,6 +1,9 @@
+// NOTE: Please remove 'id' propperty from here
+
 export interface JobCardDataProps {
-    id: string;
-    companyLogo: string;
+    id?: string;
+    _id?: string;
+    // companyLogo: string;
     companyName: string;
     role: string;
     datePosted: string;
@@ -16,4 +19,5 @@ export interface JobCardProps {
     className?: string;
     data: JobCardDataProps;
     index?: number;
+    handleJobApply?: () => void;
 }

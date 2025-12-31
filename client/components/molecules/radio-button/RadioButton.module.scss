@@ -1,0 +1,67 @@
+/* Style the custom radio */
+.wrapper {
+    display: flex;
+    align-items: center;
+
+    .radio-label {
+        @include copy-2;
+
+        display: flex;
+        align-items: center;
+        width: 100%;
+    }
+
+    .radio-custom {
+        width: 16px;
+        height: 16px;
+        background-color: $white;
+        border: 1px solid $black-1;
+        display: inline-block;
+        position: relative;
+        margin-right: 10px;
+        border-radius: 50%;
+
+        &::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 70%;
+            height: 70%;
+            background: $black-1;
+            transform: rotate(45deg);
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            opacity: 0;
+            transition: 0.2s ease;
+        }
+    }
+
+    .radio-input {
+        display: none;
+
+        &:not(:checked) {
+            &+.radio-label {
+                cursor: pointer;
+
+                &:hover {
+                    .radio-custom {
+                        &::after {
+                            opacity: 0.6;
+                        }
+                    }
+                }
+            }
+        }
+
+        &:checked {
+
+            &+.radio-label .radio-custom {
+
+                &::after {
+                    opacity: 1;
+                }
+            }
+        }
+    }
+}

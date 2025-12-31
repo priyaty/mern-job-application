@@ -3,7 +3,7 @@ import { JobCardDataProps } from "./JobCard.types";
 export const JobCardMockData: ReadonlyArray<JobCardDataProps> = [
     {
         id: 'front-end-developer',
-        companyLogo: 'company-1',
+        // companyLogo: 'company-1',
         companyName: 'Google',
         location: 'USA',
         locationType: 'remote',
@@ -16,7 +16,7 @@ export const JobCardMockData: ReadonlyArray<JobCardDataProps> = [
     },
     {
         id: 'back-end-developer',
-        companyLogo: 'company-2',
+        // companyLogo: 'company-2',
         companyName: 'Microsoft',
         location: 'USA',
         locationType: 'on-site',
@@ -29,7 +29,7 @@ export const JobCardMockData: ReadonlyArray<JobCardDataProps> = [
     },
     {
         id: 'ui-designer',
-        companyLogo: 'company-3',
+        // companyLogo: 'company-3',
         companyName: 'Amazon',
         location: 'India',
         locationType: 'on-site',
@@ -42,7 +42,7 @@ export const JobCardMockData: ReadonlyArray<JobCardDataProps> = [
     },
     {
         id: 'front-end-developer-2',
-        companyLogo: 'company-1',
+        // companyLogo: 'company-1',
         companyName: 'Google',
         location: 'USA',
         locationType: 'on-site',
@@ -55,7 +55,7 @@ export const JobCardMockData: ReadonlyArray<JobCardDataProps> = [
     },
     {
         id: 'back-end-developer-3',
-        companyLogo: 'company-2',
+        // companyLogo: 'company-2',
         companyName: 'Microsoft',
         location: 'USA',
         locationType: 'on-site',
@@ -68,7 +68,7 @@ export const JobCardMockData: ReadonlyArray<JobCardDataProps> = [
     },
     {
         id: 'ui-designer-4',
-        companyLogo: 'company-3',
+        // companyLogo: 'company-3',
         companyName: 'Amazon',
         location: 'India',
         locationType: 'on-site',
@@ -79,17 +79,17 @@ export const JobCardMockData: ReadonlyArray<JobCardDataProps> = [
         role: 'UI/UX Designer',
         seniorityLevel: 'junior'
     },
-    {
-        id: 'back-end-developer-2',
-        companyLogo: 'company-2',
-        companyName: 'Google',
-        location: 'USA',
-        locationType: 'remote',
-        employmentType: 'part-time',
-        datePosted: '14 Jun 2024',
-        topSkills: ['NodeJs', 'Express', 'React', 'Python'],
-        salary: '$46/hr',
-        role: 'Senior Backend Developer',
-        seniorityLevel: 'senior'
-    },
+    // {
+    //     id: 'back-end-developer-2',
+    //     // companyLogo: 'company-2',
+        // companyName: 'Google',
+        // location: 'USA',
+        // locationType: 'remote',
+        // employmentType: 'part-time',
+        // datePosted: '14 Jun 2024',
+        // topSkills: ['NodeJs', 'Express', 'React', 'Python'],
+        // salary: '$46/hr',
+        // role: 'Senior Backend Developer',
+        // seniorityLevel: 'senior'
+    // },
 ]

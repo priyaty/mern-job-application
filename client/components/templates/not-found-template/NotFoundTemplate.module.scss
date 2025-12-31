@@ -1,0 +1,31 @@
+.wrapper {
+    grid-column: 1/-1;
+    text-align: center;
+    margin-top: 60px;
+
+    .title {
+        font-size: 100px;
+        font-weight: 800;
+        margin-bottom: 40px;
+        
+        @include tablets {
+            font-size: 160px;
+        }
+    }
+
+    .description {
+        margin-top: 10px;
+        font-size: 20px;
+
+        b {
+            font-weight: 600;
+            font-size: 24px;
+        }
+    }
+
+    .cta {
+        margin-top: 20px;
+        min-width: auto;
+        width: auto;
+    }
+}

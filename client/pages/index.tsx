@@ -1,27 +1,25 @@
-import { fetchData } from "@/utils/fetch-data";
-import { Inter } from "next/font/google";
-import Link from "next/link";
+import { PageTransition } from "@/components/layouts/page-transition";
+import JobListingTemplate from "@/components/templates/job-listing-tempate";
+import { useTokenValidity } from "@/hook/useTokenValidity";
+import Head from "next/head";
+import React from "react";
 
-const inter = Inter({ subsets: ["latin"] });
+const JobListing = () => {
 
-export default function Home() {
-
-  const handleApiCall = async () => {
-    fetchData('/api/jobs-mock').then(data => {
-      console.log('fetched data', data);
-    }).catch(error => {
-      console.log('error', error);
-    })
-  }
+  useTokenValidity();
 
   return (
     <>
-      <h1 className="h1">Welcome to Jobsy</h1>
-      <Link href="/login">Login</Link>
-      <br />
-      <br />
-      <Link href="/register">Register</Link>
-      <button onClick={handleApiCall}>Hit API</button>
+      <Head>
+        <title>Job Listing page</title>
+      </Head>
+      <PageTransition>
+        <JobListingTemplate />
+      </PageTransition>
     </>
   );
-}
+};
+
+// export const getServerSideProps: GetServerSideProps = checkToken;
+
+export default JobListing;

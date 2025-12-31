@@ -1,165 +1,135 @@
-import { JobCardDataProps } from "@/components/organisms/job-card/JobCard.types";
-import { fetchData } from "@/utils/fetch-data";
-import { kebabToCamelCase, normalizeSpaces } from "@/utils/functions";
 import { RefObject, useCallback, useEffect, useReducer } from "react";
-import { jobListingInitialState, jobListingReducer } from "./JobListingTemplate.state";
+import { FilterType, jobListingInitialState, jobListingReducer } from "./JobListingTemplate.state";
+import { baseURL, messageWaitTime } from "@/utils/constant";
+import axios from "axios";
+import { JobCardDataProps } from "@/components/organisms/job-card/JobCard.types";
+import { useAuth } from "@/context/authContext";
+import { useResize } from "@/hook/useResize";
 
-export const useJobListingTemplate = (mainFilterRef: RefObject<HTMLDivElement>) => {
+export const useJobListingTemplate = (loader: RefObject<HTMLDivElement>, mainFilterRef: RefObject<HTMLDivElement>) => {
   const [state, dispatch] = useReducer(jobListingReducer, jobListingInitialState);
-  const { data, filteredData, isLoading, jobFilters, isResultsFound, searchQueryValue, resetFilters, disableSearch, toggleMoreFilters, defaultHeight } = state;
+  const { data, isLoading, jobFilters, queryParam, isResultsFound, resetFilters, toggleMoreFilters, defaultHeight, page, hasMore, disableSearch, totalMoreFiltersSelected, errorMessage } = state;
+
+  const limit = "4";
+
+  const { screenType } = useAuth();
 
   const clearSearch = useCallback(() => {
-    let timeout;
-
     // reset the filters
-    const jobFilterArr = {...jobFilters};
-    for(let key in jobFilterArr){
-      if(jobFilterArr[key].length > 0){
-        jobFilterArr[key] = []
+    // console.log("jobFilters['searchQuery']", jobFilters['searchQuery'])
+    if(totalMoreFiltersSelected > 0 || jobFilters['searchQuery'].length > 0){
+      const jobFilterArr = {...jobFilters};
+      for(let key in jobFilterArr){
+        if(key === 'searchQuery'){
+          jobFilterArr[key] = "";
+        }else {
+          if(jobFilterArr[key].length > 0){
+            jobFilterArr[key] = []
+          }
+        }
       }
+  
+      dispatch({ type: 'set-data', payload: [] });
+      dispatch({ type: 'set-is-loading', payload: true })
+      dispatch({ type: 'set-job-filters', payload: jobFilterArr })
+      dispatch({ type: 'set-results-found', payload: true })
+      dispatch({ type: 'reset-filters', payload: true });
+      dispatch({ type: 'set-disable-search', payload: true });
+  
+      setTimeout(() => {
+        dispatch({ type: 'reset-filters', payload: false })
+      }, 10);
+  
+      handleFetchData({}, 1);
     }
 
-    dispatch({ type: 'set-job-filters', payload: jobFilterArr })
-    dispatch({ type: 'set-search-query', payload: "" })
-    dispatch({ type: 'set-filtered-data', payload: data })
-    dispatch({ type: 'set-results-found', payload: true })
-    dispatch({ type: 'reset-filters', payload: true })
-
-    clearTimeout(timeout)
-    timeout = setTimeout(() => {
-      dispatch({ type: 'reset-filters', payload: false })
-    }, 10)
+    if(screenType !== 'desktop') {
+      closeMoreFilters();
+    }
 
     // reset the isResultFound = true
     // reset filteredData = data
-  }, [jobFilters, searchQueryValue])
+  }, [jobFilters, disableSearch, screenType, totalMoreFiltersSelected]);
 
-  const handleFieldValueFilter = (fieldValue: string) => {
-    let dataToFilter: JobCardDataProps[] = filteredData.length > 0 ? filteredData : data;
-    
-    if(fieldValue.length > 0){
-      const fieldValueArr = normalizeSpaces(fieldValue).split(" ");
-      let newFilteredData = data;
+  const clearSearchQuery = useCallback(() => {
+    if(jobFilters['searchQuery'].length > 0) {
+      const jobFilterArr = {...jobFilters};
+      jobFilterArr['searchQuery'] = "";
 
-      if(dataToFilter.length > 0){
-        let newFilteredArr: JobCardDataProps[] = []
+      // console.log('jobFilterArr', jobFilterArr)
 
-        for(let i = 0; i < fieldValueArr.length; i++){
-          
-          newFilteredData = data.filter((item) => {
-            if(item.companyName.toLowerCase().includes(fieldValueArr[i]) || item.role.toLowerCase().includes(fieldValueArr[i])){
-              const existingItem = newFilteredArr.some(item2 => item2.id === item.id)              
-              if(!existingItem){
-                return item;
-              }
-            }
-          })
+      dispatch({ type: 'set-job-filters', payload: jobFilterArr })
+    }
+  }, [jobFilters])
 
-          newFilteredArr.push(...newFilteredData);
-        }        
-    
-        dispatch({ type: 'set-filtered-data', payload: newFilteredArr })
-  
-        return newFilteredArr;
-      }
+
+  const handleQueryConversion = () => {
+    const query: FilterType = {
+      ...(jobFilters.searchQuery && { searchQuery: jobFilters.searchQuery as string }),
+      ...(jobFilters.locationType.length && { locationType: [jobFilters.locationType as string[]].join(",") }),
+      ...(jobFilters.employmentType.length && { employmentType: [jobFilters.employmentType as string[]].join(",") }),
+      ...(jobFilters.topSkills.length && { topSkills: [jobFilters.topSkills as string[]].join(",") }),
+      ...(jobFilters.seniorityLevel.length && { seniorityLevel: [jobFilters.seniorityLevel as string[]].join(",") }),
     }
 
-    return null;
+    return query;
   }
 
-  const handleSelectedFilterSearch = (newFilteredData: JobCardDataProps[]) => {
-    let filteredDataItems = data;
-    let isMatch = true;
-    let filtersSelected = false;
-    let dataToFilter: JobCardDataProps[] = newFilteredData.length > 0 ? newFilteredData : data;
-    
-    // 1 - filter the original data based on the filterItems    
-    for(let key in jobFilters){
+  const handleFetchData = useCallback((queryPram: FilterType, page: number, data: JobCardDataProps[] = []) => {
+    axios.get(`${baseURL}/api/v1/jobs`, { params: { ...queryPram, page, limit } })
+    .then(response => {
+      const jobsDataReceived = response.data.jobs;
+      const isMore = response.data.hasMore;
 
-      let selectedFiltersArr = jobFilters[key];
-      
-      if(selectedFiltersArr.length > 0){
-        const filterName: string = kebabToCamelCase(key);
-        filteredDataItems = dataToFilter.filter((item: any) => {
-    
-          for(let i = 0; i < selectedFiltersArr.length; i++){
-            if(item[filterName] === selectedFiltersArr[i]){
-              isMatch = isMatch || true;
-              return true
-            }else{
-              isMatch = isMatch || false;
-            }
-          }          
-    
-          return false
-        });
+      dispatch({ type: 'set-data', payload: [...data, ...jobsDataReceived] })
+      dispatch({ type: 'set-has-more', payload: isMore });
 
-        dataToFilter = filteredDataItems;
-        filtersSelected = filtersSelected || true;
-      }else{        
-        isMatch = isMatch || false;
-        filtersSelected = filtersSelected || false;
+      if(jobsDataReceived.length === 0){
+        dispatch({ type: 'set-results-found', payload: false })
+      }else {
+        dispatch({ type: 'set-results-found', payload: true })
       }
-    }
-    
-    if(filtersSelected){
-      dispatch({ type: 'set-results-found', payload: dataToFilter.length > 0 })
-      dispatch({ type: 'set-filtered-data', payload: dataToFilter })
-    }else{
-      dispatch({ type: 'set-results-found', payload: true })
-      dispatch({ type: 'set-filtered-data', payload: data })
-    }
-  }
 
-  const handleSearch = useCallback(() => {
-    let dataFiltered: JobCardDataProps[] | null = null;
+      dispatch({ type: 'set-error-message', payload: "" })
+    })
+    .catch(error => {
+      // console.log('fetch error', error);
+      dispatch({ type: 'set-error-message', payload: error.message })
+    })
+    .finally(() => {
+      dispatch({ type: 'set-is-loading', payload: false })
+    });
+  }, [queryParam])
 
-    // null - no search query entered
-    // [] - invalid entry
-    // [...] - some data filtered
-
-    const totalFilterSelected = Object.keys(jobFilters).filter(item => jobFilters[item].length > 0)
-
-    // if(searchQueryValue.length > 0 || totalFilterSelected.length > 0){
-    //   setDisableSearch
-    // }
-
-    if(searchQueryValue.length > 0){      
-      dataFiltered = handleFieldValueFilter(searchQueryValue)
-    }else{
-      dataFiltered = null;
-    }
-
-    if(dataFiltered !== null && dataFiltered.length === 0){
-      dispatch({ type: 'set-results-found', payload: false })
-    }else{
-    
-      // search based on the filters selected
-      
-      if(totalFilterSelected.length > 0){
-        if(dataFiltered !== null && dataFiltered.length > 0){
-          handleSelectedFilterSearch(dataFiltered);
-        }else{
-          handleSelectedFilterSearch(data)
+  const handleSearch = useCallback(async () => {
+    if(!disableSearch){
+      const totalFilterSelected = Object.keys(jobFilters).filter(item => jobFilters[item].length > 0);
+        if(totalFilterSelected.length > 0){
+          dispatch({ type: 'set-data', payload: [] });
+          dispatch({ type: 'set-is-loading', payload: true });
+          dispatch({ type: 'set-disable-search', payload: true });
+          const resultQuery = handleQueryConversion();
+          handleFetchData(resultQuery, 1)
+          dispatch({ type: 'set-page', payload: 1 })
         }
+    }
+
+    if(screenType !== 'desktop') {
+      if(toggleMoreFilters) {
+        closeMoreFilters();
       }
     }
-  }, [searchQueryValue, jobFilters])
-
-  const handleOnKeyStroke = (e: React.ChangeEvent<HTMLInputElement>) => {
-    let inputValue = e.target.value;
     
-    if(searchQueryValue.length < 1){
-      inputValue = inputValue.trim();
+  }, [jobFilters, hasMore, disableSearch, screenType, toggleMoreFilters])
+
+  const handleOnKeyStroke = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    let inputValue = e.target.value;
+    if(inputValue.trim().length > 0) {
+      dispatch({ type: 'set-job-filters', payload: {...jobFilters, searchQuery: inputValue} });
+    }else {
+      dispatch({ type: 'set-job-filters', payload: {...jobFilters, searchQuery: ""} })
     }
-
-    dispatch({ type: 'set-search-query', payload: inputValue })
-  }
-
-  const setFiltersObject = (filterId: string) => {
-    // when the component is first mounted, check which filter categories are there and create an object based on that
-    dispatch({ type: 'set-job-filters', payload: {...jobFilters, [filterId]: []} })
-  }
+  }, [jobFilters])
 
   const handleFilteredItems = (filterItems: string[], filterId: string) => {
     dispatch({ type: 'set-job-filters', payload: {...jobFilters, [filterId]: filterItems} })
@@ -167,8 +137,8 @@ export const useJobListingTemplate = (mainFilterRef: RefObject<HTMLDivElement>) 
 
   const handleSearchOnEnterPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if(e.key === 'Enter'){
-      if(searchQueryValue.length > 0){
-        handleSearch()
+      if(jobFilters.searchQuery.length > 0){
+        handleSearch();
       }
     }
   }
@@ -177,64 +147,99 @@ export const useJobListingTemplate = (mainFilterRef: RefObject<HTMLDivElement>) 
     dispatch({ type: 'toggle-more-filters', payload: !toggleMoreFilters })
   }
 
-  useEffect(() => {
-    fetchData("/api/jobs-mock")
-      .then((jobData) => {
-        dispatch({ type: 'set-data', payload: jobData })
-        dispatch({ type: 'set-filtered-data', payload: jobData })
-      })
-      .catch((error) => {
-        // TODO: if an error is thrown, do something. or show an error message
-        // console.log("error in setting");
-        
-      })
-      .finally(() => {
-        dispatch({ type: 'set-is-loading', payload: false })
-      });
+  const closeMoreFilters = () => {
+    dispatch({ type: 'toggle-more-filters', payload: false })
+  }
 
-      if(mainFilterRef.current){
+  const loadMoreCards = useCallback(() => {
+    dispatch({ type: 'set-page', payload: page + 1 });
+    dispatch({ type: 'set-is-loading', payload: true })
+  }, [page]);
+
+  const windowSize = useResize(closeMoreFilters, 200);
+
+  useEffect(() => {
+    const searchDisabled = Object.keys(jobFilters).every((key) => jobFilters[key].length === 0);
+
+    const totalFilters = Object.keys(jobFilters).filter(key => {
+      if(key !== 'searchQuery') return jobFilters[key].length > 0;
+      else return 0;
+    }).length;
+
+    dispatch({ type: 'set-total-more-filters-selected', payload: totalFilters })
+    dispatch({ type: 'set-disable-search', payload: searchDisabled });
+
+  }, [jobFilters])
+
+  useEffect(() => {
+    if(hasMore) {
+      const resultQuery = handleQueryConversion();
+      handleFetchData(resultQuery, page, data);
+    }
+
+    if(mainFilterRef.current){
+      if(screenType === 'desktop'){
         dispatch({ type: 'set-default-filter-height', payload: mainFilterRef.current.scrollHeight })
-      }
-  }, []);
-
-  useEffect(() => {
-    if(searchQueryValue.length > 0){
-      dispatch({ type: 'disable-search', payload: false })
-    }else{
-      const totalFilterSelected = Object.keys(jobFilters).filter(item => jobFilters[item].length > 0);
-
-      if(totalFilterSelected.length > 0){
-        dispatch({ type: 'disable-search', payload: false })
-      }else{
-        dispatch({ type: 'disable-search', payload: true })
+      }else {
+        mainFilterRef.current.removeAttribute('style') 
       }
     }
-  }, [jobFilters, searchQueryValue])
+  }, [page, queryParam, screenType]);
 
   useEffect(() => {
     if(mainFilterRef.current){
-      if(toggleMoreFilters){
-        mainFilterRef.current.style.height = defaultHeight+'px';
-      }else{
-        mainFilterRef.current.style.height = 0+'px';
+      if(screenType === 'desktop'){
+        if(toggleMoreFilters){
+          mainFilterRef.current.style.height = defaultHeight+'px';
+        }else{
+          mainFilterRef.current.style.height = 0+'px';
+        }
       }
     } 
-  }, [toggleMoreFilters])
+  }, [toggleMoreFilters, jobFilters.searchQuery, screenType]);
+
+  useEffect(() => {
+    if(errorMessage !== "") {
+      const timeout = setTimeout(() => {
+        dispatch({ type: 'set-error-message', payload: "" })
+      }, messageWaitTime);
+
+      return () => clearTimeout(timeout); // Cleanup the timeout
+    }
+  }, [errorMessage])
+
+  // Infinite scroll
+  // useEffect(() => {
+  //   const observer = new IntersectionObserver(enteries => {
+  //     if(enteries[0].isIntersecting && hasMore) {
+  //       dispatch({ type: 'set-page', payload: page + 1 })
+  //     }
+  //   }, { threshold: 1 });
+
+  //   if(loader.current) observer.observe(loader.current);
+
+  //   return () => observer.disconnect();
+  // }, [hasMore])
 
   return {
     isLoading,
-    filteredData,
     handleOnKeyStroke,
     handleFilteredItems,
-    setFiltersObject,
     isResultsFound,
     clearSearch,
     handleSearch,
-    searchQueryValue,
     resetFilters,
-    disableSearch,
     handleSearchOnEnterPress,
     handleMoreFilterToggle,
-    toggleMoreFilters
+    toggleMoreFilters,
+    hasMore,
+    loadMoreCards,
+    jobFilters,
+    data,
+    disableSearch,
+    windowSize,
+    totalMoreFiltersSelected,
+    clearSearchQuery,
+    errorMessage
   };
 };

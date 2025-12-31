@@ -1,19 +1,23 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 
-const useOutsideClick = (ref: React.RefObject<HTMLElement>, handler: () => void) => {
-  const handleClickOutside = (event: MouseEvent) => {
-    if (ref.current && !ref.current.contains(event.target as Node)) {
-      handler();
-    }
-  };
-  
+const useOutsideClick = (ref: React.RefObject<HTMLElement>, handler: () => void, arg?: boolean) => {
   useEffect(() => {
-    document.addEventListener('click', handleClickOutside);
+    const handleClickOutside = (event: any) => {
+      if (ref.current && !ref.current.contains(event.target)) {
+        handler(); // Close the dropdown if clicking outside
+      }
+    };
+
+    if (arg) {
+      document.addEventListener('mousedown', handleClickOutside);
+    } else {
+      document.removeEventListener('mousedown', handleClickOutside);
+    }
 
     return () => {
-      document.removeEventListener('click', handleClickOutside);
+      document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, [ref, handler]);
+  }, [arg]);
 };
 
 export default useOutsideClick;

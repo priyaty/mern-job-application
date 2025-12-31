@@ -1,12 +1,12 @@
-// import useOutsideClick from "@/hook/useOutsideClick";
 import { RefObject, useEffect, useReducer, useRef, useState } from "react";
 import { filterDropdownInitialState, filterDropdownReducer } from "./FilterDropdown.state";
+import useOutsideClick from "@/hook/useOutsideClick";
 
-export const useFilterDropdown = (listWrapperRef: RefObject<HTMLDivElement>, handleSelectedSet: Function, handleSetFilters: Function, id: string, isClearAll?: boolean, isDropdownClosed?: boolean) => {
+export const useFilterDropdown = (dropdownRef: RefObject<HTMLDivElement>, listWrapperRef: RefObject<HTMLDivElement>, handleSelectedSet: Function, id: string, isClearAll?: boolean, isDropdownClosed?: boolean) => {
     const hasMounted = useRef(false);
     
     const [ state, dispatch ] = useReducer(filterDropdownReducer, filterDropdownInitialState);
-    const { selectedItems, toggleDropdown, defaultHeight } = state;
+    const { selectedItems, isOpen, defaultHeight } = state;
 
     const handleSelection = (e: React.ChangeEvent<HTMLInputElement>) => {            
       const targetItem = e.target;
@@ -30,30 +30,27 @@ export const useFilterDropdown = (listWrapperRef: RefObject<HTMLDivElement>, han
       handleSelectedSet(selectedItemsArr, id);
     };
 
-    // const closeDropdown = () => {
-    //   setToggleDropdown(false);
-    // }
-
-    // TODO: this hook does not work correctly
-    // useOutsideClick(listWrapperRef, closeDropdown);
+    const closeDropdown = () => {
+      dispatch({ type: 'toggle-dropdown', payload: false })
+    }
 
     const handleDropdownClick = () => {            
-      dispatch({ type: 'toggle-dropdown', payload: !toggleDropdown })
+      dispatch({ type: 'toggle-dropdown', payload: !isOpen })
     }
 
     useEffect(() => {
       if(listWrapperRef.current){
-        if(toggleDropdown){
+        if(isOpen){
           listWrapperRef.current.style.height = defaultHeight+'px';
         }else{
           listWrapperRef.current.style.height = 0+'px';
         }
       }      
-    }, [toggleDropdown])
+    }, [isOpen])
 
     useEffect(() => {
       if (!hasMounted.current) {
-        handleSetFilters(id)
+        // handleSetFilters(id)
         hasMounted.current = true;
       }
 
@@ -82,9 +79,11 @@ export const useFilterDropdown = (listWrapperRef: RefObject<HTMLDivElement>, han
       }
     }, [isDropdownClosed])
 
+    useOutsideClick(dropdownRef, closeDropdown, isOpen)
+
     return {
         handleSelection,
-        toggleDropdown,
+        isOpen,
         handleDropdownClick,
         selectedItems
     }
